@@ -1,0 +1,3747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Target राजस्थान 3rd Grade Teacher • v31 Study Planner</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --success: #10b981;
+      --success-soft: #ecfdf5;
+      --warn: #f59e0b;
+      --warn-soft: #fffbeb;
+      --danger: #ef4444;
+      --danger-soft: #fef2f2;
+      --border: #e2e8f0;
+      --shadow: 0 4px 14px rgba(15,23,42,0.06);
+    }
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1f2937;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: #1e1b4b;
+      --success-soft: #064e3b;
+      --warn-soft: #451a03;
+      --danger-soft: #450a0a;
+      --border: #334155;
+      --shadow: 0 4px 16px rgba(0,0,0,0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); padding-bottom: 48px; line-height: 1.45;
+      transition: background 0.2s, color 0.2s;
+    }
+    header {
+      background: linear-gradient(135deg, #4f46e5, #3730a3); color: #fff;
+      padding: 14px 16px; position: sticky; top: 0; z-index: 30;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    }
+    .header-inner { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    header h1 { margin: 0; font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
+    header p { margin: 2px 0 0; font-size: 0.74rem; opacity: 0.9; }
+    .container { max-width: 980px; margin: 14px auto; padding: 0 12px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow);
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .stat-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .stat-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .stat-val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+    .bar { height: 7px; background: var(--border); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; background: var(--success); border-radius: 99px; transition: width 0.3s; }
+    .bar-fill.rev1 { background: #6366f1; }
+    .bar-fill.rev2 { background: #f59e0b; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 99px; font-size: 0.7rem; font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-primary { background: var(--primary-soft); color: var(--primary); }
+    .b-success { background: var(--success-soft); color: var(--success); }
+    .b-warn { background: var(--warn-soft); color: #d97706; }
+    .b-danger { background: var(--danger-soft); color: var(--danger); }
+    button {
+      background: var(--primary); color: #fff; border: none; border-radius: 9px;
+      padding: 7px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; transition: 0.15s;
+    }
+    button:hover { background: var(--primary-hover); }
+    button.ghost { background: rgba(255,255,255,0.16); color: #fff; }
+    button.ghost:hover { background: rgba(255,255,255,0.26); }
+    button.sec { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    button.sec:hover { border-color: var(--primary); color: var(--primary); }
+    button.danger { background: var(--danger); color: #fff; }
+    button.sm { padding: 5px 9px; font-size: 0.74rem; }
+    input[type="date"], input[type="text"], select {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 9px; font-size: 0.82rem; width: 100%;
+    }
+    .timer-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-top: 10px;
+    }
+    .timer-clock {
+      font-size: 1.55rem; font-weight: 800; font-variant-numeric: tabular-nums;
+      color: var(--primary); letter-spacing: 0.03em;
+    }
+    .status-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 99px; font-size: 0.74rem; font-weight: 700;
+    }
+    .st-met { background: var(--success-soft); color: var(--success); border: 1px solid #10b98166; }
+    .st-miss { background: var(--danger-soft); color: var(--danger); border: 1px solid #ef444466; }
+    .st-prog { background: var(--warn-soft); color: #d97706; border: 1px solid #f59e0b66; }
+
+    /* v16 Attractive Header & Target Banner */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%) !important;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 16px 18px !important;
+    }
+    .target-banner {
+      background: linear-gradient(135deg, #0b1120 0%, #1e1b4b 60%, #312e81 100%);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.25);
+      text-align: center;
+    }
+    .target-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #fde047;
+      text-shadow: 0 2px 10px rgba(253, 224, 71, 0.22);
+      margin: 0 0 6px;
+    }
+    .target-quote {
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      font-style: italic;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .topic-check-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .topic-check-row.checked {
+      background: var(--success-soft);
+      border-color: #10b98188;
+    }
+    .topic-check-row label {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      flex: 1;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .topic-check-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: #10b981;
+      cursor: pointer;
+    }
+    .card {
+      border-radius: 16px !important;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .btn-shift-inc {
+      background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+      color: #fff !important;
+    }
+    .btn-shift-inc:hover {
+      filter: brightness(1.06);
+    }
+
+
+    /* v20 Custom Time Settings & 3 Timers */
+    .timer-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .mini-timer-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mini-timer-card.active-timer {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(99,102,241,0.18);
+    }
+    .mini-timer-clock {
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .time-input-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+    }
+    .time-input-row input[type="time"],
+    .time-input-row input[type="number"] {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 6px;
+      font-size: 0.78rem;
+      width: auto;
+    }
+
+
+    /* v22 Dynamic Calendar Logo Badge */
+    .cal-logo-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 58px;
+      height: 62px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      flex-shrink: 0;
+    }
+    .cal-logo-month {
+      width: 100%;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: center;
+      padding: 3px 6px;
+      line-height: 1.1;
+    }
+    .cal-logo-day {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0f172a;
+      font-size: 1.38rem;
+      font-weight: 900;
+      line-height: 1;
+      padding: 2px 6px;
+    }
+    .modal-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+
+    .tab-cal-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 30px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .tab-cal-month {
+      width: 100%;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 0.44rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 1.5px 0;
+    }
+    .tab-cal-day {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0f172a;
+      font-size: 0.72rem;
+      font-weight: 900;
+    }
+    .tabs button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; }
+    .tabs button { background: var(--surface); color: var(--muted); border: 1px solid var(--border); white-space: nowrap; }
+    .tabs button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .slot {
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      margin-top: 10px; background: var(--surface-2);
+    }
+    .slot.done { background: var(--success-soft); border-color: #10b98166; }
+    .slot-title { font-size: 0.78rem; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; }
+    .slot-topic { font-size: 0.96rem; font-weight: 600; margin: 6px 0 8px; }
+    .rev-list {
+      margin: 6px 0 0; padding-left: 0; list-style: none; font-size: 0.84rem;
+    }
+    .rev-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 8px 10px; margin-bottom: 6px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .rev-item.rev-done { background: var(--success-soft); border-color: #10b98166; }
+    .rev-item.rev-missed { background: var(--danger-soft); border-color: #ef444466; }
+    .rev-item.lunch-item { background: var(--warn-soft); border-color: #f59e0b66; }
+    .rev-meta { font-size: 0.72rem; color: var(--muted); display: block; margin-top: 2px; }
+    .time-pill {
+      display: inline-block; background: var(--primary-soft); color: var(--primary);
+      font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-right: 6px;
+    }
+    .note-strip {
+      background: var(--warn-soft); border: 1px solid #f59e0b55; color: var(--text);
+      border-radius: 10px; padding: 8px 12px; font-size: 0.78rem; margin-bottom: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); position: sticky; top: 0; font-size: 0.73rem; color: var(--muted); }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(2,6,23,0.65); backdrop-filter: blur(2px);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 60;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 16px; max-width: 620px; width: 100%; max-height: 86vh;
+      overflow-y: auto; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .picker-item {
+      padding: 9px 10px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer;
+    }
+    .picker-item:hover { background: var(--surface-2); }
+    .cat-header { font-size: 0.74rem; font-weight: 700; color: var(--primary); padding: 7px 8px; background: var(--primary-soft); border-radius: 6px; margin-top: 8px; }
+    .checkbox-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .syllabus-list { margin: 6px 0 10px; padding-left: 18px; font-size: 0.85rem; }
+    .syllabus-list li { margin-bottom: 5px; }
+    .subj-pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  
+    .study-time-hi {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      background: #fef08a;
+      color: #0f172a;
+      border: 1px solid #eab308;
+      margin-top: 3px;
+    }
+    body.dark .study-time-hi {
+      background: #facc15;
+      color: #090d16;
+      border-color: #fde047;
+      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.35);
+    }
+    body.dark input[type="date"] {
+      color-scheme: dark;
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: #6366f1;
+    }
+    body.dark input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1) brightness(1.4);
+      opacity: 1;
+      cursor: pointer;
+    }
+    body.dark .stat-label { color: #cbd5e1; }
+    body.dark .slot-title { color: #a5b4fc; }
+    body.dark .rev-meta { color: #cbd5e1; }
+    body.dark th { color: #f8fafc; background: #1e293b; }
+    body.dark td { color: #f1f5f9; }
+    body.dark .note-strip { background: #422006; color: #fef08a; border-color: #f59e0b; }
+    body.dark .badge.b-primary { background: #312e81; color: #e0e7ff; }
+    body.dark .badge.b-success { background: #064e3b; color: #a7f3d0; }
+    body.dark .badge.b-warn { background: #78350f; color: #fde68a; }
+    body.dark .badge.b-danger { background: #7f1d1d; color: #fecaca; }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>REET Mains L2 Study Planner (Maths & Science)</h1>
+        <p>Separate Maths & Science Columns • Custom Topic Picker • Smart Sat/Sun Revision</p>
+      </div>
+      <div class="row">
+        <button class="ghost sm" onclick="openTargetModal()">🎯 Today's Target</button>
+        <button class="ghost sm" onclick="switchTab('revision')">🔁 Revisions <span id="revCountBadge" class="badge b-success">0</span></button>
+        <button class="ghost sm" onclick="switchTab('pending')">⏳ Backlog <span id="backlogBadge" class="badge b-danger">0</span></button>
+        <button class="ghost sm" onclick="toggleTheme()" id="themeBtn">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="target-banner">
+      <div class="target-title">🎯 Target राजस्थान 3rd Grade Teacher 🎯</div>
+      <p class="target-quote">“सफलता उन्हीं को मिलती है जो हर दिन थोड़ा-थोड़ा लगातार पढ़ते हैं — आज का एक सही कदम आपको सरकारी शिक्षक की कुर्सी के करीब लाएगा।”</p>
+    </div>
+
+
+    <div class="card">
+      <div class="row" style="margin-bottom:10px;">
+        <div style="flex:1;min-width:150px;">
+          <label class="stat-label" style="display:flex;align-items:center;gap:5px;"><span>📅</span><span>Start Date</span></label>
+          <input type="date" id="startDateInput" onclick="applyMinStartDate()" onfocus="applyMinStartDate()" onpointerdown="applyMinStartDate()" oninput="setStartDate(this.value)" onchange="setStartDate(this.value)" />
+        </div>
+        <div style="flex:1;min-width:150px;">
+          <label class="stat-label" style="display:flex;align-items:center;gap:5px;"><span>📅</span><span>View Date</span></label>
+          <input type="date" id="viewDateInput" onchange="onViewDateChanged(this.value)" />
+        </div>
+        <div style="display:flex;gap:6px;align-self:flex-end;">
+          <button class="sm" onclick="exportSyllabusPdf()">📄 Export PDF</button>
+          <button class="sec sm" onclick="exportBackup()">⬇ Backup</button>
+          <button class="sec sm" onclick="document.getElementById('importFile').click()">⬆ Restore</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)" />
+          <button class="sec sm" onclick="openResetModal()">↺ Reset</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="stat-box">
+          <div class="stat-label">Phase 1: Syllabus (Days 1–120)</div>
+          <div class="stat-val" id="statP1">0%</div>
+          <div class="bar"><div class="bar-fill" id="barP1" style="width:0%"></div></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Phase 2: 1st Full Rev (121–150)</div>
+          <div class="stat-val" id="statP2">0%</div>
+          <div class="bar"><div class="bar-fill rev1" id="barP2" style="width:0%"></div></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Phase 3: 2nd Full Rev (151–180)</div>
+          <div class="stat-val" id="statP3">0%</div>
+          <div class="bar"><div class="bar-fill rev2" id="barP3" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="studyTimerCard">
+      <div class="row" style="margin-bottom:8px;">
+        <div>
+          <h3 style="margin:0;font-size:0.98rem;">⏱ 3 Study Timers & Custom Time Settings</h3>
+          <p style="margin:2px 0 0;font-size:0.76rem;color:var(--muted);" id="timerWindowHint">Custom schedule active...</p>
+        </div>
+        <div class="row" style="gap:6px;">
+          <button class="sec sm" onclick="toggleTimeSettingsPanel()">⚙️ Edit Time Settings</button>
+          <button class="sec sm" onclick="resetAllDayTimers()">↺ Reset All Timers</button>
+        </div>
+      </div>
+
+      <!-- Editable Time Settings Panel -->
+      <div id="timeSettingsPanel" style="display:none;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;">
+        <div style="font-size:0.8rem;font-weight:700;color:var(--primary);margin-bottom:8px;">
+          Apne according har slot ka Time aur Target Hours set karein (Timer panel me apne aap update ho jayega):
+        </div>
+        <div class="grid-3">
+          <div>
+            <div style="font-size:0.74rem;font-weight:700;margin-bottom:4px;">1. Morning Slot (Timer 1)</div>
+            <div class="time-input-row">
+              <input type="text" id="cfgLabel1" placeholder="Label" style="width:100%;margin-bottom:4px;" />
+              <input type="hidden" id="cfgStart1" /><span style="display:inline-flex;align-items:center;gap:4px;"><input type="text" id="txt_cfgStart1" placeholder="04:40 AM" style="width:94px;padding:5px 7px;font-size:0.78rem;font-weight:700;" /><button type="button" class="sm" style="padding:4px 8px;font-size:0.72rem;" onclick="applyManualSlotTime('cfgStart1')">Set</button></span> to <input type="hidden" id="cfgEnd1" /><span style="display:inline-flex;align-items:center;gap:4px;"><input type="text" id="txt_cfgEnd1" placeholder="04:40 AM" style="width:94px;padding:5px 7px;font-size:0.78rem;font-weight:700;" /><button type="button" class="sm" style="padding:4px 8px;font-size:0.72rem;" onclick="applyManualSlotTime('cfgEnd1')">Set</button></span>
+            </div>
+            <div class="time-input-row" style="margin-top:4px;">
+              Target (hrs): <input type="number" id="cfgHrs1" step="0.25" min="0.25" max="12" style="width:68px;" />
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:0.74rem;font-weight:700;margin-bottom:4px;">2. Afternoon Slot (Timer 2)</div>
+            <div class="time-input-row">
+              <input type="text" id="cfgLabel2" placeholder="Label" style="width:100%;margin-bottom:4px;" />
+              <input type="hidden" id="cfgStart2" /><span style="display:inline-flex;align-items:center;gap:4px;"><input type="text" id="txt_cfgStart2" placeholder="04:40 AM" style="width:94px;padding:5px 7px;font-size:0.78rem;font-weight:700;" /><button type="button" class="sm" style="padding:4px 8px;font-size:0.72rem;" onclick="applyManualSlotTime('cfgStart2')">Set</button></span> to <input type="hidden" id="cfgEnd2" /><span style="display:inline-flex;align-items:center;gap:4px;"><input type="text" id="txt_cfgEnd2" placeholder="04:40 AM" style="width:94px;padding:5px 7px;font-size:0.78rem;font-weight:700;" /><button type="button" class="sm" style="padding:4px 8px;font-size:0.72rem;" onclick="applyManualSlotTime('cfgEnd2')">Set</button></span>
+            </div>
+            <div class="time-input-row" style="margin-top:4px;">
+              Target (hrs): <input type="number" id="cfgHrs2" step="0.25" min="0.25" max="12" style="width:68px;" />
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:0.74rem;font-weight:700;margin-bottom:4px;">3. Evening Slot (Timer 3)</div>
+            <div class="time-input-row">
+              <input type="text" id="cfgLabel3" placeholder="Label" style="width:100%;margin-bottom:4px;" />
+              <input type="hidden" id="cfgStart3" /><span style="display:inline-flex;align-items:center;gap:4px;"><input type="text" id="txt_cfgStart3" placeholder="04:40 AM" style="width:94px;padding:5px 7px;font-size:0.78rem;font-weight:700;" /><button type="button" class="sm" style="padding:4px 8px;font-size:0.72rem;" onclick="applyManualSlotTime('cfgStart3')">Set</button></span> to <input type="hidden" id="cfgEnd3" /><span style="display:inline-flex;align-items:center;gap:4px;"><input type="text" id="txt_cfgEnd3" placeholder="04:40 AM" style="width:94px;padding:5px 7px;font-size:0.78rem;font-weight:700;" /><button type="button" class="sm" style="padding:4px 8px;font-size:0.72rem;" onclick="applyManualSlotTime('cfgEnd3')">Set</button></span>
+            </div>
+            <div class="time-input-row" style="margin-top:4px;">
+              Target (hrs): <input type="number" id="cfgHrs3" step="0.25" min="0.25" max="12" style="width:68px;" />
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+          <div style="font-size:0.76rem;font-weight:700;color:var(--primary);margin-bottom:6px;">
+            4. Saturday Revision Timing (1-Subject Focus)
+          </div>
+          <div class="time-input-row" style="margin-bottom:10px;">
+            <span style="font-size:0.74rem;font-weight:700;">Saturday Time:</span>
+            <input type="hidden" id="cfgSatStart" /><span style="display:inline-flex;align-items:center;gap:4px;"><input type="text" id="txt_cfgSatStart" placeholder="05:00 PM" style="width:94px;padding:5px 7px;font-size:0.78rem;font-weight:700;" /><button type="button" class="sm" style="padding:4px 8px;font-size:0.72rem;" onclick="applyManualSlotTime('cfgSatStart')">Set</button></span>
+            to
+            <input type="hidden" id="cfgSatEnd" /><span style="display:inline-flex;align-items:center;gap:4px;"><input type="text" id="txt_cfgSatEnd" placeholder="09:00 PM" style="width:94px;padding:5px 7px;font-size:0.78rem;font-weight:700;" /><button type="button" class="sm" style="padding:4px 8px;font-size:0.72rem;" onclick="applyManualSlotTime('cfgSatEnd')">Set</button></span>
+          </div>
+          <div style="font-size:0.76rem;font-weight:700;color:var(--primary);margin-bottom:6px;">
+            5. Sunday Marathon Timing (Revision + Lunch Break)
+          </div>
+          <div class="grid-2" style="gap:10px;">
+            <div class="time-input-row">
+              <span style="font-size:0.74rem;font-weight:700;">Sunday Time:</span>
+              <input type="hidden" id="cfgSunStart" /><span style="display:inline-flex;align-items:center;gap:4px;"><input type="text" id="txt_cfgSunStart" placeholder="07:00 AM" style="width:94px;padding:5px 7px;font-size:0.78rem;font-weight:700;" /><button type="button" class="sm" style="padding:4px 8px;font-size:0.72rem;" onclick="applyManualSlotTime('cfgSunStart')">Set</button></span>
+              to
+              <input type="hidden" id="cfgSunEnd" /><span style="display:inline-flex;align-items:center;gap:4px;"><input type="text" id="txt_cfgSunEnd" placeholder="08:00 PM" style="width:94px;padding:5px 7px;font-size:0.78rem;font-weight:700;" /><button type="button" class="sm" style="padding:4px 8px;font-size:0.72rem;" onclick="applyManualSlotTime('cfgSunEnd')">Set</button></span>
+            </div>
+            <div class="time-input-row">
+              <span style="font-size:0.74rem;font-weight:700;">Lunch Break:</span>
+              <input type="hidden" id="cfgSunLunchStart" /><span style="display:inline-flex;align-items:center;gap:4px;"><input type="text" id="txt_cfgSunLunchStart" placeholder="01:00 PM" style="width:94px;padding:5px 7px;font-size:0.78rem;font-weight:700;" /><button type="button" class="sm" style="padding:4px 8px;font-size:0.72rem;" onclick="applyManualSlotTime('cfgSunLunchStart')">Set</button></span>
+              to
+              <input type="hidden" id="cfgSunLunchEnd" /><span style="display:inline-flex;align-items:center;gap:4px;"><input type="text" id="txt_cfgSunLunchEnd" placeholder="02:00 PM" style="width:94px;padding:5px 7px;font-size:0.78rem;font-weight:700;" /><button type="button" class="sm" style="padding:4px 8px;font-size:0.72rem;" onclick="applyManualSlotTime('cfgSunLunchEnd')">Set</button></span>
+            </div>
+          </div>
+        </div>
+        <div class="row" style="justify-content:flex-end;margin-top:10px;gap:6px;">
+          <button class="sec sm" onclick="resetTimeSettingsToDefault()">↺ Default Timing</button>
+          <button class="sm" onclick="saveTimeSettings()">💾 Save Time Settings</button>
+        </div>
+      </div>
+
+      <!-- 3 Independent Goal-Based Timers -->
+      <div style="display:flex;justify-content:flex-end;margin-bottom:6px;">
+          <button class="sm" onclick="addNewTimerSlot()">➕ Add New Timer</button>
+        </div>
+        <div class="timer-grid-3" id="threeTimersContainer"></div>
+
+      <!-- Combined Daily Status Summary -->
+      <div class="grid-3" style="margin-top:10px;">
+        <div class="stat-box">
+          <div class="stat-label">Total Studied Today (All 3 Timers)</div>
+          <div class="timer-clock" id="timerDisplay" style="font-size:1.35rem;">00:00:00</div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-top:2px;" id="timerTargetSub">Target: 0h 0m</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-label">1. Defined Time Window Study</div>
+          <div style="margin-top:6px;" id="definedWindowStatusBadge"></div>
+          <div style="font-size:0.74rem;color:var(--muted);margin-top:5px;" id="definedWindowDetail">-</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-label">2. Total Set Hours Status</div>
+          <div style="margin-top:6px;" id="totalHoursStatusBadge"></div>
+          <div style="font-size:0.74rem;color:var(--muted);margin-top:5px;" id="totalHoursDetail">-</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button id="tab-today" class="active" onclick="switchTab('today')"><span id="todayTabCalLogo"></span><span>Today</span></button>
+      <button id="tab-revision" onclick="switchTab('revision')">🔁 Revision Topics</button>
+      <button id="tab-schedule" onclick="switchTab('schedule')">🗓 180-Day Schedule</button>
+      <button id="tab-pending" onclick="switchTab('pending')">⏳ Pending Backlog</button>
+      <button id="tab-studylog" onclick="switchTab('studylog')">📊 Study Log</button>
+      <button id="tab-syllabus" onclick="switchTab('syllabus')">📚 Complete Syllabus</button>
+    </div>
+
+    <div id="panel-today"></div>
+    <div id="panel-revision" style="display:none;"></div>
+    <div id="panel-schedule" style="display:none;"></div>
+    <div id="panel-pending" style="display:none;"></div>
+    <div id="panel-studylog" style="display:none;"></div>
+    <div id="panel-syllabus" style="display:none;"></div>
+  </div>
+
+  <!-- Today's Target Reminder Popup -->
+  <div class="modal-bg" id="targetModal">
+    <div class="modal">
+      <div class="row">
+        <h3 style="margin:0;"><div class="modal-title-row"><span id="initCalLogo"></span><span>Today's Target Reminder</span></div></h3>
+        <button class="sec sm" onclick="closeModal('targetModal')">Close</button>
+      </div>
+      <div id="targetModalContent" style="margin-top:12px;"></div>
+      <div class="row" style="margin-top:14px;justify-content:flex-end;">
+        <button onclick="dismissTodayTarget()">Got it, Let's Study!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Separate Topic Picker Modal (GK/Core, Pure Maths Column, Pure Science Column) -->
+  <div class="modal-bg" id="topicModal">
+    <div class="modal">
+      <div class="row">
+        <h3 style="margin:0;" id="topicModalTitle">📋 Select Topic</h3>
+        <button class="sec sm" onclick="closeModal('topicModal')">Close</button>
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted);margin:6px 0 8px;">Assigning for date: <strong id="topicModalDateLabel"></strong></p>
+      <div class="row" style="margin-bottom:8px;">
+        <input type="text" id="topicSearch" placeholder="Search topic..." style="flex:1;min-width:140px;" oninput="renderTopicPickerList()" />
+        <select id="topicCatFilter" style="width:auto;" onchange="renderTopicPickerList()"></select>
+        <select id="topicStatusFilter" style="width:auto;" onchange="renderTopicPickerList()">
+          <option value="ALL">All Status</option>
+          <option value="COMPLETED">✅ Completed Only</option>
+          <option value="PENDING">⏳ Not Completed</option>
+        </select>
+      </div>
+      <div class="row" style="margin-bottom:8px;">
+        <button class="sec sm" onclick="resetTopicOverride()">↺ Reset to Default</button>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span id="multiSelectCount" class="badge b-primary">0 selected</span>
+          <button class="sm" onclick="saveMultiTopicSelection()">💾 Save Selected</button>
+        </div>
+      </div>
+      <div id="topicPickerList"></div>
+    </div>
+  </div>
+
+  <!-- Move / Reschedule Pending Modal -->
+  <div class="modal-bg" id="moveModal">
+    <div class="modal">
+      <div class="row">
+        <h3 style="margin:0;">⏳ Move / Reschedule Pending Topic</h3>
+        <button class="sec sm" onclick="closeModal('moveModal')">Close</button>
+      </div>
+      <p id="moveTopicLabel" style="font-weight:600;margin:10px 0;"></p>
+      <p style="font-size:0.76rem;color:var(--muted);margin:0 0 8px;">
+        <strong>Cascade Rule:</strong> Target date ka topic automatically agle non-revision day par shift ho jayega. <strong>Revision slots (Sat/Sun & Phase 2/3)</strong> protected hain — un par reschedule nahi hoga.
+      </p>
+      <div class="row" style="margin-bottom:12px;">
+        <button class="sec sm" onclick="quickMoveNextStudyDay()">Next Study Day (Skip Rev)</button>
+        <button class="sec sm" onclick="quickMove(1)">Tomorrow (if not Rev)</button>
+      </div>
+      <label class="stat-label">Or Choose Specific Study Date (Non-Revision):</label>
+      <input type="date" id="moveDateInput" style="margin:6px 0 12px;" />
+      <div class="row" style="justify-content:flex-end;">
+        <button class="sec" onclick="closeModal('moveModal')">Cancel</button>
+        <button onclick="confirmMove()">Save Reschedule</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-bg" id="resetModal">
+    <div class="modal">
+      <h3 style="margin-top:0;">Reset All Progress?</h3>
+      <p style="font-size:0.86rem;color:var(--muted);">This will clear all completed checkboxes, revision counts, custom selected topics, and rescheduled pending topics. Take a Backup first if needed.</p>
+      <div class="row" style="justify-content:flex-end;margin-top:14px;">
+        <button class="sec" onclick="closeModal('resetModal')">Cancel</button>
+        <button class="danger" onclick="confirmReset()">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GK_CATEGORIES = [
+      { cat: "Geography (भूगोल)", items: [
+        "राजस्थान का भौगोलिक स्वरूप",
+        "मानसून तंत्र एवं जलवायु",
+        "अपवाह तंत्र: नदियाँ",
+        "अपवाह तंत्र: झीलें",
+        "अपवाह तंत्र: बांध",
+        "अपवाह तंत्र: एनीकट",
+        "अपवाह तंत्र: जल संरक्षण विधियाँ एवं तकनीकियाँ",
+        "राजस्थान की वन-संपदा",
+        "वन्य जीव-जन्तु",
+        "वन्य जीव संरक्षण एवं अभयारण्य",
+        "मृदाएँ एवं मृदा संरक्षण",
+        "राजस्थान की प्रमुख फसलें",
+        "जनसंख्या",
+        "जनसंख्या घनत्व",
+        "साक्षरता",
+        "लिंगानुपात",
+        "राजस्थान की जनजातियाँ एवं जनजातीय क्षेत्र",
+        "धात्विक खनिज",
+        "अधात्विक खनिज",
+        "ऊर्जा संसाधन: परम्परागत",
+        "ऊर्जा संसाधन: गैर-परम्परागत",
+        "राजस्थान के पर्यटन स्थल",
+        "राजस्थान में यातायात के साधन"
+      ]},
+      { cat: "History & Culture (इतिहास एवं संस्कृति)", items: [
+        "प्राचीन सभ्यता: कालीबंगा",
+        "प्राचीन सभ्यता: आहड़",
+        "प्राचीन सभ्यता: गणेश्वर",
+        "प्राचीन सभ्यता: बालाथल",
+        "प्राचीन सभ्यता: बैराठ",
+        "महत्वपूर्ण ऐतिहासिक घटनाएँ",
+        "प्रमुख राजवंश",
+        "प्रशासनिक एवं राजस्व व्यवस्था",
+        "स्थापत्य कला: किले",
+        "स्थापत्य कला: स्मारक",
+        "स्थापत्य कला: बावड़ी",
+        "स्थापत्य कला: हवेलियाँ",
+        "मेले एवं त्योहार",
+        "लोक कला",
+        "लोक संगीत",
+        "लोक नाट्य",
+        "लोक नृत्य",
+        "सांस्कृतिक परम्परा एवं विरासत",
+        "धार्मिक आंदोलन",
+        "प्रमुख संत",
+        "लोक देवता",
+        "महत्वपूर्ण ऐतिहासिक स्थल",
+        "प्रमुख व्यक्तित्व",
+        "वस्त्र",
+        "आभूषण",
+        "चित्रकलाएँ",
+        "हस्तशिल्प",
+        "1857 की क्रांति में राजस्थान का योगदान",
+        "जनजाति आंदोलन",
+        "किसान आंदोलन",
+        "प्रजामण्डल आंदोलन",
+        "राजस्थान का एकीकरण"
+      ]},
+      { cat: "Rajasthani Language (राजस्थानी भाषा)", items: [
+        "राजस्थान की क्षेत्रीय बोलियाँ",
+        "प्रमुख राजस्थानी कृतियाँ",
+        "प्रमुख राजस्थानी साहित्यकार",
+        "राजस्थानी संत साहित्य",
+        "राजस्थानी लोक साहित्य"
+      ]},
+      { cat: "General GK (सामान्य ज्ञान)", items: [
+        "राजस्थान के प्रतीक चिह्न",
+        "फ्लैगशिप योजनाएँ",
+        "जन कल्याणकारी योजनाएँ",
+        "प्रमुख अनुसंधान केन्द्र",
+        "प्रमुख धार्मिक स्थल",
+        "प्रसिद्ध नगर एवं स्थल",
+        "प्रमुख खिलाड़ी",
+        "प्रमुख उद्योग",
+        "राजनीतिक एवं प्रशासनिक व्यवस्था"
+      ]},
+      { cat: "Month 4 Core (Edu Scenario, RTE, Psychology, Pedagogy & IT)", items: [
+        "शैक्षिक परिदृश्य: शिक्षण अधिगम के नवाचार",
+        "शैक्षिक परिदृश्य: विद्यार्थी कल्याणकारी योजनाएँ एवं पुरस्कार",
+        "शैक्षिक परिदृश्य: विद्यालय प्रबंधन एवं समितियाँ",
+        "NEP 2020 राजस्थान के परिप्रेक्ष्य में",
+        "RTE Act 2009: प्रावधान एवं क्रियान्विति",
+        "Rajasthan RTE Rules 2011",
+        "निजी विद्यालयों में निःशुल्क प्रवेश",
+        "शैक्षिक मनोविज्ञान: अर्थ, क्षेत्र एवं कार्य",
+        "बाल विकास: अर्थ, सिद्धान्त एवं कारक",
+        "वंशानुक्रम एवं वातावरण का प्रभाव",
+        "व्यक्तित्व: संकल्पना, प्रकार एवं मापन",
+        "बुद्धि: संकल्पना, सिद्धान्त एवं मापन",
+        "अधिगम: अर्थ, कारक एवं प्रक्रियाएँ",
+        "अधिगम के विभिन्न सिद्धान्त",
+        "विविध अधिगमकर्ता के प्रकार",
+        "अधिगम में आने वाली कठिनाइयाँ",
+        "अभिप्रेरणा एवं समायोजन",
+        "शिक्षण विधियाँ: गणित शिक्षण विधियाँ एवं उपागम",
+        "शिक्षण विधियाँ: गणित चुनौतियाँ, सहायक सामग्री एवं मूल्यांकन",
+        "शिक्षण विधियाँ: विज्ञान शिक्षण विधियाँ एवं उपागम",
+        "शिक्षण विधियाँ: विज्ञान सहायक सामग्री, मूल्यांकन एवं उपचारात्मक शिक्षण",
+        "सूचना तकनीकी (IT): आधार",
+        "सूचना तकनीकी (IT): उपकरण (टूल्स)",
+        "सूचना तकनीकी (IT): अनुप्रयोग एवं सामाजिक प्रभाव"
+      ]}
+    ];
+
+    const ALL_GK_FLAT = GK_CATEGORIES.slice(0, 4).flatMap(g => g.items.map(t => ({ cat: g.cat, title: t })));
+    const CORE_M4 = GK_CATEGORIES[4].items;
+
+    const MATHS_CATEGORIES = [
+      { cat: "High Weightage (Maths)", items: [
+        "Percentage: Basic Concepts & Fraction Conversion | प्रतिशतता: मूल अवधारणा व भिन्न रूपांतरण",
+        "Percentage: Exam, Election & Successive % | प्रतिशतता: परीक्षा, चुनाव व क्रमिक प्रतिशत",
+        "Profit & Loss: Cost/Selling Price & Discount | लाभ-हानि: क्रय/विक्रय मूल्य व बट्टा",
+        "Profit & Loss: Dishonest Shopkeeper & Mixed Problems | बेईमान दुकानदार व मिश्रित प्रश्न",
+        "Simple Interest: Formula, Rate & Time Problems | सरल ब्याज: सूत्र, दर व समय प्रश्न",
+        "Compound Interest: Annual, Half-Yearly & Diff (CI-SI) | चक्रवृद्धि ब्याज: वार्षिक/अर्धवार्षिक व अंतर",
+        "Ratio & Proportion: Direct/Inverse & Partnership | अनुपात-समानुपात व साझेदारी",
+        "Growth & Depreciation Rate: Population & Value | वृद्धि एवं ह्रास दर: जनसंख्या व मूल्य",
+        "Mensuration 2D: Triangle, Rectangle & Square | समतलीय आकृति: त्रिभुज, आयत व वर्ग",
+        "Mensuration 2D: Parallelogram, Trapezium & Circle | समान्तर चतुर्भुज, समलम्ब व वृत्त",
+        "Mensuration 3D: Cube & Cuboid (TSA, CSA, Volume) | ठोस 3D: घन व घनाभ (पृष्ठीय क्षेत्रफल व आयतन)",
+        "Mensuration 3D: Cylinder & Cone | ठोस 3D: बेलन व शंकु",
+        "Mensuration 3D: Sphere & Solid Transformation | ठोस 3D: गोला व ठोस का रूपान्तरण",
+        "Lines & Angles: Parallel Lines & Angle Pairs | रेखाएँ और कोण: समान्तर रेखाएँ व कोण युग्म",
+        "Triangles: Congruence & Similarity Criteria | त्रिभुज: सर्वांगसमता व समरूपता के नियम"
+      ]},
+      { cat: "Medium Weightage (Maths)", items: [
+        "Quadrilaterals: Properties & Area Theorems | चतुर्भुज: गुणधर्म व प्रमेय",
+        "Circle: Chords, Tangents & Angle Properties | वृत्त: जीवा, स्पर्श रेखा व कोण गुण",
+        "Polygons: Interior/Exterior Angles & Diagonals | बहुभुज: अन्तः/बाह्य कोण व विकर्ण",
+        "Polynomials: Zeroes, Remainder & Factor Theorem | बहुपद: शून्यक, शेषफल व गुणनखण्ड प्रमेय",
+        "Algebraic Identities & Division Algorithm | बीजीय सर्वसमिकाएँ व विभाजन एल्गोरिथ्म",
+        "Quadratic Equations: Factorization & Nature of Roots | द्विघात समीकरण: गुणनखण्ड व मूलों की प्रकृति",
+        "Linear Equations in 2 Variables: Graphical & Algebraic | दो चरों वाले रैखिक समीकरण: आलेखीय व बीजीय",
+        "Statistics: Frequency Distribution & Tally Marks | सांख्यिकी: बारंबारता सारणी व मिलान चिह्न",
+        "Statistics: Bar Graph, Histogram & Pie Chart | सांख्यिकी: दण्ड आलेख, आयत चित्र व पाई चार्ट",
+        "Measures of Central Tendency: Mean, Median & Mode | केन्द्रीय प्रवृत्ति: माध्य, माध्यक व बहुलक",
+        "Rational & Irrational Numbers | परिमेय एवं अपरिमेय संख्याएँ",
+        "Real Numbers & Decimal Expansion | वास्तविक संख्याएँ एवं दशमलव प्रसार",
+        "Laws of Exponents for Real Numbers | वास्तविक संख्याओं के घातांक नियम"
+      ]},
+      { cat: "Low Weightage (Maths)", items: [
+        "Square & Square Roots: Prime Factor & Long Division | वर्ग व वर्गमूल: अभाज्य गुणनखण्ड व भाग विधि",
+        "Cube & Cube Roots | घन और घनमूल",
+        "Probability: Experimental Approach | प्रायोगिक प्रायिकता",
+        "Probability: Theoretical Approach | सैद्धान्तिक प्रायिकता"
+      ]}
+    ];
+    const MATHS_FLAT = MATHS_CATEGORIES.flatMap(g => g.items.map(t => ({ cat: g.cat, t, w: g.cat.split(' ')[0] })));
+    const MATHS_TOPIC_SET = new Set(MATHS_FLAT.map(x => x.t));
+
+    const SCIENCE_CATEGORIES = [
+      { cat: "1. Biology (जीव विज्ञान)", items: [
+        { t: "Biology: Cell Structure & Organelles | कोशिका: संरचना व कोशिकांग", w: "High" },
+        { t: "Biology: Cell Division & Functions | कोशिका: कार्य व विभाजन", w: "High" },
+        { t: "Biology: Plant Tissues - Simple & Complex | पादप ऊतक: सरल व जटिल ऊतक", w: "High" },
+        { t: "Biology: Animal Tissues - Types & Functions | जंतु ऊतक: प्रकार व कार्य", w: "High" },
+        { t: "Biology: Life Processes - Nutrition & Digestion | जैव प्रक्रम: पोषण व पाचन", w: "High" },
+        { t: "Biology: Life Processes - Respiration | जैव प्रक्रम: श्वसन", w: "High" },
+        { t: "Biology: Life Processes - Transport & Circulation | जैव प्रक्रम: परिवहन व परिसंचरण", w: "High" },
+        { t: "Biology: Life Processes - Excretion | जैव प्रक्रम: उत्सर्जन", w: "High" },
+        { t: "Biology: Control & Coordination (Nervous & Endocrine) | नियंत्रण एवं समन्वय", w: "Medium" },
+        { t: "Biology: Reproduction in Plants & Animals | जीवों में जनन", w: "Medium" },
+        { t: "Biology: Role of Hormones in Reproduction | जनन में हार्मोन्स की भूमिका", w: "Medium" },
+        { t: "Biology: Microorganisms & Infectious Diseases | सूक्ष्म जीव एवं संक्रामक रोग", w: "Medium" },
+        { t: "Biology: Food Components & Balanced Diet | भोजन के प्रमुख अवयव व संतुलित भोजन", w: "Low" },
+        { t: "Biology: Deficiency Diseases | अभावजन्य रोग", w: "Low" },
+        { t: "Biology: Biogeochemical Cycles (Carbon, Nitrogen, Water) | जैव रासायनिक चक्रण", w: "Low" }
+      ]},
+      { cat: "2. Physics (भौतिक विज्ञान)", items: [
+        { t: "Physics: Light - Reflection & Laws of Reflection | प्रकाश: परावर्तन व परावर्तन के नियम", w: "High" },
+        { t: "Physics: Light - Spherical Mirrors & Mirror Formula | प्रकाश: गोलीय दर्पण व दर्पण सूत्र", w: "High" },
+        { t: "Physics: Light - Refraction & Spherical Lenses | प्रकाश: अपवर्तन व गोलीय लेंस", w: "High" },
+        { t: "Physics: Light - Human Eye & Vision Defects | प्रकाश: मानव नेत्र व दृष्टि दोष", w: "High" },
+        { t: "Physics: Electricity - Current, Potential & Ohm's Law | विद्युत: धारा, विभव व ओम का नियम", w: "High" },
+        { t: "Physics: Electricity - Series/Parallel & Heating/Magnetic Effects | विद्युत: प्रतिरोध संयोजन व तापीय/चुम्बकीय प्रभाव", w: "High" },
+        { t: "Physics: Force & Motion Concepts | बल एवं गति की अवधारणा", w: "High" },
+        { t: "Physics: Newton's Laws of Motion | गति के नियम", w: "High" },
+        { t: "Physics: Gravitation & Kepler's Laws | गुरुत्वाकर्षण एवं कैपलर के नियम", w: "Medium" },
+        { t: "Physics: Buoyancy & Archimedes Principle | उत्प्लावकता एवं आर्किमीडीज का सिद्धान्त", w: "Medium" },
+        { t: "Physics: Heat, Temperature & Thermometers | ताप, ऊष्मा एवं तापमापी", w: "Medium" },
+        { t: "Physics: Heat Transfer (Conduction, Convection, Radiation) | ऊष्मा संचरण (चालन, संवहन, विकिरण)", w: "Medium" },
+        { t: "Physics: Sound - Propagation, Properties & Echo | ध्वनि: संचरण, गुण व प्रतिध्वनि", w: "Medium" },
+        { t: "Physics: Solar System - Moon, Stars, Planets & Comets | सौरमण्डल: चन्द्रमा, तारे, ग्रह व धूमकेतु", w: "Low" }
+      ]},
+      { cat: "3. Chemistry (रसायन विज्ञान)", items: [
+        { t: "Chemistry: Atoms, Molecules & Mole Concept | परमाणु, अणु एवं मोल संकल्पना", w: "High" },
+        { t: "Chemistry: Chemical Formulae & Atomic Structure | रासायनिक सूत्र व परमाणु संरचना", w: "High" },
+        { t: "Chemistry: Chemical Reactions & Balancing Equations | रासायनिक अभिक्रियाएँ व समीकरण संतुलन", w: "High" },
+        { t: "Chemistry: Oxidation & Reduction (Redox) | उपचयन एवं अपचयन", w: "High" },
+        { t: "Chemistry: Acids, Bases & Salts | अम्ल, क्षार एवं लवण", w: "Medium" },
+        { t: "Chemistry: pH Scale & Everyday Uses | pH स्केल व दैनिक जीवन में उपयोग", w: "Medium" },
+        { t: "Chemistry: Carbon & its Compounds | कार्बन तथा उसके यौगिक", w: "Medium" },
+        { t: "Chemistry: Elements, Compounds & Mixtures | तत्व, यौगिक और मिश्रण", w: "Low" },
+        { t: "Chemistry: Physical & Chemical Changes | भौतिक एवं रासायनिक परिवर्तन", w: "Low" }
+      ]}
+    ];
+    const SCIENCE_FLAT = SCIENCE_CATEGORIES.flatMap(g => g.items.map(item => ({ cat: g.cat, t: item.t, w: item.w })));
+    const SCIENCE_TOPIC_SET = new Set(SCIENCE_FLAT.map(x => x.t));
+
+    function weightageBadge(w) {
+      if (!w) return '';
+      if (w === 'High') return `<span class="badge b-danger">High Weightage</span>`;
+      if (w === 'Medium') return `<span class="badge b-warn">Medium Weightage</span>`;
+      if (w === 'Low') return `<span class="badge b-primary">Low Weightage</span>`;
+      return `<span class="badge b-primary">${w}</span>`;
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    function fmtTime(mins) {
+      const h24 = Math.floor(mins / 60) % 24;
+      const m = mins % 60;
+      const ampm = h24 >= 12 ? 'PM' : 'AM';
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return `${h12}:${String(m).padStart(2, '0')} ${ampm}`;
+    }
+
+    function fmtDuration(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h && m) return `${h}h ${m}m`;
+      if (h) return `${h}h`;
+      return `${m}m`;
+    }
+
+    function getTopicComplexityWeight(topic, slot, doneDate, refDate, revCount) {
+      let base = 1.0;
+      if (topic.includes("Mensuration") || topic.includes("Geometry") || topic.includes("Commercial Maths") || topic.includes("राजवंश") || topic.includes("अपवाह तंत्र") || topic.includes("1857") || topic.includes("एकीकरण") || topic.includes("स्थापत्य") || topic.includes("Life Processes") || topic.includes("Electricity") || topic.includes("Light") || topic.includes("Atoms") || topic.includes("Chemical Reactions")) {
+        base = 1.45;
+      } else if (topic.includes("Probability") || topic.includes("Square/Cube") || topic.includes("Solar System") || topic.includes("Biogeochemical") || topic.includes("प्रतीक चिह्न") || topic.includes("बोलियाँ")) {
+        base = 0.75;
+      } else if (topic.includes("High Weightage") || topic.includes("Biology") || topic.includes("Physics") || topic.includes("Chemistry")) {
+        base = 1.25;
+      }
+      const diffDays = Math.max(0, Math.floor((new Date(refDate + 'T00:00:00') - new Date(doneDate + 'T00:00:00')) / 86400000));
+      const recencyBoost = diffDays <= 7 ? 1.35 : 1.0;
+      const revisedBoost = revCount >= 1 ? 1.30 : 1.0;
+      return base * recencyBoost * revisedBoost;
+    }
+
+    const STORE_KEY = 'reet_mains_l2_planner_v31';
+    let state = JSON.parse(
+      localStorage.getItem(STORE_KEY) ||
+      localStorage.getItem('reet_mains_l2_planner_v30') ||
+      localStorage.getItem('reet_mains_l2_planner_v29') ||
+      localStorage.getItem('reet_mains_l2_planner_v28') ||
+      localStorage.getItem('reet_mains_l2_planner_v27') ||
+      localStorage.getItem('reet_mains_l2_planner_v26') ||
+      localStorage.getItem('reet_mains_l2_planner_v25') ||
+      localStorage.getItem('reet_mains_l2_planner_v24') ||
+      localStorage.getItem('reet_mains_l2_planner_v23') ||
+      localStorage.getItem('reet_mains_l2_planner_v22') ||
+      localStorage.getItem('reet_mains_l2_planner_v21') ||
+      localStorage.getItem('reet_mains_l2_planner_v20') ||
+      localStorage.getItem('reet_mains_l2_planner_v19') ||
+      localStorage.getItem('reet_mains_l2_planner_v18') ||
+      localStorage.getItem('reet_mains_l2_planner_v17') ||
+      localStorage.getItem('reet_mains_l2_planner_v16') ||
+      localStorage.getItem('reet_mains_l2_planner_v15') ||
+      localStorage.getItem('reet_mains_l2_planner_v14') ||
+      localStorage.getItem('reet_mains_l2_planner_v13') ||
+      localStorage.getItem('reet_mains_l2_planner_v12') ||
+      localStorage.getItem('reet_mains_l2_planner_v11') ||
+      localStorage.getItem('reet_mains_l2_planner_v10') ||
+      localStorage.getItem('reet_mains_l2_planner_v9') ||
+      localStorage.getItem('reet_mains_l2_planner_v8') ||
+      localStorage.getItem('reet_mains_l2_planner_v7') ||
+      localStorage.getItem('reet_mains_l2_planner_v6') ||
+      localStorage.getItem('reet_mains_l2_planner_v5') ||
+      '{}'
+    );
+    if (!state.startDate) state.startDate = getTodayLocalStr();
+    if (!state.completed) state.completed = {};
+    if (!state.completedTopics) state.completedTopics = {};
+    if (!state.customGkOverrides) state.customGkOverrides = {};
+    if (!state.customEveOverrides) state.customEveOverrides = {};
+    if (!state.rescheduled) state.rescheduled = [];
+    if (!state.revisionCounts) state.revisionCounts = {};
+    if (!state.revisionLogs) state.revisionLogs = {};
+    if (!state.carriedRevisions) state.carriedRevisions = [];
+    if (!state.satSubjectOverrides) state.satSubjectOverrides = {};
+    if (!state.sundayBlockOverrides) state.sundayBlockOverrides = {};
+    // v8: User-selected topics to include in revision ("ALL" or array of topic strings)
+    if (!state.selectedForRevision) state.selectedForRevision = null; // null means all completed are eligible; array means user explicitly checked specific topics
+    if (!state.revTabSubject) state.revTabSubject = 'ALL'; // 'ALL' | 'GK/Core' | 'Maths' | 'Science'
+    if (!state.dark) state.dark = false;
+    if (!state.targetDismissedDate) state.targetDismissedDate = '';
+    if (!Array.isArray(state.extraScheduleColumns)) state.extraScheduleColumns = [];
+    if (!state.customExtraOverrides || typeof state.customExtraOverrides !== 'object') state.customExtraOverrides = {};
+    if (!state.customExtraTopicsBySubject || typeof state.customExtraTopicsBySubject !== 'object') state.customExtraTopicsBySubject = {};
+
+    if (!state.timerByDate) state.timerByDate = {};
+    if (!state.threeTimersByDate) state.threeTimersByDate = {}; // { "YYYY-MM-DD": [ {totalSec, inWindowSec, running, lastTickTs}, ... ] }
+
+    const DEFAULT_SLOTS_CFG = [
+      { label: "Rajasthan GK (Morning)", start: "04:40", end: "06:15", targetHrs: 1.5 },
+      { label: "Rajasthan GK (Afternoon)", start: "14:00", end: "17:30", targetHrs: 3.5 },
+      { label: "Maths / Science (Evening)", start: "17:30", end: "21:00", targetHrs: 3.5 }
+    ];
+
+    if (!state.customTimeConfig || !Array.isArray(state.customTimeConfig) || state.customTimeConfig.length < 1) {
+      state.customTimeConfig = JSON.parse(JSON.stringify(DEFAULT_SLOTS_CFG));
+      [0,1,2].forEach(i => resetTimerAlertKey(`${viewDate}_t${i}`));
+      resetTimerAlertKey(`${viewDate}_total`);
+    }
+
+    const DEFAULT_SATURDAY_CFG = { start: "17:00", end: "21:00" };
+    if (!state.customSaturdayConfig || typeof state.customSaturdayConfig !== 'object' || !state.customSaturdayConfig.start || !state.customSaturdayConfig.end) {
+      state.customSaturdayConfig = JSON.parse(JSON.stringify(DEFAULT_SATURDAY_CFG));
+    }
+    function getSaturdayCfg() {
+      const c = state.customSaturdayConfig || DEFAULT_SATURDAY_CFG;
+      return {
+        start: c.start || DEFAULT_SATURDAY_CFG.start,
+        end: c.end || DEFAULT_SATURDAY_CFG.end
+      };
+    }
+    function getSaturdayRangeLabel() {
+      const c = getSaturdayCfg();
+      return `${formatTime12h(c.start)} – ${formatTime12h(c.end)}`;
+    }
+
+    const DEFAULT_SUNDAY_CFG = { start: "07:00", end: "20:00", lunchStart: "13:00", lunchEnd: "14:00" };
+    if (!state.customSundayConfig || typeof state.customSundayConfig !== 'object' || !state.customSundayConfig.start || !state.customSundayConfig.end) {
+      state.customSundayConfig = JSON.parse(JSON.stringify(DEFAULT_SUNDAY_CFG));
+    }
+    function getSundayCfg() {
+      const c = state.customSundayConfig || DEFAULT_SUNDAY_CFG;
+      return {
+        start: c.start || DEFAULT_SUNDAY_CFG.start,
+        end: c.end || DEFAULT_SUNDAY_CFG.end,
+        lunchStart: c.lunchStart || DEFAULT_SUNDAY_CFG.lunchStart,
+        lunchEnd: c.lunchEnd || DEFAULT_SUNDAY_CFG.lunchEnd
+      };
+    }
+    function getSundayRangeLabel() {
+      const c = getSundayCfg();
+      return `${formatTime12h(c.start)} – ${formatTime12h(c.end)}`;
+    }
+
+    function timeStrToMins(str) {
+      if (!str || !str.includes(':')) return 0;
+      const [h, m] = str.split(':').map(Number);
+      return (h || 0) * 60 + (m || 0);
+    }
+
+    function formatTime12h(str) {
+      const mins = timeStrToMins(str);
+      return fmtTime(mins);
+    }
+
+    function ensureThreeTimers(dateStr) {
+      const targetLen = (state.customTimeConfig || DEFAULT_SLOTS_CFG).length;
+      if (!Array.isArray(state.threeTimersByDate[dateStr])) {
+        state.threeTimersByDate[dateStr] = [];
+      }
+      const arr = state.threeTimersByDate[dateStr];
+      while (arr.length < targetLen) {
+        arr.push({ totalSec: 0, inWindowSec: 0, running: false, lastTickTs: null });
+      }
+      return arr;
+    }
+
+    function updateTimerLabel(idx, newVal) {
+      const cfg = state.customTimeConfig || DEFAULT_SLOTS_CFG;
+      if (!cfg[idx]) return;
+      const clean = String(newVal || '').trim() || `Timer ${idx + 1}`;
+      cfg[idx].label = clean;
+      const cfgInp = document.getElementById(`cfgLabel${idx + 1}`);
+      if (cfgInp) cfgInp.value = clean;
+      save();
+      const viewDate = document.getElementById('viewDateInput') ? document.getElementById('viewDateInput').value : getTodayLocalStr();
+      const info = getDefinedScheduleInfo(viewDate);
+      const hint = document.getElementById('timerWindowHint');
+      if (hint) hint.textContent = info.label;
+    }
+
+    function addNewTimerSlot() {
+      const label = prompt('New Timer Heading (e.g. Psychology / Revision):', 'New Study Slot');
+      if (label === null) return;
+      const start = prompt('Start Time (24h HH:MM, e.g. 21:00):', '21:00') || '21:00';
+      const end = prompt('End Time (24h HH:MM, e.g. 22:00):', '22:00') || '22:00';
+      const hrsRaw = prompt('Target Hours (e.g. 1):', '1') || '1';
+      const targetHrs = Math.max(0.25, parseFloat(hrsRaw) || 1);
+      if (!Array.isArray(state.customTimeConfig)) {
+        state.customTimeConfig = JSON.parse(JSON.stringify(DEFAULT_SLOTS_CFG));
+      }
+      state.customTimeConfig.push({
+        label: label.trim() || `Timer ${state.customTimeConfig.length + 1}`,
+        start: start.trim(),
+        end: end.trim(),
+        targetHrs
+      });
+      Object.keys(state.threeTimersByDate || {}).forEach(dStr => {
+        if (Array.isArray(state.threeTimersByDate[dStr])) {
+          state.threeTimersByDate[dStr].push({ totalSec: 0, inWindowSec: 0, running: false, lastTickTs: null });
+        }
+      });
+      save();
+      renderTimerStatus();
+    }
+
+    function deleteTimerSlot(idx) {
+      if (!Array.isArray(state.customTimeConfig) || state.customTimeConfig.length <= 1) {
+        alert('Kam se kam 1 timer rehna zaroori hai.');
+        return;
+      }
+      const name = state.customTimeConfig[idx]?.label || `Timer ${idx + 1}`;
+      if (!confirm(`"${name}" timer ko remove karein?`)) return;
+      state.customTimeConfig.splice(idx, 1);
+      Object.keys(state.threeTimersByDate || {}).forEach(dStr => {
+        if (Array.isArray(state.threeTimersByDate[dStr]) && idx < state.threeTimersByDate[dStr].length) {
+          state.threeTimersByDate[dStr].splice(idx, 1);
+        }
+      });
+      save();
+      renderTimerStatus();
+    }
+
+    function getDefinedScheduleInfo(dateStr) {
+      const cfg = state.customTimeConfig || DEFAULT_SLOTS_CFG;
+      const windows = cfg.map(c => [timeStrToMins(c.start), timeStrToMins(c.end)]);
+      const totalTargetHrs = cfg.reduce((s, c) => s + (parseFloat(c.targetHrs) || 0), 0);
+      const label = cfg.map((c, i) => `T${i+1}: ${formatTime12h(c.start)}–${formatTime12h(c.end)}`).join(' • ');
+      return {
+        label,
+        targetSec: Math.round(totalTargetHrs * 3600),
+        windows
+      };
+    }
+
+    function isMinuteInWindows(minsOfDay, windows) {
+      return windows.some(([s, e]) => minsOfDay >= s && minsOfDay < e);
+    }
+
+    function formatHMS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const rem = s % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function toggleTimeSettingsPanel() {
+      const p = document.getElementById('timeSettingsPanel');
+      if (!p) return;
+      const open = p.style.display === 'none';
+      p.style.display = open ? 'block' : 'none';
+      if (open) {
+        const cfg = state.customTimeConfig || DEFAULT_SLOTS_CFG;
+        for (let i = 0; i < 3; i++) {
+          document.getElementById(`cfgLabel${i+1}`).value = cfg[i].label;
+          document.getElementById(`cfgStart${i+1}`).value = cfg[i].start;
+          document.getElementById(`cfgEnd${i+1}`).value = cfg[i].end;
+          document.getElementById(`cfgHrs${i+1}`).value = cfg[i].targetHrs;
+        }
+        const sat = getSaturdayCfg();
+        if (document.getElementById('cfgSatStart')) document.getElementById('cfgSatStart').value = sat.start;
+        if (document.getElementById('cfgSatEnd')) document.getElementById('cfgSatEnd').value = sat.end;
+        const sun = getSundayCfg();
+        if (document.getElementById('cfgSunStart')) document.getElementById('cfgSunStart').value = sun.start;
+        if (document.getElementById('cfgSunEnd')) document.getElementById('cfgSunEnd').value = sun.end;
+        if (document.getElementById('cfgSunLunchStart')) document.getElementById('cfgSunLunchStart').value = sun.lunchStart;
+        if (document.getElementById('cfgSunLunchEnd')) document.getElementById('cfgSunLunchEnd').value = sun.lunchEnd;
+        syncManualInputsFromConfig();
+      }
+    }
+
+
+    function parseFlexibleTimeTo24h(raw) {
+      const s = String(raw || '').trim().toUpperCase();
+      if (!s) return null;
+      // Match "HH:MM AM/PM" or "H:MM AM/PM" or "HH:MM"
+      let m = s.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/);
+      if (m) {
+        let h = parseInt(m[1], 10);
+        const min = parseInt(m[2], 10);
+        const ap = m[3] || '';
+        if (min < 0 || min > 59) return null;
+        if (ap === 'AM') {
+          if (h < 1 || h > 12) return null;
+          h = h % 12;
+        } else if (ap === 'PM') {
+          if (h < 1 || h > 12) return null;
+          h = (h % 12) + 12;
+        } else {
+          if (h < 0 || h > 23) return null;
+        }
+        return `${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')}`;
+      }
+      return null;
+    }
+
+    function syncManualInputsFromConfig() {
+      const cfg = state.customTimeConfig || DEFAULT_SLOTS_CFG;
+      for (let i = 0; i < 3; i++) {
+        const sId = `cfgStart${i+1}`, eId = `cfgEnd${i+1}`;
+        const sInp = document.getElementById(sId), eInp = document.getElementById(eId);
+        const sTxt = document.getElementById(`txt_${sId}`), eTxt = document.getElementById(`txt_${eId}`);
+        if (sInp) sInp.value = cfg[i].start;
+        if (eInp) eInp.value = cfg[i].end;
+        if (sTxt) sTxt.value = formatTime12h(cfg[i].start);
+        if (eTxt) eTxt.value = formatTime12h(cfg[i].end);
+      }
+      const sat = getSaturdayCfg();
+      [
+        ['cfgSatStart', sat.start],
+        ['cfgSatEnd', sat.end]
+      ].forEach(([id, val]) => {
+        const inp = document.getElementById(id);
+        const txt = document.getElementById(`txt_${id}`);
+        if (inp) inp.value = val;
+        if (txt) txt.value = formatTime12h(val);
+      });
+      const sun = getSundayCfg();
+      [
+        ['cfgSunStart', sun.start],
+        ['cfgSunEnd', sun.end],
+        ['cfgSunLunchStart', sun.lunchStart],
+        ['cfgSunLunchEnd', sun.lunchEnd]
+      ].forEach(([id, val]) => {
+        const inp = document.getElementById(id);
+        const txt = document.getElementById(`txt_${id}`);
+        if (inp) inp.value = val;
+        if (txt) txt.value = formatTime12h(val);
+      });
+    }
+
+    function applyManualSlotTime(inputId) {
+      const txt = document.getElementById(`txt_${inputId}`);
+      const inp = document.getElementById(inputId);
+      if (!txt || !inp) return;
+      const parsed24 = parseFlexibleTimeTo24h(txt.value);
+      if (!parsed24) {
+        alert('Time format sahi likhein, jaise: 04:40 AM ya 05:30 PM');
+        return;
+      }
+      inp.value = parsed24;
+      txt.value = formatTime12h(parsed24);
+      const cfg = state.customTimeConfig || DEFAULT_SLOTS_CFG;
+      for (let i = 0; i < 3; i++) {
+        const lbl = document.getElementById(`cfgLabel${i+1}`);
+        const st = document.getElementById(`cfgStart${i+1}`);
+        const en = document.getElementById(`cfgEnd${i+1}`);
+        const hr = document.getElementById(`cfgHrs${i+1}`);
+        if (lbl && !lbl.value) lbl.value = cfg[i].label;
+        if (st && !st.value) st.value = cfg[i].start;
+        if (en && !en.value) en.value = cfg[i].end;
+        if (hr && !hr.value) hr.value = cfg[i].targetHrs;
+      }
+      saveTimeSettings();
+    }
+
+    function saveTimeSettings() {
+      const updated = [];
+      for (let i = 0; i < 3; i++) {
+        updated.push({
+          label: document.getElementById(`cfgLabel${i+1}`).value.trim() || DEFAULT_SLOTS_CFG[i].label,
+          start: document.getElementById(`cfgStart${i+1}`).value || DEFAULT_SLOTS_CFG[i].start,
+          end: document.getElementById(`cfgEnd${i+1}`).value || DEFAULT_SLOTS_CFG[i].end,
+          targetHrs: Math.max(0.25, parseFloat(document.getElementById(`cfgHrs${i+1}`).value) || DEFAULT_SLOTS_CFG[i].targetHrs)
+        });
+      }
+      state.customTimeConfig = updated;
+      if (document.getElementById('cfgSatStart')) {
+        state.customSaturdayConfig = {
+          start: document.getElementById('cfgSatStart').value || DEFAULT_SATURDAY_CFG.start,
+          end: document.getElementById('cfgSatEnd').value || DEFAULT_SATURDAY_CFG.end
+        };
+      }
+      if (document.getElementById('cfgSunStart')) {
+        state.customSundayConfig = {
+          start: document.getElementById('cfgSunStart').value || DEFAULT_SUNDAY_CFG.start,
+          end: document.getElementById('cfgSunEnd').value || DEFAULT_SUNDAY_CFG.end,
+          lunchStart: document.getElementById('cfgSunLunchStart').value || DEFAULT_SUNDAY_CFG.lunchStart,
+          lunchEnd: document.getElementById('cfgSunLunchEnd').value || DEFAULT_SUNDAY_CFG.lunchEnd
+        };
+      }
+      save();
+      document.getElementById('timeSettingsPanel').style.display = 'none';
+      renderTimerStatus();
+      renderToday(document.getElementById('viewDateInput').value);
+    }
+
+    function resetTimeSettingsToDefault() {
+      state.customTimeConfig = JSON.parse(JSON.stringify(DEFAULT_SLOTS_CFG));
+      state.customSaturdayConfig = JSON.parse(JSON.stringify(DEFAULT_SATURDAY_CFG));
+      state.customSundayConfig = JSON.parse(JSON.stringify(DEFAULT_SUNDAY_CFG));
+      save();
+      for (let i = 0; i < 3; i++) {
+        document.getElementById(`cfgLabel${i+1}`).value = state.customTimeConfig[i].label;
+        document.getElementById(`cfgStart${i+1}`).value = state.customTimeConfig[i].start;
+        document.getElementById(`cfgEnd${i+1}`).value = state.customTimeConfig[i].end;
+        document.getElementById(`cfgHrs${i+1}`).value = state.customTimeConfig[i].targetHrs;
+      }
+      syncManualInputsFromConfig();
+      renderTimerStatus();
+      renderToday(document.getElementById('viewDateInput').value);
+    }
+
+    function syncRunningTimerElapsed() {
+      const now = Date.now();
+      let changed = false;
+      Object.keys(state.threeTimersByDate).forEach(dStr => {
+        const arr = state.threeTimersByDate[dStr];
+        if (!Array.isArray(arr)) return;
+        const info = getDefinedScheduleInfo(dStr);
+        arr.forEach((entry, idx) => {
+          if (entry && entry.running && entry.lastTickTs) {
+            const elapsedSec = Math.floor((now - entry.lastTickTs) / 1000);
+            if (elapsedSec > 0) {
+              const curDt = new Date(now);
+              const minsNow = curDt.getHours() * 60 + curDt.getMinutes();
+              entry.totalSec = (entry.totalSec || 0) + elapsedSec;
+              if (isMinuteInWindows(minsNow, [info.windows[idx]])) {
+                entry.inWindowSec = (entry.inWindowSec || 0) + elapsedSec;
+              }
+              entry.lastTickTs = entry.lastTickTs + elapsedSec * 1000;
+              changed = true;
+            }
+          }
+        });
+      });
+      if (changed) localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    }
+
+    function toggleSingleTimer(idx) {
+      unlockTimerAudio();
+      const viewDate = document.getElementById('viewDateInput').value || getTodayLocalStr();
+      syncRunningTimerElapsed();
+      const arr = ensureThreeTimers(viewDate);
+      const entry = arr[idx];
+      if (entry.running) {
+        entry.running = false;
+        entry.lastTickTs = null;
+      } else {
+        entry.running = true;
+        entry.lastTickTs = Date.now();
+      }
+      save();
+      renderTimerStatus();
+    }
+
+    function addManualTimerMins(idx, mins) {
+      const viewDate = document.getElementById('viewDateInput').value || getTodayLocalStr();
+      syncRunningTimerElapsed();
+      const arr = ensureThreeTimers(viewDate);
+      const entry = arr[idx];
+      const info = getDefinedScheduleInfo(viewDate);
+      const nowDt = new Date();
+      const minsNow = nowDt.getHours() * 60 + nowDt.getMinutes();
+      const addSec = mins * 60;
+      entry.totalSec = (entry.totalSec || 0) + addSec;
+      if (isMinuteInWindows(minsNow, [info.windows[idx]])) {
+        entry.inWindowSec = (entry.inWindowSec || 0) + addSec;
+      }
+      save();
+      renderTimerStatus();
+    }
+
+    function resetSingleTimer(idx) {
+      const viewDate = document.getElementById('viewDateInput').value || getTodayLocalStr();
+      const arr = ensureThreeTimers(viewDate);
+      arr[idx] = { totalSec: 0, inWindowSec: 0, running: false, lastTickTs: null };
+      resetTimerAlertKey(`${viewDate}_t${idx}`);
+      resetTimerAlertKey(`${viewDate}_total`);
+      state.customTimeConfig[idx] = JSON.parse(JSON.stringify(DEFAULT_SLOTS_CFG[idx]));
+      save();
+      renderTimerStatus();
+      renderToday(viewDate);
+    }
+
+    function resetAllDayTimers() {
+      const viewDate = document.getElementById('viewDateInput').value || getTodayLocalStr();
+      state.threeTimersByDate[viewDate] = [
+        { totalSec: 0, inWindowSec: 0, running: false, lastTickTs: null },
+        { totalSec: 0, inWindowSec: 0, running: false, lastTickTs: null },
+        { totalSec: 0, inWindowSec: 0, running: false, lastTickTs: null }
+      ];
+      state.customTimeConfig = JSON.parse(JSON.stringify(DEFAULT_SLOTS_CFG));
+      save();
+      renderTimerStatus();
+      renderToday(viewDate);
+    }
+
+    function setTimerGoalHrs(idx, val, skipRerender = false) {
+      if (val === '' || val === '.' || val === '-') return;
+      const parsed = parseFloat(val);
+      if (isNaN(parsed)) return;
+      const hrs = Math.min(16, Math.max(0.1, parsed));
+      state.customTimeConfig[idx].targetHrs = hrs;
+      const _vd = (document.getElementById('viewDateInput') && document.getElementById('viewDateInput').value) || getTodayLocalStr();
+      resetTimerAlertKey(`${_vd}_t${idx}`);
+      resetTimerAlertKey(`${_vd}_total`);
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      updateStats();
+      if (!skipRerender) renderTimerStatus();
+    }
+
+
+    // --- Timer Sound, Voice & Hourly Left Alerts (v34) ---
+    const timerAlertTracker = {
+      audioCtx: null,
+      announcedHoursByKey: {},
+      completedByKey: {}
+    };
+
+    function unlockTimerAudio() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!timerAlertTracker.audioCtx) timerAlertTracker.audioCtx = new AudioCtx();
+        if (timerAlertTracker.audioCtx.state === 'suspended') {
+          timerAlertTracker.audioCtx.resume().catch(() => {});
+        }
+        if ('Notification' in window && Notification.permission === 'default') {
+          Notification.requestPermission().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function playTimerAlertSound(type = 'hourly') {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!timerAlertTracker.audioCtx) timerAlertTracker.audioCtx = new AudioCtx();
+        const ctx = timerAlertTracker.audioCtx;
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+
+        const notes = type === 'complete'
+          ? [523.25, 659.25, 783.99, 1046.5] // C5-E5-G5-C6 completion chime
+          : [587.33, 880];                    // D5-A5 hourly reminder
+
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const start = ctx.currentTime + idx * (type === 'complete' ? 0.16 : 0.18);
+          const dur = type === 'complete' ? 0.35 : 0.24;
+
+          osc.type = type === 'complete' ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.24, start + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + dur + 0.02);
+        });
+      } catch (e) {}
+    }
+
+    function speakTimerAlert(text) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'hi-IN';
+        utter.rate = 1;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function notifyTimerAlert(title, body) {
+      try {
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification(title, { body, tag: 'reet-timer-alert', renotify: true });
+        }
+      } catch (e) {}
+    }
+
+    function resetTimerAlertKey(key) {
+      delete timerAlertTracker.announcedHoursByKey[key];
+      delete timerAlertTracker.completedByKey[key];
+    }
+
+    function checkSingleTimerAlerts(key, remSec, elapsedSec, goalSec, isRunning, label) {
+      if (!isRunning || goalSec <= 0) return;
+
+      // 1) Every 1 hour left alert (e.g., 3 hr, 2 hr, 1 hr remaining)
+      if (remSec > 0 && remSec <= goalSec) {
+        const hrsLeft = Math.floor(remSec / 3600);
+        const nearHourMark = (remSec % 3600) <= 1;
+        if (hrsLeft >= 1 && nearHourMark) {
+          if (!timerAlertTracker.announcedHoursByKey[key]) {
+            timerAlertTracker.announcedHoursByKey[key] = new Set();
+          }
+          if (!timerAlertTracker.announcedHoursByKey[key].has(hrsLeft)) {
+            timerAlertTracker.announcedHoursByKey[key].add(hrsLeft);
+            const msg = `${label}: target complete karne ke liye ${hrsLeft} hr शेष`;
+            playTimerAlertSound('hourly');
+            notifyTimerAlert('REET Planner Timer', msg);
+            speakTimerAlert(msg);
+            if (typeof showToast === 'function') showToast(msg);
+          }
+        }
+      }
+
+      // 2) Timer complete alert with sound
+      if (elapsedSec >= goalSec && !timerAlertTracker.completedByKey[key]) {
+        timerAlertTracker.completedByKey[key] = true;
+        const doneMsg = `${label} complete ho gaya!`;
+        playTimerAlertSound('complete');
+        notifyTimerAlert('Target Complete', doneMsg);
+        speakTimerAlert(doneMsg);
+        if (typeof showToast === 'function') showToast(doneMsg);
+      }
+    }
+
+    function renderTimerStatus() {
+      const disp = document.getElementById('timerDisplay');
+      const container = document.getElementById('threeTimersContainer');
+      if (!disp || !container) return;
+
+      syncRunningTimerElapsed();
+      const viewDate = document.getElementById('viewDateInput').value || getTodayLocalStr();
+      const arr = ensureThreeTimers(viewDate);
+      const cfg = state.customTimeConfig || DEFAULT_SLOTS_CFG;
+      const info = getDefinedScheduleInfo(viewDate);
+
+      let totalAllSec = 0;
+      let totalInWinSec = 0;
+
+      const activeEl = document.activeElement;
+      const isEditingGoal = activeEl && activeEl.id && (activeEl.id.startsWith('goalHrsInput_') || activeEl.id.startsWith('timerLabelInput_'));
+      if (isEditingGoal) return;
+
+      container.innerHTML = cfg.map((c, i) => {
+        const t = arr[i];
+        totalAllSec += (t.totalSec || 0);
+        totalInWinSec += (t.inWindowSec || 0);
+        const goalSec = Math.round((parseFloat(c.targetHrs) || 1) * 3600);
+        const pct = Math.min(100, Math.round(((t.totalSec || 0) / goalSec) * 100));
+        const remSec = Math.max(0, goalSec - (t.totalSec || 0));
+        checkSingleTimerAlerts(`${viewDate}_t${i}`, remSec, (t.totalSec || 0), goalSec, !!t.running, `Timer ${i+1} (${c.label})`);
+        return `
+          <div class="mini-timer-card ${t.running ? 'active-timer' : ''}">
+            <div class="row" style="gap:4px;">
+              <input type="text" id="timerLabelInput_${i}" value="${String(c.label || '').replace(/"/g, '&quot;')}" onchange="updateTimerLabel(${i}, this.value)" title="Click to edit heading" style="flex:1;font-weight:700;font-size:0.82rem;background:transparent;border:1px dashed var(--border);border-radius:6px;padding:2px 6px;color:var(--text);min-width:0;" />
+              <span class="badge ${t.totalSec >= goalSec ? 'b-success' : 'b-primary'}">${pct}%</span>
+              ${cfg.length > 1 ? `<button class="sec sm" title="Remove Timer" onclick="deleteTimerSlot(${i})" style="padding:2px 6px;font-size:0.7rem;">✕</button>` : ''}
+            </div>
+            <div style="font-size:0.72rem;color:var(--muted);">
+              Defined: <strong>${formatTime12h(c.start)} – ${formatTime12h(c.end)}</strong>
+            </div>
+            <div class="mini-timer-clock">${formatHMS(t.totalSec || 0)}</div>
+            <div class="bar" style="margin-top:0;"><div class="bar-fill" style="width:${pct}%"></div></div>
+            <div class="time-input-row">
+              Goal (hrs):
+              <input type="number" id="goalHrsInput_${i}" step="0.25" min="0.25" max="16" value="${c.targetHrs}" oninput="setTimerGoalHrs(${i}, this.value, true)" onchange="setTimerGoalHrs(${i}, this.value, false)" style="width:68px;" />
+              <span style="color:var(--muted);font-size:0.72rem;">Left: ${fmtDuration(Math.ceil(remSec / 60))}</span>
+            </div>
+            <div class="row" style="gap:4px;margin-top:4px;">
+              <button class="sm" onclick="toggleSingleTimer(${i})">${t.running ? '⏸ Pause' : '▶ Start'}</button>
+              <button class="sec sm" onclick="addManualTimerMins(${i}, 15)">+15m</button>
+              <button class="sec sm" onclick="addManualTimerMins(${i}, 30)">+30m</button>
+              <button class="sec sm" onclick="resetSingleTimer(${i})">↺</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      disp.textContent = formatHMS(totalAllSec);
+      document.getElementById('timerWindowHint').textContent = info.label;
+      document.getElementById('timerTargetSub').textContent = `Total Set Goal: ${fmtDuration(Math.round(info.targetSec / 60))} • In Defined Time: ${formatHMS(totalInWinSec)}`;
+
+      const targetSec = info.targetSec;
+      const anyRunning = arr.some(x => !!x.running);
+      checkSingleTimerAlerts(`${viewDate}_total`, Math.max(0, targetSec - totalAllSec), totalAllSec, targetSec, anyRunning, 'Daily Total Target');
+
+      // 1. Defined time window status
+      const winBadgeEl = document.getElementById('definedWindowStatusBadge');
+      const winDetEl = document.getElementById('definedWindowDetail');
+      if (totalInWinSec >= targetSec) {
+        winBadgeEl.innerHTML = `<span class="status-chip st-met">✅ Defined Time Target Met</span>`;
+        winDetEl.textContent = `Defined slot me ${fmtDuration(Math.round(totalInWinSec / 60))} study ki.`;
+      } else if (totalInWinSec > 0) {
+        winBadgeEl.innerHTML = `<span class="status-chip st-prog">⏳ In Defined Time (${fmtDuration(Math.round(totalInWinSec / 60))} / ${fmtDuration(Math.round(targetSec / 60))})</span>`;
+        winDetEl.textContent = `Defined time slot me ${fmtDuration(Math.max(0, Math.round((targetSec - totalInWinSec) / 60)))} aur baki.`;
+      } else {
+        winBadgeEl.innerHTML = `<span class="status-chip st-miss">❌ Defined Time Me Study Nahi Hui</span>`;
+        winDetEl.textContent = `Defined timing slots me 0m timer chala.`;
+      }
+
+      // 2. Total set hours status
+      const totBadgeEl = document.getElementById('totalHoursStatusBadge');
+      const totDetEl = document.getElementById('totalHoursDetail');
+      const offTimeSec = Math.max(0, totalAllSec - totalInWinSec);
+      if (totalAllSec >= targetSec) {
+        totBadgeEl.innerHTML = `<span class="status-chip st-met">✅ Set Hours Completed (${fmtDuration(Math.round(totalAllSec / 60))})</span>`;
+        totDetEl.textContent = offTimeSec > 0
+          ? `Defined time ke bahar bhi ${fmtDuration(Math.round(offTimeSec / 60))} padh kar total target poora kiya!`
+          : `Poora set target defined time ke andar complete!`;
+      } else {
+        const remMin = Math.max(0, Math.round((targetSec - totalAllSec) / 60));
+        totBadgeEl.innerHTML = `<span class="status-chip st-prog">⏱ ${fmtDuration(Math.round(totalAllSec / 60))} / ${fmtDuration(Math.round(targetSec / 60))} Done</span>`;
+        totDetEl.textContent = offTimeSec > 0
+          ? `Off-time study: ${fmtDuration(Math.round(offTimeSec / 60))} • ${remMin}m aur baki.`
+          : `${remMin}m aur study karni hai set target ke liye.`;
+      }
+    }
+
+    setInterval(renderTimerStatus, 1000);
+
+    function save() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      updateStats();
+    }
+
+    function formatLocalDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getTodayLocalStr() {
+      return formatLocalDate(new Date());
+    }
+
+    function addDays(dateStr, n) {
+      const parts = dateStr.split('-').map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      d.setDate(d.getDate() + n);
+      return formatLocalDate(d);
+    }
+
+    function getDayIndex(dateStr) {
+      const sp = state.startDate.split('-').map(Number);
+      const cp = dateStr.split('-').map(Number);
+      const s = new Date(sp[0], sp[1] - 1, sp[2]);
+      const c = new Date(cp[0], cp[1] - 1, cp[2]);
+      return Math.round((c - s) / 86400000) + 1;
+    }
+
+    function getNextRevisionDate(afterDateStr) {
+      for (let i = 1; i <= 14; i++) {
+        const dStr = addDays(afterDateStr, i);
+        const dt = new Date(dStr + 'T00:00:00');
+        const dow = dt.getDay();
+        const dIdx = getDayIndex(dStr);
+        if (dow === 0 || dow === 6 || dIdx >= 121) return dStr;
+      }
+      return addDays(afterDateStr, 1);
+    }
+
+    function getBaseSlotTopic(dateStr, slotType) {
+      const dIdx = getDayIndex(dateStr);
+      const dt = new Date(dateStr + 'T00:00:00');
+      const dow = dt.getDay();
+      const dom = dt.getDate();
+      const isWeekend = (dow === 0 || dow === 6);
+
+      let phase = 1;
+      if (dIdx >= 121 && dIdx <= 150) phase = 2;
+      else if (dIdx >= 151) phase = 3;
+
+      if (slotType === 'gk') {
+        if (state.customGkOverrides[dateStr]) return state.customGkOverrides[dateStr];
+        if (phase === 1 && dIdx > 90 && dIdx <= 120) {
+          return CORE_M4[Math.floor((dIdx - 91) / 2) % CORE_M4.length];
+        } else if (phase === 2) {
+          return "Rev 1: " + ALL_GK_FLAT[(dIdx - 121) % ALL_GK_FLAT.length].title;
+        } else if (phase === 3) {
+          return "Rev 2 (Mock/PYQ): " + ALL_GK_FLAT[(dIdx - 151) % ALL_GK_FLAT.length].title;
+        } else {
+          return ALL_GK_FLAT[Math.max(0, Math.floor((dIdx - 1) / 3)) % ALL_GK_FLAT.length].title;
+        }
+      } else {
+        if (state.customEveOverrides[dateStr]) return state.customEveOverrides[dateStr];
+        if (isWeekend) return "Weekly Cyclic Revision";
+        // Atleast 3 days per topic in Phase 1 (Days 1..120)
+        const threeDayIdx = phase === 1 ? Math.max(0, Math.floor((dIdx - 1) / 3)) : Math.max(0, dIdx - 1);
+        if (dom <= 15) {
+          const m = MATHS_FLAT[threeDayIdx % MATHS_FLAT.length];
+          return (phase > 1 ? `Rev ${phase-1}: ` : "") + m.t;
+        } else {
+          const s = SCIENCE_FLAT[threeDayIdx % SCIENCE_FLAT.length];
+          return (phase > 1 ? `Rev ${phase-1}: ` : "") + s.t;
+        }
+      }
+    }
+
+    // Strict subject classification so Maths and Science never mix up
+    function detectSubjectGroup(slot, topic) {
+      const clean = topic.replace(/\s*\[(High|Medium|Low) Weightage\]$/i, '').trim();
+      if (Array.isArray(state.extraScheduleColumns)) {
+        for (const ek of state.extraScheduleColumns) {
+          const elist = getSyllabusItemsForSubject(ek);
+          if (elist.some(it => cleanSingleTopicName(it) === clean)) return ek;
+        }
+      }
+      if (MATHS_TOPIC_SET.has(clean)) return 'Maths';
+      if (SCIENCE_TOPIC_SET.has(clean)) return 'Science';
+      if (slot === 'gk') return 'GK/Core';
+      const low = clean.toLowerCase();
+      if (low.startsWith('biology:') || low.startsWith('physics:') || low.startsWith('chemistry:') || clean.includes('जीव') || clean.includes('भौतिक') || clean.includes('रसायन')) {
+        return 'Science';
+      }
+      return 'Maths';
+    }
+
+    function getAllCompletedTopics(upToDateStr, inclusive = true) {
+      const seen = new Set();
+      const list = [];
+      // 1. Per-topic checkboxes (v16)
+      Object.keys(state.completedTopics || {}).forEach(topic => {
+        const dStr = state.completedTopics[topic];
+        if (!dStr) return;
+        if (upToDateStr) {
+          if (inclusive ? dStr > upToDateStr : dStr >= upToDateStr) return;
+        }
+        const clean = cleanSingleTopicName(topic);
+        if (!clean || seen.has(clean)) return;
+        seen.add(clean);
+        const subj = detectSubjectGroup('', clean);
+        const count = state.revisionCounts[clean] || 0;
+        const isSelected = state.selectedForRevision === null ? true : state.selectedForRevision.includes(clean);
+        list.push({
+          date: dStr,
+          slot: subj === 'GK/Core' ? 'GK/Core' : 'Maths/Sci',
+          subject: subj,
+          topic: clean,
+          revCount: count,
+          isSelectedForRev: isSelected
+        });
+      });
+      // 2. Slot-level checkboxes (split multi-topic strings cleanly)
+      const keys = Object.keys(state.completed).filter(k => state.completed[k]).sort();
+      keys.forEach(k => {
+        const m = k.match(/^(\d{4}-\d{2}-\d{2})_(gk|eve)$/);
+        if (!m) return;
+        const dStr = m[1];
+        const slot = m[2];
+        if (upToDateStr) {
+          if (inclusive ? dStr > upToDateStr : dStr >= upToDateStr) return;
+        }
+        let rawTopic = getBaseSlotTopic(dStr, slot);
+        if (rawTopic === "Weekly Cyclic Revision" || rawTopic.startsWith("Weekly Cyclic Revision")) return;
+        splitTopicsList(rawTopic).forEach(part => {
+          const clean = cleanSingleTopicName(part);
+          if (!clean || seen.has(clean)) return;
+          seen.add(clean);
+          const count = state.revisionCounts[clean] || 0;
+          const isSelected = state.selectedForRevision === null ? true : state.selectedForRevision.includes(clean);
+          list.push({
+            date: dStr,
+            slot: slot === 'gk' ? 'GK/Core' : 'Maths/Sci',
+            subject: detectSubjectGroup(slot, clean),
+            topic: clean,
+            revCount: count,
+            isSelectedForRev: isSelected
+          });
+        });
+      });
+      return list;
+    }
+
+    function toggleTopicSelectionForRevision(topic) {
+      const allTopics = getAllCompletedTopics(null, true).map(x => x.topic);
+      if (state.selectedForRevision === null) {
+        state.selectedForRevision = [...allTopics];
+      }
+      const idx = state.selectedForRevision.indexOf(topic);
+      if (idx >= 0) {
+        state.selectedForRevision.splice(idx, 1);
+      } else {
+        state.selectedForRevision.push(topic);
+      }
+      save();
+      renderRevisionTab();
+      renderToday(document.getElementById('viewDateInput').value);
+      renderTimerStatus();
+    }
+
+    function selectAllCompletedForRevision(selectAll) {
+      if (selectAll) {
+        state.selectedForRevision = getAllCompletedTopics(null, true).map(x => x.topic);
+      } else {
+        state.selectedForRevision = [];
+      }
+      save();
+      renderRevisionTab();
+      renderToday(document.getElementById('viewDateInput').value);
+      renderTimerStatus();
+    }
+
+    function markTopicRevised(dateStr, topic) {
+      if (!state.revisionLogs[dateStr]) state.revisionLogs[dateStr] = {};
+      const curStatus = state.revisionLogs[dateStr][topic];
+      if (curStatus === 'done') {
+        delete state.revisionLogs[dateStr][topic];
+        state.revisionCounts[topic] = Math.max(0, (state.revisionCounts[topic] || 1) - 1);
+      } else {
+        state.revisionLogs[dateStr][topic] = 'done';
+        state.revisionCounts[topic] = (state.revisionCounts[topic] || 0) + 1;
+        state.carriedRevisions = state.carriedRevisions.filter(c => !(c.topic === topic && c.targetRevDate <= dateStr));
+      }
+      save();
+      renderToday(document.getElementById('viewDateInput').value);
+      renderTimerStatus();
+      if (document.getElementById('panel-revision').style.display !== 'none') renderRevisionTab();
+      if (document.getElementById('targetModal').classList.contains('open')) openTargetModal();
+    }
+
+    function carryForwardRevision(fromDateStr, topic) {
+      const nextDate = getNextRevisionDate(fromDateStr);
+      if (!state.revisionLogs[fromDateStr]) state.revisionLogs[fromDateStr] = {};
+      state.revisionLogs[fromDateStr][topic] = 'missed';
+      const exists = state.carriedRevisions.some(c => c.topic === topic && c.targetRevDate === nextDate);
+      if (!exists) {
+        state.carriedRevisions.push({ topic, missedOn: fromDateStr, targetRevDate: nextDate });
+      }
+      save();
+      renderToday(document.getElementById('viewDateInput').value);
+      renderTimerStatus();
+      if (document.getElementById('panel-revision').style.display !== 'none') renderRevisionTab();
+    }
+
+    function quickBumpRevisionCount(topic, delta) {
+      const nextVal = Math.max(0, (state.revisionCounts[topic] || 0) + delta);
+      state.revisionCounts[topic] = nextVal;
+      save();
+      renderRevisionTab();
+      renderToday(document.getElementById('viewDateInput').value);
+      renderTimerStatus();
+    }
+
+    function setSatSubject(dateStr, subj) {
+      state.satSubjectOverrides[dateStr] = subj;
+      save();
+      renderToday(document.getElementById('viewDateInput').value);
+      renderTimerStatus();
+      if (document.getElementById('targetModal').classList.contains('open')) openTargetModal();
+    }
+
+    function buildWeekendTimeBlocks(dateStr, isSaturday, allPrevCompleted) {
+      // Only include topics user selected for revision (if user customized selection)
+      const eligible = (allPrevCompleted || []).filter(t => t.isSelectedForRev);
+      if (!eligible.length) return [];
+
+      let topics = [...eligible];
+      let chosenSatSubject = '';
+      if (isSaturday) {
+        const defaultSubj = new Date(dateStr + 'T00:00:00').getDate() <= 15 ? 'Maths' : 'Science';
+        chosenSatSubject = state.satSubjectOverrides[dateStr] || defaultSubj;
+        const filtered = topics.filter(t => t.subject === chosenSatSubject);
+        topics = filtered.length ? filtered : topics;
+      }
+
+      const weighted = topics.map(t => ({
+        ...t,
+        weight: getTopicComplexityWeight(t.topic, t.slot, t.date, dateStr, t.revCount)
+      }));
+      weighted.sort((a, b) => b.weight - a.weight);
+
+      const totalWeight = weighted.reduce((s, x) => s + x.weight, 0) || 1;
+      const satCfg = getSaturdayCfg();
+      const sunCfg = getSundayCfg();
+      const startMins = isSaturday ? timeStrToMins(satCfg.start) : timeStrToMins(sunCfg.start);
+      const endMins = isSaturday ? timeStrToMins(satCfg.end) : timeStrToMins(sunCfg.end);
+      const lunchStart = timeStrToMins(sunCfg.lunchStart);
+      const lunchEnd = timeStrToMins(sunCfg.lunchEnd);
+      let lunchDur = 0;
+      if (!isSaturday && lunchEnd > lunchStart && lunchStart >= startMins && lunchEnd <= endMins) {
+        lunchDur = lunchEnd - lunchStart;
+      }
+      const totalStudyMins = isSaturday ? Math.max(30, endMins - startMins) : Math.max(60, (endMins - startMins) - lunchDur);
+
+      let allocated = weighted.map(t => {
+        const raw = (t.weight / totalWeight) * totalStudyMins;
+        return { ...t, mins: Math.max(15, Math.round(raw / 15) * 15) };
+      });
+      let diff = totalStudyMins - allocated.reduce((s, x) => s + x.mins, 0);
+      if (allocated.length) allocated[0].mins = Math.max(15, allocated[0].mins + diff);
+
+      let cursor = startMins;
+      let lunchInserted = false;
+      const blocks = [];
+
+      allocated.forEach(item => {
+        if (!isSaturday && !lunchInserted && cursor >= lunchStart) {
+          blocks.push({ isLunch: true, start: lunchStart, end: lunchEnd, mins: 60 });
+          cursor = lunchEnd;
+          lunchInserted = true;
+        }
+        let dur = item.mins;
+        if (!isSaturday && !lunchInserted && cursor < lunchStart && cursor + dur > lunchStart) {
+          const part1 = lunchStart - cursor;
+          blocks.push({ ...item, start: cursor, end: lunchStart, mins: part1, isSplit: true });
+          blocks.push({ isLunch: true, start: lunchStart, end: lunchEnd, mins: 60 });
+          cursor = lunchEnd;
+          lunchInserted = true;
+          const part2 = dur - part1;
+          if (part2 > 0) {
+            blocks.push({ ...item, start: cursor, end: cursor + part2, mins: part2, isSplit: true });
+            cursor += part2;
+          }
+        } else {
+          const bIdxNow = blocks.length;
+          const overrideKey = `${dateStr}_${bIdxNow}`;
+          const ovTopic = state.sundayBlockOverrides[overrideKey];
+          const finalItem = ovTopic ? { ...item, topic: ovTopic, subject: detectSubjectGroup('eve', ovTopic), isChanged: true } : item;
+          blocks.push({ ...finalItem, start: cursor, end: Math.min(endMins, cursor + dur), mins: dur });
+          cursor += dur;
+        }
+      });
+
+      if (!isSaturday && !lunchInserted) {
+        blocks.push({ isLunch: true, start: lunchStart, end: lunchEnd, mins: 60 });
+      }
+      return blocks;
+    }
+
+    function getDayPlan(dateStr) {
+      const dIdx = getDayIndex(dateStr);
+      const dt = new Date(dateStr + 'T00:00:00');
+      const dow = dt.getDay();
+      const dom = dt.getDate();
+      const isSaturday = (dow === 6);
+      const isSunday = (dow === 0);
+      const isWeekend = (isSaturday || isSunday);
+
+      let phase = 1, phaseLabel = "Phase 1: Syllabus";
+      if (dIdx >= 121 && dIdx <= 150) { phase = 2; phaseLabel = "Phase 2: 1st Full Revision"; }
+      else if (dIdx >= 151) { phase = 3; phaseLabel = "Phase 3: 2nd Full Revision"; }
+
+      let defaultGk = "";
+      if (phase === 1 && dIdx > 90 && dIdx <= 120) {
+        defaultGk = CORE_M4[Math.floor((dIdx - 91) / 2) % CORE_M4.length];
+      } else if (phase === 2) {
+        defaultGk = "Rev 1: " + ALL_GK_FLAT[(dIdx - 121) % ALL_GK_FLAT.length].title;
+      } else if (phase === 3) {
+        defaultGk = "Rev 2 (Mock/PYQ): " + ALL_GK_FLAT[(dIdx - 151) % ALL_GK_FLAT.length].title;
+      } else {
+        defaultGk = ALL_GK_FLAT[Math.max(0, Math.floor((dIdx - 1) / 3)) % ALL_GK_FLAT.length].title;
+      }
+
+      const isCustomGk = !!state.customGkOverrides[dateStr];
+      const gkTopic = isCustomGk ? state.customGkOverrides[dateStr] : defaultGk;
+
+      let defaultEveLabel = isSaturday
+        ? `Saturday Revision (${getSaturdayRangeLabel()} • 1 Subject)`
+        : (isSunday ? `Sunday Marathon Revision (${getSundayRangeLabel()} incl. Lunch)` : (dom <= 15 ? "Mathematics" : "Science (Bio → Phy → Chem)"));
+      let defaultEveTopic = "", eveTag = "", eveWeight = "";
+      const isRevisionSlot = isWeekend || phase > 1;
+      const prevCompleted = isRevisionSlot ? getAllCompletedTopics(dateStr, false) : [];
+      const selectedPrevCompleted = prevCompleted.filter(c => c.isSelectedForRev);
+      const carriedHere = isRevisionSlot ? state.carriedRevisions.filter(c => c.targetRevDate === dateStr) : [];
+      const satSubj = isSaturday ? (state.satSubjectOverrides[dateStr] || (dom <= 15 ? 'Maths' : 'Science')) : '';
+      const timeBlocks = isWeekend ? buildWeekendTimeBlocks(dateStr, isSaturday, prevCompleted) : [];
+
+      if (isWeekend) {
+        defaultEveTopic = selectedPrevCompleted.length
+          ? `${isSaturday ? `1-Subject Focus (${satSubj})` : 'All Subjects (GK + Maths + Science)'} • ${selectedPrevCompleted.length} Selected Topic(s)`
+          : "Weekend Cyclic Revision (Mark topics completed & select them in 🔁 Revision Topics tab!)";
+        eveTag = isSaturday ? "Sat 4h Revision" : "Sun 12h+1h Lunch";
+      } else if (dom <= 15) {
+        const mIdx = phase === 1 ? Math.max(0, Math.floor((dIdx - 1) / 3)) : Math.max(0, dom - 1);
+        const m = MATHS_FLAT[mIdx % MATHS_FLAT.length];
+        const dayInTopic = phase === 1 ? (((dIdx - 1) % 3) + 1) : 1;
+        defaultEveTopic = (phase > 1 ? `Rev ${phase-1}: ` : `[Day ${dayInTopic}/3] `) + m.t;
+        eveWeight = m.w;
+      } else {
+        const sIdx = phase === 1 ? Math.max(0, Math.floor((dIdx - 1) / 3)) : Math.max(0, dom - 16);
+        const s = SCIENCE_FLAT[sIdx % SCIENCE_FLAT.length];
+        const dayInTopic = phase === 1 ? (((dIdx - 1) % 3) + 1) : 1;
+        defaultEveTopic = (phase > 1 ? `Rev ${phase-1}: ` : `[Day ${dayInTopic}/3] `) + s.t;
+        eveTag = s.cat.split(' ')[1];
+        eveWeight = s.w;
+      }
+
+      const isCustomEve = !!state.customEveOverrides[dateStr];
+      const eveTopic = isCustomEve ? state.customEveOverrides[dateStr] : defaultEveTopic;
+      const eveLabel = isCustomEve ? "Custom Evening Topic" : defaultEveLabel;
+
+      return { dateStr, dIdx, phase, phaseLabel, isSaturday, isSunday, isWeekend, isRevisionSlot, prevCompleted, selectedPrevCompleted, carriedHere, satSubj, timeBlocks, gkTopic, isCustomGk, eveLabel, eveTopic, isCustomEve, eveTag, eveWeight };
+    }
+
+    function renderRevisionChecklist(dateStr, prevCompleted, carriedHere, isSaturday, isSunday, satSubj, timeBlocks) {
+      const carriedSet = new Set((carriedHere || []).map(c => c.topic));
+      let satSelector = '';
+      if (isSaturday) {
+        satSelector = `
+          <div class="row" style="margin-bottom:8px;background:var(--surface);padding:8px 10px;border-radius:10px;border:1px solid var(--border);">
+            <span style="font-size:0.78rem;font-weight:700;">Saturday 1-Subject Focus (${getSaturdayRangeLabel()}):</span>
+            <select style="width:auto;" onchange="setSatSubject('${dateStr}', this.value)">
+              <option value="GK/Core" ${satSubj==='GK/Core'?'selected':''}>Rajasthan GK / Core</option>
+              <option value="Maths" ${satSubj==='Maths'?'selected':''}>Mathematics</option>
+              <option value="Science" ${satSubj==='Science'?'selected':''}>Science (Bio → Phy → Chem)</option>
+              ${(Array.isArray(state.extraScheduleColumns) ? state.extraScheduleColumns : []).map(ek => `<option value="${escapeAttr(ek)}" ${satSubj===ek?'selected':''}>${ek}</option>`).join('')}
+            </select>
+          </div>`;
+      }
+
+      const eligible = (prevCompleted || []).filter(c => c.isSelectedForRev);
+      if (!eligible.length) {
+        return satSelector + `<div style="font-size:0.78rem;color:var(--muted);margin-top:6px;"><em>Revision ke liye koi selected completed topic nahi hai. Pehle topics ko <strong>Mark Completed</strong> karein aur <strong>🔁 Revision Topics</strong> tab me unhe select karein.</em></div>`;
+      }
+
+      const nextRevDate = getNextRevisionDate(dateStr);
+      const logsToday = state.revisionLogs[dateStr] || {};
+
+      if ((isSaturday || isSunday) && timeBlocks && timeBlocks.length) {
+        const rows = timeBlocks.map((b, bIdx) => {
+          if (b.isLunch) {
+            return `<li class="rev-item lunch-item"><div><span class="time-pill">${formatTime12h(getSundayCfg().lunchStart)} – ${formatTime12h(getSundayCfg().lunchEnd)}</span><strong>🍽 Lunch & Rest Break (1h)</strong></div><span class="badge b-warn">Break</span></li>`;
+          }
+          const st = logsToday[b.topic];
+          const isCarried = carriedSet.has(b.topic);
+          const cls = st === 'done' ? 'rev-item rev-done' : (st === 'missed' ? 'rev-item rev-missed' : 'rev-item');
+          return `
+            <li class="${cls}">
+              <div style="flex:1;min-width:200px;">
+                <span class="time-pill">${fmtTime(b.start)} – ${fmtTime(b.end)} (${fmtDuration(b.mins)})</span>
+                <strong>${b.topic}</strong>
+                ${isCarried ? '<span class="badge b-danger" style="margin-left:4px;">Carried Forward</span>' : ''}
+                <span class="rev-meta">${b.subject} • done ${b.date} • <strong>Revised ${b.revCount}×</strong> ${b.revCount>=1 ? '• <em>extra time (already revised)</em>' : ''}</span>
+              </div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button class="sm ${st === 'done' ? 'sec' : ''}" onclick="markTopicRevised('${dateStr}', '${escapeAttr(b.topic)}')">
+                  ${st === 'done' ? '✅ Revised' : '✓ Mark Revised'}
+                </button>
+                <button class="sec sm" onclick="openSundayBlockSwapModal('${dateStr}', ${bIdx})" title="Change topic for this Sunday Marathon block">✏️ Change</button>
+                <button class="sec sm" onclick="carryForwardRevision('${dateStr}', '${escapeAttr(b.topic)}')" title="Carry forward to ${nextRevDate}">Next Slot →</button>
+              </div>
+            </li>`;
+        }).join('');
+
+        return `
+          <div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);">
+            ${satSelector}
+            <div style="font-size:0.76rem;font-weight:700;color:var(--primary);margin-bottom:6px;">
+              ⏱ Smart Time-Allocated Revision Plan (Next Revision Slot: ${nextRevDate})
+            </div>
+            <ul class="rev-list">${rows}</ul>
+          </div>`;
+      }
+
+      const newTopics = eligible.filter(c => c.revCount === 0);
+      const alreadyRevised = eligible.filter(c => c.revCount > 0);
+      const renderItems = (items) => items.map(c => {
+        const st = logsToday[c.topic];
+        const isCarried = carriedSet.has(c.topic);
+        const cls = st === 'done' ? 'rev-item rev-done' : (st === 'missed' ? 'rev-item rev-missed' : 'rev-item');
+        return `
+          <li class="${cls}">
+            <div style="flex:1;min-width:180px;">
+              <strong>${c.topic}</strong>
+              ${isCarried ? '<span class="badge b-danger" style="margin-left:4px;">Carried Forward</span>' : ''}
+              <span class="rev-meta">${c.subject} • completed ${c.date} • <strong>Revised ${c.revCount}×</strong></span>
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button class="sm ${st === 'done' ? 'sec' : ''}" onclick="markTopicRevised('${dateStr}', '${escapeAttr(c.topic)}')">${st === 'done' ? '✅ Revised' : '✓ Mark Revised'}</button>
+              <button class="sec sm" onclick="carryForwardRevision('${dateStr}', '${escapeAttr(c.topic)}')">Next Slot →</button>
+            </div>
+          </li>`;
+      }).join('');
+
+      return `
+        <div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);">
+          <div style="font-size:0.76rem;font-weight:700;color:var(--primary);margin-bottom:6px;">🔁 Frequent Revision List (Selected Completed Topics):</div>
+          ${newTopics.length ? `<div style="font-size:0.72rem;font-weight:700;color:var(--success);margin:4px 0;">✨ Newly Completed (${newTopics.length}):</div><ul class="rev-list">${renderItems(newTopics)}</ul>` : ''}
+          ${alreadyRevised.length ? `<div style="font-size:0.72rem;font-weight:700;color:#d97706;margin:6px 0 4px;">🔄 Already Revised (${alreadyRevised.length}):</div><ul class="rev-list">${renderItems(alreadyRevised)}</ul>` : ''}
+        </div>`;
+    }
+
+    function setRevTabSubject(subj) {
+      state.revTabSubject = subj;
+      save();
+      renderRevisionTab();
+    }
+
+    function renderRevisionTab() {
+      const allCompleted = getAllCompletedTopics(null, true);
+      const selectedCount = allCompleted.filter(x => x.isSelectedForRev).length;
+      const totalRevs = allCompleted.reduce((sum, x) => sum + x.revCount, 0);
+      const notYetRevised = allCompleted.filter(x => x.revCount === 0).length;
+      const pendingCarried = state.carriedRevisions.length;
+      const curSubj = state.revTabSubject || 'ALL';
+
+      const filteredCompleted = curSubj === 'ALL'
+        ? allCompleted
+        : allCompleted.filter(x => x.subject === curSubj);
+
+      let html = `
+        <div class="card">
+          <div class="row" style="margin-bottom:10px;">
+            <div>
+              <h3 style="margin:0;">🔁 Revision Topics & Subject Selection</h3>
+              <p style="margin:2px 0 0;font-size:0.78rem;color:var(--muted);">Subject column/filter se subject chunein, apne according topics tick karein jo revise karne hain, aur revision frequency dekhein.</p>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="sec sm" onclick="selectAllCompletedForRevision(true)">Select All</button>
+              <button class="sec sm" onclick="selectAllCompletedForRevision(false)">Unselect All</button>
+            </div>
+          </div>
+
+          <div class="subj-pill-group" style="margin-bottom:10px;">
+            <button class="sm ${curSubj==='ALL'?'':'sec'}" onclick="setRevTabSubject('ALL')">All Subjects (${allCompleted.length})</button>
+            <button class="sm ${curSubj==='Maths'?'':'sec'}" onclick="setRevTabSubject('Maths')">📐 Maths Column (${allCompleted.filter(x=>x.subject==='Maths').length})</button>
+            <button class="sm ${curSubj==='Science'?'':'sec'}" onclick="setRevTabSubject('Science')">🔬 Science Column (${allCompleted.filter(x=>x.subject==='Science').length})</button>
+            <button class="sm ${curSubj==='GK/Core'?'':'sec'}" onclick="setRevTabSubject('GK/Core')">🏛 GK / Core Column (${allCompleted.filter(x=>x.subject==='GK/Core').length})</button>
+            ${(Array.isArray(state.extraScheduleColumns) ? state.extraScheduleColumns : []).map(ek => {
+              const cnt = allCompleted.filter(x => x.subject === ek).length;
+              return `<button class="sm ${curSubj===ek?'':'sec'}" onclick="setRevTabSubject('${escapeAttr(ek)}')">➕ ${ek} (${cnt})</button>`;
+            }).join('')}
+          </div>
+
+          <div class="grid-3">
+            <div class="stat-box"><div class="stat-label">Selected for Revision</div><div class="stat-val">${selectedCount} / ${allCompleted.length}</div></div>
+            <div class="stat-box"><div class="stat-label">Total Revisions Done</div><div class="stat-val" style="color:var(--success);">${totalRevs}×</div></div>
+            <div class="stat-box"><div class="stat-label">1st Rev Pending / Carried</div><div class="stat-val" style="color:${pendingCarried ? 'var(--danger)' : '#d97706'};">${notYetRevised} / ${pendingCarried}</div></div>
+          </div>
+        </div>
+      `;
+
+      if (!allCompleted.length) {
+        html += `<div class="card">Abhi tak koi topic complete nahi hua hai. <strong>📅 Today</strong> tab me jakar Maths, Science, ya GK topic ko <strong>Mark Completed</strong> karein — wo automatically yahan aa jayega!</div>`;
+      } else if (!filteredCompleted.length) {
+        html += `<div class="card"><strong>${curSubj}</strong> column me abhi koi completed topic nahi hai. Dusra subject column chunein ya <strong>📅 Today</strong> tab me topic complete karein.</div>`;
+      } else {
+        const sorted = [...filteredCompleted].sort((a, b) => a.revCount - b.revCount || a.date.localeCompare(b.date));
+        html += `
+          <div class="card" style="overflow-x:auto;padding:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Revise?</th>
+                  <th>Completed Topic</th>
+                  <th>Subject Column</th>
+                  <th>Frequency</th>
+                  <th>Update Count</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${sorted.map(c => {
+                  const freqBadge = c.revCount === 0
+                    ? '<span class="badge b-danger">0× (Pending)</span>'
+                    : (c.revCount === 1 ? '<span class="badge b-warn">1× Revised</span>' : `<span class="badge b-success">${c.revCount}× Revised</span>`);
+                  const hasCarried = state.carriedRevisions.some(cr => cr.topic === c.topic);
+                  return `
+                    <tr>
+                      <td>
+                        <input type="checkbox" ${c.isSelectedForRev ? 'checked' : ''} onchange="toggleTopicSelectionForRevision('${escapeAttr(c.topic)}')" title="Select/Unselect for Revision" />
+                      </td>
+                      <td>
+                        <strong>${c.topic}</strong>
+                        <br><small style="color:var(--muted);">Done on ${c.date}</small>
+                        ${hasCarried ? '<br><span class="badge b-danger" style="margin-top:3px;">Carried to next rev slot</span>' : ''}
+                      </td>
+                      <td><span class="badge ${c.subject==='Maths'?'b-primary':(c.subject==='Science'?'b-success':'b-warn')}">${c.subject}</span></td>
+                      <td>${freqBadge}</td>
+                      <td><div style="display:flex;gap:4px;"><button class="sm" onclick="quickBumpRevisionCount('${escapeAttr(c.topic)}', 1)">+1 Rev</button><button class="sec sm" onclick="quickBumpRevisionCount('${escapeAttr(c.topic)}', -1)">-1</button></div></td>
+                    </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      if (state.carriedRevisions.length) {
+        html += `
+          <div class="card">
+            <h4 style="margin:0 0 8px;">⏭ Missed Revisions Carried to Next Revision Slot (${state.carriedRevisions.length})</h4>
+            <ul class="rev-list">
+              ${state.carriedRevisions.map((cr, idx) => `
+                <li class="rev-item rev-missed">
+                  <div><strong>${cr.topic}</strong><span class="rev-meta">Missed on ${cr.missedOn} → Next revision slot: <strong>${cr.targetRevDate}</strong></span></div>
+                  <button class="sec sm" onclick="state.carriedRevisions.splice(${idx},1);save();renderRevisionTab();">Remove</button>
+                </li>`).join('')}
+            </ul>
+          </div>`;
+      }
+      document.getElementById('panel-revision').innerHTML = html;
+    }
+
+    function toggleTheme() {
+      state.dark = !state.dark;
+      document.body.classList.toggle('dark', state.dark);
+      document.getElementById('themeBtn').textContent = state.dark ? '☀️' : '🌙';
+      save();
+    }
+
+    function getTopicStatusBadges(topic, isSlotCompleted) {
+      const clean = String(topic).replace(/^Rev \d+( \(Mock\/PYQ\))?:\s*/i, '').trim();
+      const completedList = getAllCompletedTopics(null, true);
+      const isDone = isSlotCompleted || completedList.some(c => c.topic === clean || c.topic === topic);
+      const revCount = state.revisionCounts[clean] || state.revisionCounts[topic] || 0;
+      let out = '';
+      if (isDone) out += ' <span class="badge b-success">✅ Completed</span>';
+      if (revCount > 0) out += ` <span class="badge b-warn">🔁 Revised ${revCount}×</span>`;
+      return out;
+    }
+
+    
+    function getMinStartDateStr() {
+      return getTodayLocalStr();
+    }
+    function applyMinStartDate() {
+      const minStr = getMinStartDateStr();
+      const inp = document.getElementById('startDateInput');
+      if (inp) {
+        inp.min = minStr;
+        inp.setAttribute('min', minStr);
+        if (inp.value && inp.value < minStr) {
+          inp.value = minStr;
+        }
+      }
+    }
+
+    function setStartDate(val) {
+      if (!val) return;
+      const minStr = getMinStartDateStr();
+      const inp = document.getElementById('startDateInput');
+      if (inp) {
+        inp.min = minStr;
+        inp.setAttribute('min', minStr);
+      }
+      if (val < minStr) {
+        state.startDate = minStr;
+        if (inp) {
+          inp.value = minStr;
+        }
+        if (typeof showToast === 'function') {
+          showToast('Past date select nahi kar sakte — Start Date aaj (' + minStr + ') par set kar di gayi hai.');
+        } else {
+          alert('Past date select nahi kar sakte — Start Date aaj (' + minStr + ') par set kar di gayi hai.');
+        }
+        save();
+        updateStats();
+        const vd = document.getElementById('viewDateInput');
+        renderToday(vd ? vd.value : minStr);
+        renderTimerStatus();
+        return;
+      }
+      state.startDate = val;
+      save();
+      renderToday(document.getElementById('viewDateInput').value);
+      renderTimerStatus();
+      if (document.getElementById('panel-schedule').style.display !== 'none') renderSchedule();
+    }
+
+    function toggleSlot(key) {
+      state.completed[key] = !state.completed[key];
+      save();
+      renderToday(document.getElementById('viewDateInput').value);
+      renderTimerStatus();
+      if (document.getElementById('panel-revision').style.display !== 'none') renderRevisionTab();
+    }
+
+    function updateStats() {
+      let p1d=0, p2d=0, p3d=0;
+      for (let i = 1; i <= 180; i++) {
+        const dStr = addDays(state.startDate, i - 1);
+        const done = (state.completed[dStr+'_gk'] ? 1 : 0) + (state.completed[dStr+'_eve'] ? 1 : 0);
+        if (i <= 120) p1d += done;
+        else if (i <= 150) p2d += done;
+        else p3d += done;
+      }
+      const p1 = Math.round((p1d / 240) * 100);
+      const p2 = Math.round((p2d / 60) * 100);
+      const p3 = Math.round((p3d / 60) * 100);
+      document.getElementById('statP1').textContent = p1 + '%';
+      document.getElementById('barP1').style.width = p1 + '%';
+      document.getElementById('statP2').textContent = p2 + '%';
+      document.getElementById('barP2').style.width = p2 + '%';
+      document.getElementById('statP3').textContent = p3 + '%';
+      document.getElementById('barP3').style.width = p3 + '%';
+      document.getElementById('backlogBadge').textContent = state.rescheduled.length;
+      document.getElementById('revCountBadge').textContent = getAllCompletedTopics(null, true).filter(x => x.isSelectedForRev).length;
+    }
+
+    function cleanSingleTopicName(t) {
+      return String(t || '')
+        .replace(/^\[Day \d+\/\d+\]\s*/i, '')
+        .replace(/^Rev \d+( \(Mock\/PYQ\))?:\s*/i, '')
+        .trim();
+    }
+
+    function splitTopicsList(topicStr) {
+      return String(topicStr || '')
+        .split(/\s*•\s*/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    function isSingleTopicCompleted(rawTopic) {
+      const clean = cleanSingleTopicName(rawTopic);
+      if (state.completedTopics[clean] || state.completedTopics[rawTopic]) return true;
+      // Also check prefix match (for [High Weightage] suffixes)
+      const base = clean.replace(/\s*\[(High|Medium|Low) Weightage\]$/i, '').trim();
+      for (const k of Object.keys(state.completedTopics)) {
+        if (!state.completedTopics[k]) continue;
+        const kb = k.replace(/\s*\[(High|Medium|Low) Weightage\]$/i, '').trim();
+        if (kb === base) return true;
+      }
+      return false;
+    }
+
+    function toggleSingleTopicDone(dateStr, slotKey, rawTopic) {
+      const clean = cleanSingleTopicName(rawTopic);
+      const base = clean.replace(/\s*\[(High|Medium|Low) Weightage\]$/i, '').trim();
+      if (isSingleTopicCompleted(rawTopic)) {
+        // Unmark
+        delete state.completedTopics[clean];
+        delete state.completedTopics[rawTopic];
+        Object.keys(state.completedTopics).forEach(k => {
+          if (k.replace(/\s*\[(High|Medium|Low) Weightage\]$/i, '').trim() === base) {
+            delete state.completedTopics[k];
+          }
+        });
+      } else {
+        state.completedTopics[clean] = dateStr;
+      }
+      save();
+      renderToday(document.getElementById('viewDateInput').value);
+      renderTimerStatus();
+      if (document.getElementById('panel-revision').style.display !== 'none') renderRevisionTab();
+      if (document.getElementById('panel-schedule').style.display !== 'none') renderSchedule();
+      if (document.getElementById('panel-syllabus').style.display !== 'none') renderSyllabus();
+    }
+
+    function shiftUncheckedTopicsToNextDay(dateStr, slotKey) {
+      const p = getDayPlan(dateStr);
+      const fullStr = slotKey === 'gk' ? p.gkTopic : p.eveTopic;
+      const items = splitTopicsList(fullStr);
+      const unchecked = items.filter(t => !isSingleTopicCompleted(t));
+      if (!unchecked.length) {
+        alert('Is slot ke sabhi topics pehle hi ✅ Completed mark ho chuke hain!');
+        return;
+      }
+      const nextDate = getNextNonRevisionDate(dateStr);
+      const overrideMap = slotKey === 'gk' ? state.customGkOverrides : state.customEveOverrides;
+      const checked = items.filter(t => isSingleTopicCompleted(t));
+
+      // Keep only checked topics on current date (if any)
+      if (checked.length) {
+        overrideMap[dateStr] = checked.join(' • ');
+        state.completed[`${dateStr}_${slotKey}`] = true;
+      }
+
+      // Cascade shift the unchecked topics into nextDate
+      const joinedUnchecked = unchecked.map(cleanSingleTopicName).join(' • ');
+      cascadeShiftTopic(nextDate, slotKey, joinedUnchecked);
+      state.rescheduled.push({ from: dateStr, to: nextDate, topic: joinedUnchecked });
+
+      save();
+      renderToday(document.getElementById('viewDateInput').value);
+      renderTimerStatus();
+      if (document.getElementById('panel-schedule').style.display !== 'none') renderSchedule();
+      if (document.getElementById('panel-pending').style.display !== 'none') renderPending();
+      alert(`✅ ${unchecked.length} incomplete topic(s) next study day (${nextDate}) par shift kar diye gaye hain! (Revision slots safe hain)`);
+    }
+
+    function shiftSingleTopicToNextDay(dateStr, slotKey, rawTopic) {
+      const p = getDayPlan(dateStr);
+      const fullStr = slotKey === 'gk' ? p.gkTopic : p.eveTopic;
+      const items = splitTopicsList(fullStr);
+      const targetClean = cleanSingleTopicName(rawTopic);
+      const remaining = items.filter(t => cleanSingleTopicName(t) !== targetClean);
+      const nextDate = getNextNonRevisionDate(dateStr);
+      const overrideMap = slotKey === 'gk' ? state.customGkOverrides : state.customEveOverrides;
+
+      overrideMap[dateStr] = remaining.join(' • ');
+      if (remaining.length && remaining.every(t => isSingleTopicCompleted(t))) {
+        state.completed[`${dateStr}_${slotKey}`] = true;
+      }
+
+      cascadeShiftTopic(nextDate, slotKey, targetClean);
+      state.rescheduled.push({ from: dateStr, to: nextDate, topic: targetClean });
+
+      save();
+      renderToday(document.getElementById('viewDateInput').value);
+      renderTimerStatus();
+      if (document.getElementById('panel-schedule').style.display !== 'none') renderSchedule();
+      if (document.getElementById('panel-pending').style.display !== 'none') renderPending();
+      alert(`✅ "${targetClean}" next study day (${nextDate}) par shift kar diya gaya hai!`);
+    }
+
+    function openEditStudyTime() {
+      const p = document.getElementById('timeSettingsPanel');
+      if (!p) return;
+      if (p.style.display === 'none') {
+        toggleTimeSettingsPanel();
+      }
+      p.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function formatTopicCheckboxes(dateStr, slotKey, topicStr, allowShiftBtn = true) {
+      const items = splitTopicsList(topicStr);
+      if (!items.length) return '';
+      const isRevPlaceholder = slotKey === 'eve' && topicStr.includes('Weekend Cyclic Revision');
+      if (isRevPlaceholder) {
+        return `<div style="margin-bottom:4px;">${topicStr}</div>`;
+      }
+      const canShift = allowShiftBtn;
+      const rows = items.map(item => {
+        const done = isSingleTopicCompleted(item);
+        const revBadges = getTopicStatusBadges(item, false).replace(' <span class="badge b-success">✅ Completed</span>', '');
+        const singleShiftBtn = (canShift && !done)
+          ? `<button type="button" class="sm btn-shift-inc" style="margin-left:auto;padding:2px 8px;font-size:0.74rem;white-space:nowrap;" onclick="shiftSingleTopicToNextDay('${dateStr}', '${slotKey}', '${escapeAttr(item)}')">⏭ Shift Next Day</button>`
+          : '';
+        return `
+          <div class="topic-check-row ${done ? 'checked' : ''}" style="display:flex;align-items:center;gap:8px;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--border, #33415555);">
+            <label style="display:flex;align-items:flex-start;gap:8px;flex:1;cursor:pointer;">
+              <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleSingleTopicDone('${dateStr}', '${slotKey}', '${escapeAttr(item)}')" />
+              <span>${item}${done ? ' <span class="badge b-success">✅ Completed</span>' : ''}${revBadges}</span>
+            </label>
+            ${singleShiftBtn}
+          </div>`;
+      }).join('');
+      const hasUnchecked = items.some(t => !isSingleTopicCompleted(t));
+      const shiftBtn = (canShift && hasUnchecked && items.length > 1)
+        ? `<div style="margin-top:6px;text-align:right;"><button class="sm btn-shift-inc" onclick="shiftUncheckedTopicsToNextDay('${dateStr}', '${slotKey}')">⏭ Incomplete Topic Shift to Next Date</button></div>`
+        : '';
+      return rows + shiftBtn;
+    }
+
+    function formatTopicLines(topicStr) {
+      if (!topicStr) return '';
+      return String(topicStr)
+        .split(' • ')
+        .map(s => s.trim())
+        .filter(Boolean)
+        .map(line => `<div style="margin-bottom:3px;">${line}</div>`)
+        .join('');
+    }
+
+    function syncTodayTabCalendarLogo(dateStr) {
+      const el = document.getElementById('todayTabCalLogo');
+      if (!el) return;
+      const months = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+      const parts = (dateStr || getTodayLocalStr()).split('-').map(Number);
+      const mIdx = Math.max(0, Math.min(11, (parts[1] || 1) - 1));
+      const dayNum = parts[2] || 1;
+      el.innerHTML = `<span class="tab-cal-badge"><span class="tab-cal-month">${months[mIdx]}</span><span class="tab-cal-day">${dayNum}</span></span>`;
+    }
+
+    function renderToday(dateStr) {
+      syncTodayTabCalendarLogo(dateStr);
+      const p = getDayPlan(dateStr);
+      const gkKey = dateStr + '_gk';
+      const eveKey = dateStr + '_eve';
+      const extra = state.rescheduled.filter(x => x.to === dateStr);
+
+      let html = `
+        <div class="card">
+          <div class="row">
+            <div>
+              <strong style="font-size:1.02rem;">Day ${p.dIdx > 0 ? p.dIdx : '-'} • ${dateStr}</strong>
+              ${p.isSaturday ? `<span class="badge b-warn" style="margin-left:6px;">Saturday • ${getSaturdayRangeLabel()} (1 Subject)</span>` : ''}
+              ${p.isSunday ? `<span class="badge b-warn" style="margin-left:6px;">Sunday • ${getSundayRangeLabel()} (incl. Lunch)</span>` : ''}
+            </div>
+            <span class="badge b-primary">${p.phaseLabel}</span>
+          </div>
+
+          <div class="slot ${state.completed[gkKey] ? 'done' : ''}">
+            <div class="row">
+              <span class="slot-title">${formatTime12h(state.customTimeConfig[0].start)} – ${formatTime12h(state.customTimeConfig[0].end)} & ${formatTime12h(state.customTimeConfig[1].start)} – ${formatTime12h(state.customTimeConfig[1].end)} • Rajasthan GK / Core <button type="button" class="sec sm" style="padding:1px 6px;font-size:0.72rem;margin-left:6px;" onclick="openEditStudyTime()">✏️ Edit Time</button></span>
+              ${p.isCustomGk ? '<span class="badge b-success">Custom Selected</span>' : ''}
+            </div>
+            <div class="slot-topic">${formatTopicCheckboxes(dateStr, 'gk', p.gkTopic, true)}</div>
+            <div class="row">
+              <label class="checkbox-label"><input type="checkbox" ${state.completed[gkKey] ? 'checked' : ''} onchange="toggleSlot('${gkKey}')" /> Mark Completed</label>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="sec sm" onclick="openTopicModal('${dateStr}', 'gk')">📋 Select GK / Core</button>
+                <button class="sec sm" onclick="openMoveModal('${dateStr}', 'GK', '${escapeAttr(p.gkTopic)}')">Move →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="slot ${state.completed[eveKey] ? 'done' : ''}">
+            <div class="row">
+              <span class="slot-title">${p.isSunday ? getSundayRangeLabel() : `${formatTime12h(state.customTimeConfig[2].start)} – ${formatTime12h(state.customTimeConfig[2].end)}`} • ${p.eveLabel} <button type="button" class="sec sm" style="padding:1px 6px;font-size:0.72rem;margin-left:6px;" onclick="openEditStudyTime()">✏️ Edit Time</button></span>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                ${p.isCustomEve ? '<span class="badge b-success">Custom Selected</span>' : ''}
+                ${p.eveTag && !p.isCustomEve ? `<span class="badge b-primary">${p.eveTag}</span>` : ''}
+                ${!p.isCustomEve && p.eveWeight ? weightageBadge(p.eveWeight) : ''}
+              </div>
+            </div>
+            <div class="slot-topic">${(p.isRevisionSlot && !p.isCustomEve) ? formatTopicLines(p.eveTopic) : formatTopicCheckboxes(dateStr, 'eve', p.eveTopic, true)}</div>
+            ${p.isRevisionSlot ? renderRevisionChecklist(dateStr, p.prevCompleted, p.carriedHere, p.isSaturday, p.isSunday, p.satSubj, p.timeBlocks) : ''}
+            <div class="row" style="margin-top:8px;">
+              <label class="checkbox-label"><input type="checkbox" ${state.completed[eveKey] ? 'checked' : ''} onchange="toggleSlot('${eveKey}')" /> Mark Completed</label>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="sec sm" onclick="openTopicModal('${dateStr}', 'maths')">📐 Select Maths</button>
+                <button class="sec sm" onclick="openTopicModal('${dateStr}', 'science')">🔬 Select Science</button>
+                <button class="sec sm" onclick="openMoveModal('${dateStr}', '${escapeAttr(p.eveLabel)}', '${escapeAttr(p.eveTopic)}')">Move →</button>
+              </div>
+            </div>
+          </div>
+
+          ${buildExtraColumnSlotsHtml(dateStr)}
+
+          ${extra.length ? `
+            <div class="slot" style="background:var(--warn-soft);border-color:#f59e0b66;">
+              <div class="slot-title" style="color:#d97706;">Rescheduled Pending Topics for This Date</div>
+              <ul style="margin:6px 0 0;padding-left:18px;font-size:0.86rem;">
+                ${extra.map(x => `<li><strong>${x.topic}</strong> <small style="color:var(--muted);">(moved from ${x.from})</small></li>`).join('')}
+              </ul>
+            </div>` : ''}
+        </div>
+      `;
+      document.getElementById('panel-today').innerHTML = html;
+    }
+
+
+    const EXTRA_SUBJECT_OPTIONS = [
+      { key: "Psychology", label: "Psychology (शैक्षिक मनोविज्ञान)" },
+      { key: "RJ History", label: "RJ History (इतिहास एवं संस्कृति)" },
+      { key: "RJ Geo", label: "RJ Geo (भूगोल)" },
+      { key: "RJ Polity", label: "RJ Polity (राजनीतिक एवं प्रशासनिक व्यवस्था)" },
+      { key: "RJ Eco", label: "RJ Eco (अर्थव्यवस्था एवं योजनाएँ)" },
+      { key: "RJ CA", label: "RJ CA (Current Affairs)" },
+      { key: "RJ सामान्य ज्ञान", label: "RJ सामान्य ज्ञान (General GK)" },
+      { key: "ICT", label: "ICT (सूचना तकनीकी)" },
+      { key: "शैक्षिक परिदृश्य", label: "शैक्षिक परिदृश्य (Edu Scenario & RTE)" },
+      { key: "राजस्थानी भाषा", label: "राजस्थानी भाषा" },
+      { key: "शिक्षण विधियाँ", label: "शिक्षण विधियाँ (Pedagogy)" }
+    ];
+
+    function getSyllabusItemsForSubject(subjKey) {
+      const findCat = (match) => GK_CATEGORIES.find(c => c.cat.includes(match))?.items || [];
+      const coreItems = findCat("Month 4 Core");
+      switch (subjKey) {
+        case "Psychology":
+          return coreItems.filter(x => x.includes("मनोविज्ञान") || x.includes("बाल विकास") || x.includes("वंशानुक्रम") || x.includes("व्यक्तित्व") || x.includes("बुद्धि") || x.includes("अधिगम") || x.includes("अभिप्रेरणा"));
+        case "RJ History":
+          return findCat("History & Culture");
+        case "RJ Geo":
+          return findCat("Geography");
+        case "RJ Polity":
+          return findCat("General GK").filter(x => x.includes("राजनीतिक") || x.includes("प्रशासनिक"));
+        case "RJ Eco":
+          return findCat("General GK").filter(x => x.includes("योजना") || x.includes("उद्योग") || x.includes("अनुसंधान"));
+        case "RJ CA":
+          return ["फ्लैगशिप योजनाएँ व बजट हाईलाइट्स", "प्रमुख पुरस्कार एवं सम्मान", "प्रमुख खेल व खिलाड़ी (समसामयिक)", "नवीन नियुक्तियाँ व सरकारी अभियान", "प्रमुख सम्मेलन व संस्थान"];
+        case "RJ सामान्य ज्ञान":
+          return findCat("General GK");
+        case "ICT":
+          return coreItems.filter(x => x.includes("सूचना तकनीकी"));
+        case "शैक्षिक परिदृश्य":
+          return coreItems.filter(x => x.includes("शैक्षिक परिदृश्य") || x.includes("NEP 2020") || x.includes("RTE"));
+        case "राजस्थानी भाषा":
+          return findCat("Rajasthani Language");
+        case "शिक्षण विधियाँ":
+          return coreItems.filter(x => x.includes("शिक्षण विधियाँ"));
+        default:
+          return [];
+      }
+    }
+
+    function toggleCustomExtraSubjectInput() {
+      const sel = document.getElementById('addExtraSubjectSelect');
+      const inp = document.getElementById('customExtraSubjectInput');
+      if (!sel || !inp) return;
+      const isCustom = sel.value === '__CUSTOM__';
+      inp.style.display = isCustom ? 'inline-block' : 'none';
+      if (isCustom) inp.focus();
+    }
+
+    function addExtraScheduleColumn() {
+      const sel = document.getElementById('addExtraSubjectSelect');
+      const inp = document.getElementById('customExtraSubjectInput');
+      let key = sel ? sel.value : '';
+      if (!key) return;
+      if (key === '__CUSTOM__') {
+        key = (inp ? inp.value : '').trim();
+        if (!key) {
+          alert('Kripya custom subject ka naam likhein.');
+          if (inp) inp.focus();
+          return;
+        }
+        if (!state.customExtraSubjects || typeof state.customExtraSubjects !== 'object') {
+          state.customExtraSubjects = {};
+        }
+        state.customExtraSubjects[key] = true;
+      }
+      if (!Array.isArray(state.extraScheduleColumns)) state.extraScheduleColumns = [];
+      if (state.extraScheduleColumns.includes(key)) {
+        alert(`"${key}" column pehle se added hai.`);
+        return;
+      }
+      state.extraScheduleColumns.push(key);
+      save();
+      renderSchedule();
+    }
+
+    function editCustomExtraTopic(dStr, subjKey) {
+      const current = getExtraTopicForDate(dStr, subjKey);
+      const next = prompt(`${subjKey} (${dStr}) ke liye custom topic likhein:`, current);
+      if (next === null) return;
+      const clean = next.trim();
+      if (!clean) return;
+      if (!state.customExtraOverrides || typeof state.customExtraOverrides !== 'object') {
+        state.customExtraOverrides = {};
+      }
+      if (!state.customExtraOverrides[dStr]) {
+        state.customExtraOverrides[dStr] = {};
+      }
+      state.customExtraOverrides[dStr][subjKey] = clean;
+      // Keep custom topic strictly on this date only (do not broadcast to all dates)
+      save();
+      renderSchedule();
+      if (typeof renderToday === 'function') {
+        const viewDate = document.getElementById('viewDateInput') ? document.getElementById('viewDateInput').value : dStr;
+        renderToday(viewDate);
+      }
+      if (typeof renderTimerStatus === 'function') renderTimerStatus();
+      if (document.getElementById('targetModal') && document.getElementById('targetModal').classList.contains('open')) openTargetModal();
+      if (document.getElementById('panel-revision') && document.getElementById('panel-revision').style.display !== 'none') renderRevisionTab();
+    }
+
+    function removeExtraScheduleColumn(key) {
+      if (!confirm(`"${key}" column ko 180-Day Schedule se remove karein?`)) return;
+      state.extraScheduleColumns = (state.extraScheduleColumns || []).filter(k => k !== key);
+      save();
+      renderSchedule();
+    }
+
+    function getExtraTopicForDate(dateStr, subjKey) {
+      if (state.customExtraOverrides && state.customExtraOverrides[dateStr] && Object.prototype.hasOwnProperty.call(state.customExtraOverrides[dateStr], subjKey)) {
+        return state.customExtraOverrides[dateStr][subjKey];
+      }
+      const items = getSyllabusItemsForSubject(subjKey);
+      if (!items.length) return '';
+      const dIdx = Math.max(1, getDayIndex(dateStr));
+      return items[(dIdx - 1) % items.length];
+    }
+
+    function toggleExtraTopicDone(dStr, subjKey) {
+      const ck = `${dStr}_extra_${subjKey}`;
+      const topic = getExtraTopicForDate(dStr, subjKey);
+      const clean = cleanSingleTopicName(topic);
+      const nextVal = !state.completed[ck];
+      state.completed[ck] = nextVal;
+      if (nextVal) {
+        state.completedTopics[clean] = dStr;
+      } else {
+        delete state.completedTopics[clean];
+        delete state.completedTopics[topic];
+      }
+      save();
+      renderSchedule();
+      renderToday(document.getElementById('viewDateInput') ? document.getElementById('viewDateInput').value : dStr);
+      renderTimerStatus();
+      if (document.getElementById('panel-revision') && document.getElementById('panel-revision').style.display !== 'none') renderRevisionTab();
+      if (document.getElementById('panel-syllabus') && document.getElementById('panel-syllabus').style.display !== 'none') renderSyllabus();
+      if (document.getElementById('targetModal') && document.getElementById('targetModal').classList.contains('open')) openTargetModal();
+    }
+
+    function shiftExtraTopicToNextDay(dStr, subjKey) {
+      const topic = getExtraTopicForDate(dStr, subjKey);
+      const clean = cleanSingleTopicName(topic);
+      const nextDate = getNextNonRevisionDate(dStr);
+      if (!state.customExtraOverrides) state.customExtraOverrides = {};
+      if (!state.customExtraOverrides[nextDate]) state.customExtraOverrides[nextDate] = {};
+      state.customExtraOverrides[nextDate][subjKey] = clean;
+      if (!state.customExtraOverrides[dStr]) state.customExtraOverrides[dStr] = {};
+      state.customExtraOverrides[dStr][subjKey] = '';
+      state.rescheduled.push({ from: dStr, to: nextDate, topic: `[${subjKey}] ${clean}` });
+      save();
+      renderToday(document.getElementById('viewDateInput') ? document.getElementById('viewDateInput').value : dStr);
+      renderSchedule();
+      renderTimerStatus();
+      if (document.getElementById('panel-pending') && document.getElementById('panel-pending').style.display !== 'none') renderPending();
+      if (document.getElementById('targetModal') && document.getElementById('targetModal').classList.contains('open')) openTargetModal();
+      alert(`✅ "${clean}" (${subjKey}) next study day (${nextDate}) par shift kar diya gaya hai!`);
+    }
+
+    function buildExtraColumnSlotsHtml(dateStr) {
+      const extraCols = Array.isArray(state.extraScheduleColumns) ? state.extraScheduleColumns : [];
+      if (!extraCols.length) return '';
+      return extraCols.map(k => {
+        const ck = `${dateStr}_extra_${k}`;
+        const topic = getExtraTopicForDate(dateStr, k);
+        const isCustomTopic = !!(state.customExtraOverrides && state.customExtraOverrides[dateStr] && state.customExtraOverrides[dateStr][k]);
+        const clean = cleanSingleTopicName(topic);
+        const isDone = !!state.completed[ck] || isSingleTopicCompleted(clean);
+        const revBadges = getTopicStatusBadges(clean, isDone);
+        const escK = escapeAttr(k);
+        return `
+          <div class="slot ${isDone ? 'done' : ''}">
+            <div class="row">
+              <span class="slot-title">➕ ${k}</span>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                ${isCustomTopic ? '<span class="badge b-success">Custom Topic</span>' : '<span class="badge b-primary">Added Subject</span>'}
+              </div>
+            </div>
+            <div class="slot-topic">
+              <div class="topic-check-row ${isDone ? 'checked' : ''}" style="display:flex;align-items:center;gap:8px;justify-content:space-between;padding:6px 0;">
+                <label style="display:flex;align-items:flex-start;gap:8px;flex:1;cursor:pointer;">
+                  <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleExtraTopicDone('${dateStr}', '${escK}')" />
+                  <span>${topic}${revBadges}</span>
+                </label>
+                ${!isDone ? `<button type="button" class="sm btn-shift-inc" style="margin-left:auto;padding:2px 8px;font-size:0.74rem;white-space:nowrap;" onclick="shiftExtraTopicToNextDay('${dateStr}', '${escK}')">⏭ Shift Next Day</button>` : ''}
+              </div>
+            </div>
+            <div class="row">
+              <label class="checkbox-label"><input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleExtraTopicDone('${dateStr}', '${escK}')" /> Mark Completed</label>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="sec sm" onclick="editCustomExtraTopic('${dateStr}', '${escK}')">✏️ Edit Topic</button>
+                <button class="sec sm" onclick="shiftExtraTopicToNextDay('${dateStr}', '${escK}')">Move →</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderSchedule() {
+      const extraCols = Array.isArray(state.extraScheduleColumns) ? state.extraScheduleColumns : [];
+      const extraItemsMap = {};
+      extraCols.forEach(k => {
+        const items = getSyllabusItemsForSubject(k);
+        extraItemsMap[k] = items.length ? items : [k + ' Topic'];
+      });
+
+      let rows = '';
+      for (let i = 1; i <= 180; i++) {
+        const dStr = addDays(state.startDate, i - 1);
+        const p = getDayPlan(dStr);
+        const doneGk = state.completed[dStr+'_gk'];
+        const doneEve = state.completed[dStr+'_eve'];
+        const extraCells = extraCols.map(k => {
+          const topic = getExtraTopicForDate(dStr, k);
+          const clean = cleanSingleTopicName(topic);
+          const ck = `${dStr}_extra_${k}`;
+          const isDone = !!state.completed[ck] || isSingleTopicCompleted(clean);
+          const revBadges = getTopicStatusBadges(clean, isDone);
+          return `
+            <td>
+              <label style="display:flex;align-items:flex-start;gap:6px;cursor:pointer;">
+                <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleExtraTopicDone('${dStr}', '${k.replace(/'/g, "\'")}')" style="margin-top:3px;" />
+                <span style="${isDone ? 'text-decoration:line-through;opacity:0.75;' : ''}">${isDone ? '✅ ' : ''}${topic}${revBadges}</span>
+              </label>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;">
+                <button class="sec sm" style="font-size:0.7rem;" onclick="editCustomExtraTopic('${dStr}', '${k.replace(/'/g, "\'")}')">✏️ Topic</button>
+                ${!isDone ? `<button class="sec sm" style="font-size:0.7rem;" onclick="shiftExtraTopicToNextDay('${dStr}', '${k.replace(/'/g, "\'")}')">⏭ Shift Next Day</button>` : ''}
+              </div>
+            </td>`;
+        }).join('');
+
+        rows += `
+          <tr>
+            <td><strong>D${i}</strong><br><small style="color:var(--muted);">${dStr}</small></td>
+            <td><span class="badge ${p.phase===1?'b-primary':p.phase===2?'b-success':'b-warn'}">P${p.phase}</span></td>
+            <td>
+              ${doneGk ? '✅ ' : ''}${p.gkTopic}${getTopicStatusBadges(p.gkTopic, doneGk)} ${p.isCustomGk ? '<span class="badge b-primary">Custom</span>' : ''}
+              <br><button class="sec sm" style="margin-top:4px;" onclick="openTopicModal('${dStr}', 'gk')">📋 GK/Core</button>
+            </td>
+            <td>
+              ${doneEve ? '✅ ' : ''}<strong>${p.eveLabel}:</strong> ${p.eveTopic}${getTopicStatusBadges(p.eveTopic, doneEve)}
+              ${!p.isCustomEve && p.eveWeight ? ' ' + weightageBadge(p.eveWeight) : ''}
+              ${p.isCustomEve ? ' <span class="badge b-success">Custom</span>' : ''}
+              ${p.isRevisionSlot && p.selectedPrevCompleted.length ? `<div style="font-size:0.72rem;color:var(--muted);margin-top:3px;">🔁 ${p.selectedPrevCompleted.length} selected topic(s) for revision</div>` : ''}
+              ${p.carriedHere.length ? `<div style="font-size:0.72rem;color:var(--danger);margin-top:2px;">⏭ ${p.carriedHere.length} carried forward missed revision(s)</div>` : ''}
+              <br>
+              <div style="display:flex;gap:4px;margin-top:4px;flex-wrap:wrap;">
+                <button class="sec sm" onclick="openTopicModal('${dStr}', 'maths')">📐 Maths</button>
+                <button class="sec sm" onclick="openTopicModal('${dStr}', 'science')">🔬 Science</button>
+              </div>
+            </td>
+            ${extraCells}
+          </tr>`;
+      }
+
+      const extraHeaders = extraCols.map(k => `
+        <th>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <span>${k}</span>
+            <button class="sec sm" onclick="removeExtraScheduleColumn('${k.replace(/'/g, "\'")}')" title="Remove column" style="padding:2px 6px;font-size:0.7rem;">✕</button>
+          </div>
+        </th>`).join('');
+
+      const optionsHtml = EXTRA_SUBJECT_OPTIONS.map(o => `<option value="${o.key}">${o.label}</option>`).join('');
+
+      document.getElementById('panel-schedule').innerHTML = `
+        <div class="card" style="margin-bottom:10px;padding:10px 12px;">
+          <div class="row" style="gap:8px;flex-wrap:wrap;">
+            <div>
+              <strong style="font-size:0.9rem;">➕ Add New Subject Column (180-Day Target)</strong>
+              <div style="font-size:0.74rem;color:var(--muted);">Select karke add karein — Complete Syllabus se us subject ke topics auto-fetch ho jayenge.</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <select id="addExtraSubjectSelect" onchange="toggleCustomExtraSubjectInput()" style="padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);">
+                <option value="">-- Add New Subject --</option>
+                ${optionsHtml}
+                <option value="__CUSTOM__">➕ Custom Subject...</option>
+              </select>
+              <input id="customExtraSubjectInput" type="text" placeholder="Custom subject naam..." style="display:none;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);min-width:160px;" onkeydown="if(event.key==='Enter'){addExtraScheduleColumn();}" />
+              <button class="sm" onclick="addExtraScheduleColumn()">Add Subject</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="overflow-x:auto;padding:0;">
+          <table>
+            <thead><tr><th>Day</th><th>Phase</th><th>Morning & Afternoon (GK/Core)</th><th>Evening / Weekend (Maths • Science • Revision)</th>${extraHeaders}</tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>`;
+    }
+
+    function renderPending() {
+      if (!state.rescheduled.length) {
+        document.getElementById('panel-pending').innerHTML = `<div class="card">No rescheduled pending topics yet! Use <strong>Move →</strong> on any daily topic to shift it to a future date.</div>`;
+        return;
+      }
+      document.getElementById('panel-pending').innerHTML = `
+        <div class="card">
+          <div class="row" style="margin-bottom:8px;"><strong>Rescheduled Pending Topics (${state.rescheduled.length})</strong></div>
+          ${state.rescheduled.map((x, idx) => `
+            <div class="slot row">
+              <div><strong>${x.topic}</strong><br><small style="color:var(--muted);">From ${x.from} → Scheduled on <strong>${x.to}</strong></small></div>
+              <button class="sec sm" onclick="state.rescheduled.splice(${idx},1);save();renderPending();renderToday(document.getElementById('viewDateInput').value);
+      renderTimerStatus();">Remove</button>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    function isSyllabusItemCompleted(rawTopic, completedSet) {
+      if (!completedSet || !completedSet.size) return false;
+      const base = String(rawTopic).trim();
+      if (completedSet.has(base)) return true;
+      for (const doneTopic of completedSet) {
+        if (doneTopic === base || doneTopic.startsWith(base + ' [') || base.startsWith(doneTopic + ' [')) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function formatSyllabusItemLine(rawTopic, extraBadgesHtml, completedSet) {
+      const done = isSyllabusItemCompleted(rawTopic, completedSet);
+      const prefix = done ? '<strong style="color:var(--success);">✅</strong> ' : '';
+      const doneBadge = done ? ' <span class="badge b-success">✅ Completed</span>' : '';
+      const revBadges = getTopicStatusBadges(rawTopic, false).replace(' <span class="badge b-success">✅ Completed</span>', '');
+      return `<li style="${done ? 'background:var(--success-soft);padding:4px 8px;border-radius:8px;' : ''}">${prefix}${rawTopic}${extraBadgesHtml ? ' ' + extraBadgesHtml : ''}${doneBadge}${revBadges}</li>`;
+    }
+
+    function renderSyllabus() {
+      const completedSet = new Set(getAllCompletedTopics(null, true).map(c => c.topic));
+      const gkHtml = GK_CATEGORIES.map(g => `<div class="cat-header">${g.cat}</div><ul class="syllabus-list">${g.items.map(i => formatSyllabusItemLine(i, '', completedSet)).join('')}</ul>`).join('');
+      const mHtml = MATHS_CATEGORIES.map(g => {
+        const w = g.cat.split(' ')[0];
+        return `<div class="cat-header">${g.cat}</div><ul class="syllabus-list">${g.items.map(i => formatSyllabusItemLine(i, weightageBadge(w), completedSet)).join('')}</ul>`;
+      }).join('');
+      const sHtml = SCIENCE_CATEGORIES.map(g => `<div class="cat-header">${g.cat}</div><ul class="syllabus-list">${g.items.map(i => formatSyllabusItemLine(i.t, weightageBadge(i.w), completedSet)).join('')}</ul>`).join('');
+      document.getElementById('panel-syllabus').innerHTML = `
+        <div class="card" style="margin-bottom:12px;">
+          <div class="row">
+            <div>
+              <h3 style="margin:0;">📚 Complete Syllabus & Status Report</h3>
+              <p style="margin:2px 0 0;font-size:0.78rem;color:var(--muted);">1 Time Studied, 1× Revised, 2×+ Revised aur exact Study Date ke saath PDF download/print karein.</p>
+            </div>
+            <button class="sm" onclick="exportSyllabusPdf()">📄 Export Syllabus PDF</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><h3 style="margin-top:0;">📐 Mathematics Column (High → Low Weightage)</h3>${mHtml}</div>
+          <div class="card"><h3 style="margin-top:0;">🔬 Science Column (Bio → Phy → Chem, with Weightage)</h3>${sHtml}</div>
+        </div>
+        <div class="card"><h3 style="margin-top:0;">🏛 Rajasthan GK & Month 4 Core</h3>${gkHtml}</div>`;
+    }
+
+    function switchTab(t) {
+      ['today', 'revision', 'schedule', 'pending', 'studylog', 'syllabus'].forEach(k => {
+        document.getElementById('panel-'+k).style.display = (k === t) ? 'block' : 'none';
+        document.getElementById('tab-'+k).classList.toggle('active', k === t);
+      });
+      if (t === 'revision') renderRevisionTab();
+      if (t === 'schedule') renderSchedule();
+      if (t === 'pending') renderPending();
+      if (t === 'studylog') renderStudyLogTab();
+      if (t === 'syllabus') renderSyllabus();
+    }
+
+    function buildCalendarLogoHtml(dateStr) {
+      const months = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+      const parts = (dateStr || getTodayLocalStr()).split('-').map(Number);
+      const mIdx = Math.max(0, Math.min(11, (parts[1] || 1) - 1));
+      const dayNum = parts[2] || 1;
+      return `
+        <div class="cal-logo-badge" aria-label="${months[mIdx]} ${dayNum}">
+          <div class="cal-logo-month">${months[mIdx]}</div>
+          <div class="cal-logo-day">${dayNum}</div>
+        </div>`;
+    }
+
+    function onViewDateChanged(dateStr) {
+      if (!dateStr) return;
+      renderToday(dateStr);
+      renderTimerStatus();
+      openTargetModal();
+    }
+
+    function openTargetModal() {
+      const activeDate = document.getElementById('viewDateInput').value || getTodayLocalStr();
+      const todayNow = getTodayLocalStr();
+      const titleEl = document.querySelector('#targetModal h3');
+      const contentEl = document.getElementById('targetModalContent');
+
+      // Case 1: PAST DATE selected
+      if (activeDate < todayNow) {
+        if (titleEl) titleEl.innerHTML = `<div class="modal-title-row">${buildCalendarLogoHtml(activeDate)}<span>⚠️ Day Already Passed</span></div>`;
+        contentEl.innerHTML = `
+          <div class="slot" style="background:var(--danger-soft);border-color:#ef444488;text-align:center;padding:18px 14px;">
+            <div style="font-size:1.15rem;font-weight:800;color:var(--danger);margin-bottom:8px;">
+              You did not utilize the time — this day has already passed.
+            </div>
+            <p style="margin:0 0 8px;font-size:0.9rem;color:var(--text);">
+              <strong>Selected Date:</strong> ${activeDate} (Today is ${todayNow})
+            </p>
+            <p style="margin:0;font-size:0.84rem;color:var(--muted);">
+              Focus on today's schedule or pick an upcoming date to plan ahead. You can still shift any pending topics to a future study day.
+            </p>
+          </div>`;
+        document.getElementById('targetModal').classList.add('open');
+        return;
+      }
+
+      // Case 2: TODAY or FUTURE DATE selected
+      const isFuture = activeDate > todayNow;
+      if (titleEl) {
+        titleEl.innerHTML = isFuture
+          ? `<div class="modal-title-row">${buildCalendarLogoHtml(activeDate)}<span>Upcoming Target (${activeDate})</span></div>`
+          : `<div class="modal-title-row">${buildCalendarLogoHtml(activeDate)}<span>Today's Target Reminder</span></div>`;
+      }
+      const p = getDayPlan(activeDate);
+      contentEl.innerHTML = `
+        <p style="margin:0 0 8px;"><strong>Date:</strong> ${activeDate} (Day ${p.dIdx > 0 ? p.dIdx : '-'} • ${p.phaseLabel})</p>
+        ${isFuture ? `<div class="note-strip" style="margin-bottom:10px;"><strong>Upcoming Plan:</strong> Here are the topics scheduled for <strong>${activeDate}</strong>.</div>` : ''}
+        <div class="slot">
+          <div class="row">
+            <span class="slot-title">4:40–6:15 AM & 2:00–5:30 PM (GK / Core)</span>
+            ${p.isCustomGk ? '<span class="badge b-success">Custom Selected</span>' : ''}
+          </div>
+          <div class="slot-topic" style="margin-bottom:0;">${formatTopicCheckboxes(activeDate, 'gk', p.gkTopic, true)}</div>
+        </div>
+        <div class="slot">
+          <div class="row">
+            <span class="slot-title">${p.isSunday ? getSundayRangeLabel() : (p.isSaturday ? getSaturdayRangeLabel() : `${formatTime12h(state.customTimeConfig[2].start)}–${formatTime12h(state.customTimeConfig[2].end)}`)} (${p.eveLabel})</span>
+            <div style="display:flex;gap:4px;">
+              ${p.isCustomEve ? '<span class="badge b-success">Custom Selected</span>' : ''}
+              ${!p.isCustomEve && p.eveWeight ? weightageBadge(p.eveWeight) : ''}
+            </div>
+          </div>
+          <div class="slot-topic" style="margin-bottom:0;">${(p.isRevisionSlot && !p.isCustomEve) ? formatTopicLines(p.eveTopic) : formatTopicCheckboxes(activeDate, 'eve', p.eveTopic, true)}</div>
+          ${p.isRevisionSlot ? renderRevisionChecklist(activeDate, p.prevCompleted, p.carriedHere, p.isSaturday, p.isSunday, p.satSubj, p.timeBlocks) : ''}
+        </div>
+        ${buildExtraColumnSlotsHtml(activeDate)}`;
+      document.getElementById('targetModal').classList.add('open');
+    }
+
+    function dismissTodayTarget() {
+      state.targetDismissedDate = getTodayLocalStr();
+      save();
+      closeModal('targetModal');
+    }
+
+    // STRICTLY SEPARATE COLUMNS: 'gk' -> GK_CATEGORIES, 'maths' -> MATHS_CATEGORIES, 'science' -> SCIENCE_CATEGORIES
+    function getPickerCategories(mode) {
+      if (mode === 'gk') return GK_CATEGORIES;
+      if (mode === 'maths') return MATHS_CATEGORIES;
+      if (mode === 'science') return SCIENCE_CATEGORIES;
+      return MATHS_CATEGORIES;
+    }
+
+    window._multiSelectedTopics = [];
+
+    function openTopicModal(dateStr, mode) {
+      window._pickerDate = dateStr;
+      window._pickerMode = mode; // 'gk' | 'maths' | 'science' | 'sunday_swap'
+      window._sundaySwapKey = null;
+      document.getElementById('topicModalDateLabel').textContent = dateStr;
+      document.getElementById('topicSearch').value = '';
+      const stFilter = document.getElementById('topicStatusFilter');
+      if (stFilter) stFilter.value = 'ALL';
+
+      // Pre-populate multi-select with any existing override split by ' • '
+      const existing = mode === 'gk' ? state.customGkOverrides[dateStr] : state.customEveOverrides[dateStr];
+      window._multiSelectedTopics = existing ? existing.split(' • ').map(s => s.trim()).filter(Boolean) : [];
+      updateMultiSelectCount();
+
+      const catSelect = document.getElementById('topicCatFilter');
+      const cats = getPickerCategories(mode);
+      if (mode === 'gk') {
+        document.getElementById('topicModalTitle').textContent = '📋 Select GK / Core Topics (Multi-Select)';
+      } else if (mode === 'maths') {
+        document.getElementById('topicModalTitle').textContent = '📐 Select Maths Topics (Multi-Select)';
+      } else {
+        document.getElementById('topicModalTitle').textContent = '🔬 Select Science Topics (Multi-Select)';
+      }
+      catSelect.innerHTML = `<option value="ALL">All ${mode === 'maths' ? 'Maths' : (mode === 'science' ? 'Science' : 'GK/Core')} Groups</option>` + cats.map(c => `<option value="${c.cat}">${c.cat}</option>`).join('');
+      renderTopicPickerList();
+      document.getElementById('topicModal').classList.add('open');
+    }
+
+    function openSundayBlockSwapModal(dateStr, bIdx) {
+      window._pickerDate = dateStr;
+      window._pickerMode = 'sunday_swap';
+      window._sundaySwapKey = `${dateStr}_${bIdx}`;
+      window._multiSelectedTopics = [];
+      updateMultiSelectCount();
+      document.getElementById('topicModalDateLabel').textContent = `${dateStr} (Sunday Marathon Block #${bIdx + 1})`;
+      document.getElementById('topicSearch').value = '';
+      const stFilter = document.getElementById('topicStatusFilter');
+      if (stFilter) stFilter.value = 'ALL';
+      document.getElementById('topicModalTitle').textContent = '✏️ Change Sunday Marathon Revision Topic';
+      const allCats = [...GK_CATEGORIES, ...MATHS_CATEGORIES, ...SCIENCE_CATEGORIES];
+      document.getElementById('topicCatFilter').innerHTML = `<option value="ALL">All Subjects</option>` + allCats.map(c => `<option value="${c.cat}">${c.cat}</option>`).join('');
+      renderTopicPickerList();
+      document.getElementById('topicModal').classList.add('open');
+    }
+
+    function updateMultiSelectCount() {
+      const el = document.getElementById('multiSelectCount');
+      if (el) el.textContent = `${window._multiSelectedTopics.length} selected`;
+    }
+
+    function toggleMultiTopic(topic) {
+      const idx = window._multiSelectedTopics.indexOf(topic);
+      if (idx >= 0) window._multiSelectedTopics.splice(idx, 1);
+      else window._multiSelectedTopics.push(topic);
+      updateMultiSelectCount();
+    }
+
+    function renderTopicPickerList() {
+      const q = document.getElementById('topicSearch').value.toLowerCase();
+      const cat = document.getElementById('topicCatFilter').value;
+      const statusF = document.getElementById('topicStatusFilter') ? document.getElementById('topicStatusFilter').value : 'ALL';
+      const source = window._pickerMode === 'sunday_swap'
+        ? [...GK_CATEGORIES, ...MATHS_CATEGORIES, ...SCIENCE_CATEGORIES]
+        : getPickerCategories(window._pickerMode);
+      const filtered = source.filter(g => cat === 'ALL' || g.cat === cat);
+      const completedSet = new Set(getAllCompletedTopics(null, true).map(c => c.topic));
+      let html = '';
+      filtered.forEach(g => {
+        const hits = g.items.filter(item => {
+          const text = typeof item === 'string' ? item : item.t;
+          if (!text.toLowerCase().includes(q)) return false;
+          const w = typeof item === 'object' ? item.w : (g.cat.includes('Weightage') ? g.cat.split(' ')[0] : '');
+          const labelWithWeight = w ? `${text} [${w} Weightage]` : text;
+          const isDone = completedSet.has(text) || completedSet.has(labelWithWeight);
+          if (statusF === 'COMPLETED' && !isDone) return false;
+          if (statusF === 'PENDING' && isDone) return false;
+          return true;
+        });
+        if (!hits.length) return;
+        html += `<div class="cat-header">${g.cat}</div>`;
+        hits.forEach(item => {
+          const text = typeof item === 'string' ? item : item.t;
+          const w = typeof item === 'object' ? item.w : (g.cat.includes('Weightage') ? g.cat.split(' ')[0] : '');
+          const labelWithWeight = w ? `${text} [${w} Weightage]` : text;
+          const isChecked = window._multiSelectedTopics.includes(labelWithWeight);
+          html += `
+            <div class="picker-item">
+              <label style="display:flex;gap:8px;align-items:flex-start;flex:1;cursor:pointer;">
+                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleMultiTopic('${escapeAttr(labelWithWeight)}')" style="margin-top:3px;" />
+                <span>${text}${getTopicStatusBadges(labelWithWeight, false)}</span>
+              </label>
+              <div style="display:flex;gap:6px;align-items:center;">
+                ${weightageBadge(w)}
+                <button class="sec sm" onclick="selectTopicOverride('${escapeAttr(labelWithWeight)}')">Only This</button>
+              </div>
+            </div>`;
+        });
+      });
+      document.getElementById('topicPickerList').innerHTML = html || '<p style="font-size:0.84rem;color:var(--muted);">No matching topics found.</p>';
+    }
+
+    function saveMultiTopicSelection() {
+      if (!window._multiSelectedTopics.length) {
+        alert('Kam se kam 1 topic select karein.');
+        return;
+      }
+      const joined = window._multiSelectedTopics.join(' • ');
+      selectTopicOverride(joined);
+    }
+
+    function selectTopicOverride(topic) {
+      if (window._pickerMode === 'sunday_swap' && window._sundaySwapKey) {
+        state.sundayBlockOverrides[window._sundaySwapKey] = topic;
+      } else if (window._pickerMode === 'gk') {
+        state.customGkOverrides[window._pickerDate] = topic;
+      } else {
+        state.customEveOverrides[window._pickerDate] = topic;
+      }
+      save();
+      closeModal('topicModal');
+      renderToday(document.getElementById('viewDateInput').value);
+      renderTimerStatus();
+      if (document.getElementById('panel-schedule').style.display !== 'none') renderSchedule();
+      if (document.getElementById('targetModal').classList.contains('open')) openTargetModal();
+    }
+
+    function resetTopicOverride() {
+      if (window._pickerMode === 'sunday_swap' && window._sundaySwapKey) {
+        delete state.sundayBlockOverrides[window._sundaySwapKey];
+      } else if (window._pickerMode === 'gk') {
+        delete state.customGkOverrides[window._pickerDate];
+      } else {
+        delete state.customEveOverrides[window._pickerDate];
+      }
+      save();
+      closeModal('topicModal');
+      renderToday(document.getElementById('viewDateInput').value);
+      renderTimerStatus();
+      if (document.getElementById('panel-schedule').style.display !== 'none') renderSchedule();
+    }
+
+    function isProtectedRevisionDate(dateStr) {
+      const parts = dateStr.split('-').map(Number);
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      const dow = dt.getDay();
+      const dIdx = getDayIndex(dateStr);
+      // Saturday (6), Sunday (0), or Phase 2/3 Revision days (Day 121+) are protected
+      return (dow === 0 || dow === 6 || dIdx >= 121);
+    }
+
+    function getNextNonRevisionDate(afterDateStr) {
+      let cur = addDays(afterDateStr, 1);
+      for (let i = 0; i < 60; i++) {
+        if (!isProtectedRevisionDate(cur)) return cur;
+        cur = addDays(cur, 1);
+      }
+      return cur;
+    }
+
+    function openMoveModal(fromDate, slot, topic) {
+      const slotKey = (String(slot).toLowerCase().includes('gk') || String(slot).toLowerCase().includes('core')) ? 'gk' : 'eve';
+      window._moveItem = { from: fromDate, slot, slotKey, topic };
+      document.getElementById('moveTopicLabel').textContent = `[${slot}] ${topic}`;
+      document.getElementById('moveDateInput').value = getNextNonRevisionDate(fromDate);
+      document.getElementById('moveModal').classList.add('open');
+    }
+
+    function quickMove(days) {
+      const target = addDays(window._moveItem.from, days);
+      document.getElementById('moveDateInput').value = target;
+      confirmMove();
+    }
+
+    function quickMoveNextStudyDay() {
+      document.getElementById('moveDateInput').value = getNextNonRevisionDate(window._moveItem.from);
+      confirmMove();
+    }
+
+    // Cascade-shift a topic into targetDate for slotKey ('gk' or 'eve')
+    // Existing topic on targetDate moves to the next non-revision date, and so on!
+    function cascadeShiftTopic(targetDate, slotKey, newTopic) {
+      const overrideMap = slotKey === 'gk' ? state.customGkOverrides : state.customEveOverrides;
+      let curDate = targetDate;
+      let carryTopic = newTopic;
+      const shiftedChain = [];
+
+      // Safety cap of 90 hops so we never infinite loop
+      for (let hop = 0; hop < 90; hop++) {
+        if (isProtectedRevisionDate(curDate)) {
+          curDate = getNextNonRevisionDate(curDate);
+        }
+        const existingTopic = getBaseSlotTopic(curDate, slotKey);
+        overrideMap[curDate] = carryTopic;
+        shiftedChain.push({ date: curDate, topic: carryTopic });
+
+        // Next date to shift existingTopic to
+        const nextDate = getNextNonRevisionDate(curDate);
+        // Stop cascading if we reached past Day 120 (Phase 2/3 Revision starts)
+        if (getDayIndex(nextDate) >= 121) {
+          // Put remaining displaced topic in backlog so nothing is lost
+          state.rescheduled.push({ from: curDate, to: nextDate, topic: `[Phase 1 Overflow] ${existingTopic}` });
+          break;
+        }
+        carryTopic = existingTopic;
+        curDate = nextDate;
+      }
+      return shiftedChain;
+    }
+
+    function confirmMove() {
+      const to = document.getElementById('moveDateInput').value;
+      if (!to) return;
+      if (isProtectedRevisionDate(to)) {
+        const suggested = getNextNonRevisionDate(to);
+        alert(`⚠️ ${to} ek Revision Slot (Sat/Sun ya Phase 2/3) hai! Revision slot par koi topic reschedule nahi ho sakta. Kripya agla Study Day (${suggested}) chunein.`);
+        document.getElementById('moveDateInput').value = suggested;
+        return;
+      }
+      const { from, slotKey, topic } = window._moveItem;
+      const cleanTopic = String(topic).replace(/^\[Day \d+\/\d+\]\s*/i, '').trim();
+      cascadeShiftTopic(to, slotKey, cleanTopic);
+      state.rescheduled.push({ from, to, topic: cleanTopic });
+      save();
+      closeModal('moveModal');
+      renderToday(document.getElementById('viewDateInput').value);
+      renderTimerStatus();
+      if (document.getElementById('panel-schedule').style.display !== 'none') renderSchedule();
+      if (document.getElementById('panel-pending').style.display !== 'none') renderPending();
+    }
+
+    function openResetModal() { document.getElementById('resetModal').classList.add('open'); }
+    function confirmReset() {
+      state.completed = {};
+      state.completedTopics = {};
+      state.customGkOverrides = {};
+      state.customEveOverrides = {};
+      state.rescheduled = [];
+      state.revisionCounts = {};
+      state.revisionLogs = {};
+      state.carriedRevisions = [];
+      state.satSubjectOverrides = {};
+      state.selectedForRevision = null;
+      state.customTimeConfig = JSON.parse(JSON.stringify(DEFAULT_SLOTS_CFG));
+      state.threeTimersByDate = {};
+      save();
+      closeModal('resetModal');
+      renderToday(document.getElementById('viewDateInput').value);
+      renderTimerStatus();
+      if (document.getElementById('panel-revision').style.display !== 'none') renderRevisionTab();
+    }
+
+    function formatStudyTimeShort(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      if (h && m) return `${h}h ${m}m`;
+      if (h) return `${h}h 0m`;
+      return `${m}m`;
+    }
+
+    function getDailyStudyLogRecords() {
+      syncRunningTimerElapsed();
+      const cfg = state.customTimeConfig || DEFAULT_SLOTS_CFG;
+      const dateSet = new Set(Object.keys(state.threeTimersByDate || {}));
+      if (!state.dailyLogHistory) state.dailyLogHistory = {};
+      Object.keys(state.dailyLogHistory).forEach(d => dateSet.add(d));
+      const dates = Array.from(dateSet).sort(); // chronological: next date adds as next row
+      const records = [];
+
+      dates.forEach(dStr => {
+        const arr = (state.threeTimersByDate && Array.isArray(state.threeTimersByDate[dStr]) && state.threeTimersByDate[dStr].length === 3)
+          ? state.threeTimersByDate[dStr]
+          : null;
+        const t0 = arr ? (arr[0].totalSec || 0) : 0;
+        const t1 = arr ? (arr[1].totalSec || 0) : 0;
+        const t2 = arr ? (arr[2].totalSec || 0) : 0;
+        const total = t0 + t1 + t2;
+        if (total <= 0 && !state.dailyLogHistory[dStr]) return;
+
+        const p = getDayPlan(dStr);
+        const gkTopicsArr = splitTopicsList(p.gkTopic).map(cleanSingleTopicName).filter(Boolean);
+        const eveTopicsArr = p.isRevisionSlot
+          ? [p.eveTopic || 'Weekend Revision']
+          : splitTopicsList(p.eveTopic).map(cleanSingleTopicName).filter(Boolean);
+
+        // Separate GK, Maths, and Science times cleanly
+        const gkSec = t0 + t1;
+        let mathsSec = 0, sciSec = 0;
+        const mathsTopics = [];
+        const sciTopics = [];
+
+        if (eveTopicsArr.length > 0 && !p.isRevisionSlot) {
+          eveTopicsArr.forEach(tp => {
+            const grp = detectSubjectGroup('eve', tp);
+            if (grp === 'Science') sciTopics.push(tp);
+            else mathsTopics.push(tp);
+          });
+          if (mathsTopics.length > 0 && sciTopics.length > 0) {
+            // Split evening timer proportionally by topic count if both Maths & Science are selected
+            mathsSec = Math.round(t2 * (mathsTopics.length / (mathsTopics.length + sciTopics.length)));
+            sciSec = t2 - mathsSec;
+          } else if (sciTopics.length > 0) {
+            sciSec = t2;
+          } else {
+            mathsSec = t2;
+          }
+        } else {
+          // Determine from date rule or Saturday subject override
+          const parts = dStr.split('-').map(Number);
+          const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+          const dom = dt.getDate();
+          const isSciDay = p.isSaturday ? (p.satSubj === 'Science') : (dom > 15);
+          if (isSciDay) {
+            sciSec = t2;
+            sciTopics.push(...eveTopicsArr);
+          } else {
+            mathsSec = t2;
+            mathsTopics.push(...eveTopicsArr);
+          }
+        }
+
+        const rec = {
+          date: dStr,
+          t0, t1, t2,
+          gkSec,
+          mathsSec,
+          sciSec,
+          inWin: arr ? ((arr[0].inWindowSec || 0) + (arr[1].inWindowSec || 0) + (arr[2].inWindowSec || 0)) : 0,
+          total,
+          labels: [cfg[0].label, cfg[1].label, cfg[2].label],
+          gkTopic: gkTopicsArr.join(', ') || '—',
+          mathsTopic: mathsTopics.join(', ') || '—',
+          sciTopic: sciTopics.join(', ') || '—',
+          eveTopic: eveTopicsArr.join(', ') || '—'
+        };
+        if (total > 0) {
+          state.dailyLogHistory[dStr] = rec;
+        }
+        const savedRec = state.dailyLogHistory[dStr] || rec;
+        // Backfill missing fields for records migrated from v28
+        if (typeof savedRec.gkSec !== 'number') savedRec.gkSec = (savedRec.t0 || 0) + (savedRec.t1 || 0);
+        if (typeof savedRec.mathsSec !== 'number') savedRec.mathsSec = mathsSec;
+        if (typeof savedRec.sciSec !== 'number') savedRec.sciSec = sciSec;
+        if (!savedRec.mathsTopic) savedRec.mathsTopic = mathsTopics.join(', ') || '—';
+        if (!savedRec.sciTopic) savedRec.sciTopic = sciTopics.join(', ') || '—';
+        records.push(savedRec);
+      });
+      return records;
+    }
+
+    function renderStudyLogTab() {
+      const panel = document.getElementById('panel-studylog');
+      if (!panel) return;
+      const records = getDailyStudyLogRecords();
+      const cfg = state.customTimeConfig || DEFAULT_SLOTS_CFG;
+      const grandTotalSec = records.reduce((s, r) => s + r.total, 0);
+      const grandGkSec = records.reduce((s, r) => s + (r.gkSec || 0), 0);
+      const grandMathsSec = records.reduce((s, r) => s + (r.mathsSec || 0), 0);
+      const grandSciSec = records.reduce((s, r) => s + (r.sciSec || 0), 0);
+
+      let html = `
+        <div class="card">
+          <div class="row" style="margin-bottom:10px;">
+            <div>
+              <h3 style="margin:0;">📊 Daily Study Time Log</h3>
+              <p style="margin:2px 0 0;font-size:0.78rem;color:var(--muted);">GK, Maths aur Science ke alag-alag timing columns — kis din kaunsa topic kitni der pada aur PDF export me bhi yahi format milega.</p>
+            </div>
+            <button class="sm" onclick="exportSyllabusPdf()">📄 Export PDF (with Log)</button>
+          </div>
+          <div class="grid-3" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));">
+            <div class="stat-box">
+              <div class="stat-label">Total Recorded Study</div>
+              <div class="stat-val" style="color:var(--primary);">${formatStudyTimeShort(grandTotalSec)}</div>
+              <div style="font-size:0.72rem;color:var(--muted);">${records.length} active day(s)</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">🏛 GK / Core Total</div>
+              <div class="stat-val" style="color:#d97706;">${formatStudyTimeShort(grandGkSec)}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">📐 Maths Total</div>
+              <div class="stat-val" style="color:var(--primary);">${formatStudyTimeShort(grandMathsSec)}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">🔬 Science Total</div>
+              <div class="stat-val" style="color:var(--success);">${formatStudyTimeShort(grandSciSec)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (!records.length) {
+        html += `<div class="card">Abhi tak koi study time record nahi hua hai. Upar <strong>3 Study Timers</strong> me se koi timer start karein ya <strong>+15m / +30m</strong> add karein — aapka daily record yahan automatically ban jayega!</div>`;
+      } else {
+        html += `
+          <div class="card" style="overflow-x:auto;padding:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>🏛 GK / Core (Topic & Time)</th>
+                  <th>📐 Maths (Topic & Time)</th>
+                  <th>🔬 Science (Topic & Time)</th>
+                  <th>Day Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${records.map(r => `
+                  <tr>
+                    <td><strong>${r.date}</strong></td>
+                    <td>
+                      <div style="font-weight:700;">${r.gkTopic}</div>
+                      <div class="study-time-hi">⏱ ${formatStudyTimeShort(r.gkSec)}</div>
+                      <small style="color:var(--muted);display:block;margin-top:2px;">(T1: ${formatStudyTimeShort(r.t0)}, T2: ${formatStudyTimeShort(r.t1)})</small>
+                    </td>
+                    <td>
+                      <div style="font-weight:700;">${r.mathsTopic}</div>
+                      <div class="study-time-hi">⏱ ${formatStudyTimeShort(r.mathsSec)}</div>
+                    </td>
+                    <td>
+                      <div style="font-weight:700;">${r.sciTopic}</div>
+                      <div class="study-time-hi">⏱ ${formatStudyTimeShort(r.sciSec)}</div>
+                    </td>
+                    <td><span class="badge b-success">${formatStudyTimeShort(r.total)}</span></td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+      panel.innerHTML = html;
+    }
+
+    function exportSyllabusPdf() {
+      const completedList = getAllCompletedTopics(null, true);
+      const findCompletedInfo = (rawTopic) => {
+        const base = String(rawTopic).trim();
+        for (const c of completedList) {
+          if (c.topic === base || c.topic.startsWith(base + ' [') || base.startsWith(c.topic + ' [')) {
+            return c;
+          }
+        }
+        return null;
+      };
+
+      const buildRows = (categories, subjectName) => {
+        let rows = '';
+        let sr = 1;
+        categories.forEach(g => {
+          rows += `<tr class="cat-row"><td colspan="6">${subjectName} — ${g.cat}</td></tr>`;
+          g.items.forEach(item => {
+            const topicText = typeof item === 'string' ? item : item.t;
+            const info = findCompletedInfo(topicText);
+            const isRead1 = !!info;
+            const revCount = info ? (info.revCount || 0) : 0;
+            const rev1 = revCount >= 1;
+            const rev2 = revCount >= 2;
+            const dateStr = info ? info.date : '—';
+            const statusText = !isRead1
+              ? 'Pending'
+              : (rev2 ? `2×+ Revised (${revCount}×)` : (rev1 ? '1× Revised' : '1 Time Studied'));
+            rows += `
+              <tr>
+                <td style="text-align:center;">${sr++}</td>
+                <td>${topicText}</td>
+                <td style="text-align:center;">${isRead1 ? '✅ Yes' : '—'}</td>
+                <td style="text-align:center;">${rev1 ? '✅ Yes' : '—'}</td>
+                <td style="text-align:center;">${rev2 ? `✅ Yes (${revCount}×)` : '—'}</td>
+                <td style="text-align:center;">${dateStr}<br><small style="color:#475569;">${statusText}</small></td>
+              </tr>`;
+          });
+        });
+        return rows;
+      };
+
+      const totalDone = completedList.length;
+      const rev1Count = completedList.filter(c => (c.revCount || 0) === 1).length;
+      const rev2Count = completedList.filter(c => (c.revCount || 0) >= 2).length;
+      const onlyRead1 = completedList.filter(c => (c.revCount || 0) === 0).length;
+      const generatedOn = getTodayLocalStr();
+
+      const reportHtml = `<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <title>REET Mains L2 — Complete Syllabus & Status Report (${generatedOn})</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; color: #0f172a; margin: 18px; line-height: 1.35; }
+    h1 { margin: 0 0 4px; font-size: 1.25rem; color: #1e1b4b; }
+    .sub { font-size: 0.82rem; color: #475569; margin-bottom: 12px; }
+    .summary { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .sbox { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; background: #f8fafc; font-size: 0.82rem; }
+    .sbox strong { display: block; font-size: 1rem; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin-bottom: 16px; }
+    th, td { border: 1px solid #cbd5e1; padding: 5px 7px; vertical-align: middle; }
+    th { background: #1e1b4b; color: #fff; font-size: 0.74rem; }
+    tr.cat-row td { background: #e0e7ff; color: #1e1b4b; font-weight: 700; font-size: 0.78rem; }
+    .no-print { margin-bottom: 12px; display: flex; gap: 8px; }
+    .btn { background: #4f46e5; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    @media print { .no-print { display: none !important; } body { margin: 8px; } }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <button class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+    <button class="btn" style="background:#64748b;" onclick="window.close()">Close</button>
+  </div>
+  <h1>Target राजस्थान 3rd Grade Teacher — Complete Syllabus & Status Report</h1>
+  <div class="sub">Generated on: <strong>${generatedOn}</strong> • Start Date: <strong>${state.startDate}</strong></div>
+  <div class="summary">
+    <div class="sbox"><span>Total Completed</span><strong>${totalDone}</strong></div>
+    <div class="sbox"><span>1 Time Studied (0× Rev)</span><strong>${onlyRead1}</strong></div>
+    <div class="sbox"><span>1 Time Revised (1×)</span><strong>${rev1Count}</strong></div>
+    <div class="sbox"><span>2+ Times Revised (2×+)</span><strong>${rev2Count}</strong></div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:36px;">#</th>
+        <th>Topic Name</th>
+        <th style="width:76px;">1 Time Read</th>
+        <th style="width:76px;">1× Revised</th>
+        <th style="width:86px;">2×+ Revised</th>
+        <th style="width:110px;">Date & Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${buildRows(MATHS_CATEGORIES, 'Mathematics')}
+      ${buildRows(SCIENCE_CATEGORIES, 'Science')}
+      ${buildRows(GK_CATEGORIES, 'Rajasthan GK & Core')}
+    </tbody>
+  </table>
+  ${(() => {
+    const logs = getDailyStudyLogRecords();
+    const cfg = state.customTimeConfig || DEFAULT_SLOTS_CFG;
+    if (!logs.length) return '';
+    const grandTotal = logs.reduce((s, r) => s + r.total, 0);
+    const grandGk = logs.reduce((s, r) => s + (r.gkSec || 0), 0);
+    const grandMaths = logs.reduce((s, r) => s + (r.mathsSec || 0), 0);
+    const grandSci = logs.reduce((s, r) => s + (r.sciSec || 0), 0);
+    const logRows = logs.map(r => `
+      <tr>
+        <td style="text-align:center;"><strong>${r.date}</strong></td>
+        <td>
+          <strong>${r.gkTopic}</strong><br>
+          <small style="color:#475569;">Time: <strong>${formatStudyTimeShort(r.gkSec)}</strong> (T1: ${formatStudyTimeShort(r.t0)}, T2: ${formatStudyTimeShort(r.t1)})</small>
+        </td>
+        <td>
+          <strong>${r.mathsTopic}</strong><br>
+          <small style="color:#475569;">Time: <strong>${formatStudyTimeShort(r.mathsSec)}</strong></small>
+        </td>
+        <td>
+          <strong>${r.sciTopic}</strong><br>
+          <small style="color:#475569;">Time: <strong>${formatStudyTimeShort(r.sciSec)}</strong></small>
+        </td>
+        <td style="text-align:center;"><strong>${formatStudyTimeShort(r.total)}</strong></td>
+      </tr>`).join('');
+    return `
+      <h2 style="margin:20px 0 8px;font-size:1.05rem;color:#1e1b4b;">📊 Daily Study Time Log — GK, Maths & Science Separate (Grand Total: ${formatStudyTimeShort(grandTotal)})</h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:0.8rem;">
+        <span><strong>GK/Core Total:</strong> ${formatStudyTimeShort(grandGk)}</span>
+        <span><strong>Maths Total:</strong> ${formatStudyTimeShort(grandMaths)}</span>
+        <span><strong>Science Total:</strong> ${formatStudyTimeShort(grandSci)}</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:86px;">Date</th>
+            <th>GK / Core Topic & Time</th>
+            <th>Maths Topic & Time</th>
+            <th>Science Topic & Time</th>
+            <th style="width:82px;">Day Total</th>
+          </tr>
+        </thead>
+        <tbody>${logRows}</tbody>
+      </table>`;
+  })()}
+</body>
+</html>`;
+
+      const win = window.open('', '_blank');
+      if (!win) {
+        alert('Popup blocked! Kripya browser me popup allow karein aur dobara Export PDF click karein.');
+        return;
+      }
+      win.document.open();
+      win.document.write(reportHtml);
+      win.document.close();
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'reet-planner-backup.json';
+      a.click();
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = Object.assign(state, JSON.parse(reader.result));
+          save();
+          applyMinStartDate();
+    if (state.startDate && state.startDate < getMinStartDateStr()) {
+      state.startDate = getMinStartDateStr();
+    }
+    document.getElementById('startDateInput').value = state.startDate;
+          renderToday(document.getElementById('viewDateInput').value);
+      renderTimerStatus();
+          alert('Backup restored!');
+        } catch { alert('Invalid JSON file.'); }
+      };
+      reader.readAsText(file);
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    if (state.dark) { document.body.classList.add('dark'); document.getElementById('themeBtn').textContent = '☀️'; }
+    const todayStr = getTodayLocalStr();
+    applyMinStartDate();
+    if (!state.startDate || state.startDate < todayStr) {
+      state.startDate = todayStr;
+      save();
+    }
+    document.getElementById('startDateInput').value = state.startDate;
+    document.getElementById('viewDateInput').value = todayStr;
+    updateStats();
+    const initCalEl = document.getElementById("initCalLogo");
+    if (initCalEl) initCalEl.outerHTML = buildCalendarLogoHtml(todayStr);
+    renderToday(todayStr);
+    renderTimerStatus();
+
+    if (state.targetDismissedDate !== todayStr) {
+      setTimeout(openTargetModal, 400);
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  
+    // =====================================================
+    // REET PLANNER v42: CLOUD SYNC + DAILY TARGET NOTIFICATION
+    // =====================================================
+    const GAS_SYNC_URL = 'YAHAN_APNA_GOOGLE_APPS_SCRIPT_URL_PASTE_KAREIN';
+    const SYNC_TS_KEY = 'reet_planner_last_sync_ts';
+    let isApplyingRemote = false;
+
+    const DAILY_MOTIVATIONS = [
+      "Roz ki chhoti mehnat hi aapko 3rd Grade Teacher banayegi!",
+      "Aaj ka target complete karo — selection pakka hoga.",
+      "Consistency hi asli jeet hai. Aaj ka din waste mat hone do.",
+      "Har ek topic aapko apni manzil ke aur kareeb le ja raha hai.",
+      "Thoda aur focus — aapki mehnat zaroor rang layegi!"
+    ];
+
+    function getDailyMotivation() {
+      return DAILY_MOTIVATIONS[new Date().getDate() % DAILY_MOTIVATIONS.length];
+    }
+
+    async function pushStateToCloud() {
+      if (!GAS_SYNC_URL || GAS_SYNC_URL.includes('YAHAN_APNA')) return;
+      if (isApplyingRemote) return;
+      const nowTs = Date.now();
+      localStorage.setItem(SYNC_TS_KEY, String(nowTs));
+      try {
+        await fetch(GAS_SYNC_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            updatedAt: nowTs,
+            version: 'v42',
+            state: state
+          })
+        });
+      } catch (e) {
+        console.warn('Cloud push failed:', e);
+      }
+    }
+
+    async function pullStateFromCloud() {
+      if (!GAS_SYNC_URL || GAS_SYNC_URL.includes('https://script.google.com/macros/s/AKfycbyrVpV7DiiIdlc_ZnypI908Mec0I0tJKjjZyOxeZiBqdzyNVApf8FGXX7-skHgTi0k/exec')) return;
+      try {
+        const res = await fetch(`${GAS_SYNC_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        const data = await res.json();
+        if (!data || !data.ok || !data.state) return;
+
+        const localTs = Number(localStorage.getItem(SYNC_TS_KEY) || 0);
+        if (Number(data.updatedAt || 0) > localTs) {
+          isApplyingRemote = true;
+          state = data.state;
+          localStorage.setItem(STORE_KEY, JSON.stringify(state));
+          localStorage.setItem(SYNC_TS_KEY, String(data.updatedAt));
+          if (typeof updateStats === 'function') updateStats();
+          if (typeof renderToday === 'function') {
+            const vd = document.getElementById('viewDateInput') ? document.getElementById('viewDateInput').value : getTodayLocalStr();
+            renderToday(vd);
+          }
+          if (typeof renderTimerStatus === 'function') renderTimerStatus();
+          isApplyingRemote = false;
+        }
+      } catch (e) {
+        console.warn('Cloud pull failed:', e);
+      }
+    }
+
+    if (typeof save === 'function') {
+      const _origSave = save;
+      save = function () {
+        _origSave();
+        pushStateToCloud();
+      };
+    }
+
+    window.addEventListener('load', () => {
+      pullStateFromCloud();
+      setInterval(pullStateFromCloud, 30000);
+      setupDailyTargetNotification();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) pullStateFromCloud();
+    });
+
+    function getTodayTargetSummary() {
+      try {
+        const p = getDayPlan(getTodayLocalStr());
+        const gk = cleanSingleTopicName(p.gkTopic || '').slice(0, 60);
+        const eve = cleanSingleTopicName(p.eveTopic || '').slice(0, 60);
+        if (gk || eve) return `GK: ${gk} | Eve: ${eve}`;
+      } catch (e) {}
+      return 'Aaj ke scheduled GK, Maths & Science topics complete karein';
+    }
+
+    async function showTodayTargetNotification() {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      const todayKey = 'reet_notif_sent_' + getTodayLocalStr();
+      if (localStorage.getItem(todayKey) === '1') return;
+
+      const targetText = getTodayTargetSummary();
+      const motivation = getDailyMotivation();
+      const options = {
+        body: `🎯 Today's Target: ${targetText}\n💡 ${motivation}`,
+        tag: 'reet-daily-target',
+        renotify: true
+      };
+
+      if ('serviceWorker' in navigator) {
+        const reg = await navigator.serviceWorker.ready;
+        reg.showNotification('REET Planner — Aaj ka Target', options);
+      } else {
+        new Notification('REET Planner — Aaj ka Target', options);
+      }
+      localStorage.setItem(todayKey, '1');
+    }
+
+    async function setupDailyTargetNotification() {
+      if (!('Notification' in window)) return;
+      if (Notification.permission === 'default') {
+        await Notification.requestPermission().catch(() => {});
+      }
+      if (Notification.permission === 'granted') {
+        showTodayTargetNotification();
+        if ('serviceWorker' in navigator) {
+          try {
+            const reg = await navigator.serviceWorker.ready;
+            if ('periodicSync' in reg) {
+              await reg.periodicSync.register('daily-target-reminder', {
+                minInterval: 12 * 60 * 60 * 1000
+              });
+            }
+          } catch (e) {}
+        }
+      }
+    }
+
+  </script>
+</body>
+</html>
