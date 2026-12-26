@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Target राजस्थान 3rd Grade Teacher • v31 Study Planner</title>
+  <title>Target राजस्थान 3rd Grade Teacher • v48 Study Planner</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#4f46e5" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -425,7 +425,7 @@
       </div>
       <div class="row">
         <button class="ghost sm" onclick="openTargetModal()">🎯 Today's Target</button>
-        <button class="ghost sm" onclick="switchTab('revision')">🔁 Revisions <span id="revCountBadge" class="badge b-success">0</span></button>
+        <button class="ghost sm" onclick="openRevisionPopup()">🔁 Revisions <span id="revCountBadge" class="badge b-success">0</span></button>
         <button class="ghost sm" onclick="switchTab('pending')">⏳ Backlog <span id="backlogBadge" class="badge b-danger">0</span></button>
         <button class="ghost sm" onclick="openCloudSyncModal()" id="cloudSyncBtn" title="Cloud Sync & Daily Notification">☁️ Sync</button>
         <button class="ghost sm" onclick="toggleTheme()" id="themeBtn">🌙</button>
@@ -728,6 +728,17 @@
       <div id="backlogPopupBody"></div>
     </div>
   </div>
+  <!-- v48 Revision Topics On-Screen Popup Modal -->
+  <div class="modal-bg" id="revisionPopupModal" onclick="if(event.target===this)closeModal('revisionPopupModal')">
+    <div class="modal" style="max-width:780px;">
+      <div class="row" style="margin-bottom:8px;">
+        <h3 style="margin:0;">🔁 Revision Topics & Schedule</h3>
+        <button class="sec sm" onclick="closeModal('revisionPopupModal')">Close</button>
+      </div>
+      <div id="revisionPopupBody"></div>
+    </div>
+  </div>
+
 
   <script>
     const GK_CATEGORIES = [
@@ -1693,7 +1704,7 @@
       else if (dIdx >= 151) phase = 3;
 
       if (slotType === 'gk') {
-        if (state.customGkOverrides[dateStr]) return state.customGkOverrides[dateStr];
+        if (Object.prototype.hasOwnProperty.call(state.customGkOverrides, dateStr)) return state.customGkOverrides[dateStr];
         if (phase === 1 && dIdx > 90 && dIdx <= 120) {
           return CORE_M4[Math.floor((dIdx - 91) / 2) % CORE_M4.length];
         } else if (phase === 2) {
@@ -1704,7 +1715,7 @@
           return ALL_GK_FLAT[Math.max(0, Math.floor((dIdx - 1) / 3)) % ALL_GK_FLAT.length].title;
         }
       } else {
-        if (state.customEveOverrides[dateStr]) return state.customEveOverrides[dateStr];
+        if (Object.prototype.hasOwnProperty.call(state.customEveOverrides, dateStr)) return state.customEveOverrides[dateStr];
         if (isWeekend) return "Weekly Cyclic Revision";
         // Atleast 3 days per topic in Phase 1 (Days 1..120)
         const threeDayIdx = phase === 1 ? Math.max(0, Math.floor((dIdx - 1) / 3)) : Math.max(0, dIdx - 1);
@@ -1973,7 +1984,7 @@
         defaultGk = ALL_GK_FLAT[Math.max(0, Math.floor((dIdx - 1) / 3)) % ALL_GK_FLAT.length].title;
       }
 
-      const isCustomGk = !!state.customGkOverrides[dateStr];
+      const isCustomGk = Object.prototype.hasOwnProperty.call(state.customGkOverrides, dateStr);
       const gkTopic = isCustomGk ? state.customGkOverrides[dateStr] : defaultGk;
 
       let defaultEveLabel = isSaturday
@@ -2007,7 +2018,7 @@
         eveWeight = s.w;
       }
 
-      const isCustomEve = !!state.customEveOverrides[dateStr];
+      const isCustomEve = Object.prototype.hasOwnProperty.call(state.customEveOverrides, dateStr);
       const eveTopic = isCustomEve ? state.customEveOverrides[dateStr] : defaultEveTopic;
       const eveLabel = isCustomEve ? "Custom Evening Topic" : defaultEveLabel;
 
@@ -2367,27 +2378,19 @@
         alert('Is slot ke sabhi topics pehle hi ✅ Completed mark ho chuke hain!');
         return;
       }
-      const nextDate = getNextNonRevisionDate(dateStr);
-      const overrideMap = slotKey === 'gk' ? state.customGkOverrides : state.customEveOverrides;
       const checked = items.filter(t => isSingleTopicCompleted(t));
-
-      // Keep only checked topics on current date (if any)
-      if (checked.length) {
-        overrideMap[dateStr] = checked.join(' • ');
-        state.completed[`${dateStr}_${slotKey}`] = true;
-      }
-
-      // Cascade shift the unchecked topics into nextDate
       const joinedUnchecked = unchecked.map(cleanSingleTopicName).join(' • ');
-      cascadeShiftTopic(nextDate, slotKey, joinedUnchecked);
-      state.rescheduled.push({ from: dateStr, to: nextDate, topic: joinedUnchecked });
-
-      save();
-      renderToday(document.getElementById('viewDateInput').value);
-      renderTimerStatus();
-      if (document.getElementById('panel-schedule').style.display !== 'none') renderSchedule();
-      if (document.getElementById('panel-pending').style.display !== 'none') renderPending();
-      alert(`✅ ${unchecked.length} incomplete topic(s) next study day (${nextDate}) par shift kar diye gaye hain! (Revision slots safe hain)`);
+      window._moveItem = {
+        from: dateStr,
+        slot: slotKey === 'gk' ? 'GK/Core' : 'Maths/Science',
+        slotKey,
+        topic: joinedUnchecked,
+        mode: 'unchecked',
+        remainingAfterShift: checked.map(cleanSingleTopicName)
+      };
+      document.getElementById('moveTopicLabel').textContent = `[${window._moveItem.slot}] ${joinedUnchecked}`;
+      document.getElementById('moveDateInput').value = getNextNonRevisionDate(dateStr);
+      document.getElementById('moveModal').classList.add('open');
     }
 
     function shiftSingleTopicToNextDay(dateStr, slotKey, rawTopic) {
@@ -2395,24 +2398,18 @@
       const fullStr = slotKey === 'gk' ? p.gkTopic : p.eveTopic;
       const items = splitTopicsList(fullStr);
       const targetClean = cleanSingleTopicName(rawTopic);
-      const remaining = items.filter(t => cleanSingleTopicName(t) !== targetClean);
-      const nextDate = getNextNonRevisionDate(dateStr);
-      const overrideMap = slotKey === 'gk' ? state.customGkOverrides : state.customEveOverrides;
-
-      overrideMap[dateStr] = remaining.join(' • ');
-      if (remaining.length && remaining.every(t => isSingleTopicCompleted(t))) {
-        state.completed[`${dateStr}_${slotKey}`] = true;
-      }
-
-      cascadeShiftTopic(nextDate, slotKey, targetClean);
-      state.rescheduled.push({ from: dateStr, to: nextDate, topic: targetClean });
-
-      save();
-      renderToday(document.getElementById('viewDateInput').value);
-      renderTimerStatus();
-      if (document.getElementById('panel-schedule').style.display !== 'none') renderSchedule();
-      if (document.getElementById('panel-pending').style.display !== 'none') renderPending();
-      alert(`✅ "${targetClean}" next study day (${nextDate}) par shift kar diya gaya hai!`);
+      const remaining = items.filter(t => cleanSingleTopicName(t) !== targetClean).map(cleanSingleTopicName);
+      window._moveItem = {
+        from: dateStr,
+        slot: slotKey === 'gk' ? 'GK/Core' : 'Maths/Science',
+        slotKey,
+        topic: targetClean,
+        mode: 'single',
+        remainingAfterShift: remaining
+      };
+      document.getElementById('moveTopicLabel').textContent = `[${window._moveItem.slot}] ${targetClean}`;
+      document.getElementById('moveDateInput').value = getNextNonRevisionDate(dateStr);
+      document.getElementById('moveModal').classList.add('open');
     }
 
     function openEditStudyTime() {
@@ -2426,7 +2423,7 @@
 
     function formatTopicCheckboxes(dateStr, slotKey, topicStr, allowShiftBtn = true) {
       const items = splitTopicsList(topicStr);
-      if (!items.length) return '';
+      if (!items.length) return '<div style="font-size:0.82rem;color:var(--muted);font-style:italic;">Is date ke topics dusri date par shift kar diye gaye hain.</div>';
       const isRevPlaceholder = slotKey === 'eve' && topicStr.includes('Weekend Cyclic Revision');
       if (isRevPlaceholder) {
         return `<div style="margin-bottom:4px;">${topicStr}</div>`;
@@ -2687,23 +2684,44 @@
       if (document.getElementById('targetModal') && document.getElementById('targetModal').classList.contains('open')) openTargetModal();
     }
 
+    function cascadeShiftExtraTopic(targetDate, subjKey, newTopic) {
+      if (!state.customExtraOverrides) state.customExtraOverrides = {};
+      let curDate = targetDate;
+      let carryTopic = newTopic;
+      for (let hop = 0; hop < 90; hop++) {
+        if (isProtectedRevisionDate(curDate)) {
+          curDate = getNextNonRevisionDate(curDate);
+        }
+        const existingTopic = getExtraTopicForDate(curDate, subjKey);
+        if (!state.customExtraOverrides[curDate]) state.customExtraOverrides[curDate] = {};
+        state.customExtraOverrides[curDate][subjKey] = carryTopic;
+
+        if (!existingTopic) break;
+        const nextDate = getNextNonRevisionDate(curDate);
+        if (getDayIndex(nextDate) >= 121) {
+          state.rescheduled.push({ from: curDate, to: nextDate, topic: `[${subjKey} Overflow] ${existingTopic}` });
+          break;
+        }
+        carryTopic = existingTopic;
+        curDate = nextDate;
+      }
+    }
+
     function shiftExtraTopicToNextDay(dStr, subjKey) {
       const topic = getExtraTopicForDate(dStr, subjKey);
       const clean = cleanSingleTopicName(topic);
-      const nextDate = getNextNonRevisionDate(dStr);
-      if (!state.customExtraOverrides) state.customExtraOverrides = {};
-      if (!state.customExtraOverrides[nextDate]) state.customExtraOverrides[nextDate] = {};
-      state.customExtraOverrides[nextDate][subjKey] = clean;
-      if (!state.customExtraOverrides[dStr]) state.customExtraOverrides[dStr] = {};
-      state.customExtraOverrides[dStr][subjKey] = '';
-      state.rescheduled.push({ from: dStr, to: nextDate, topic: `[${subjKey}] ${clean}` });
-      save();
-      renderToday(document.getElementById('viewDateInput') ? document.getElementById('viewDateInput').value : dStr);
-      renderSchedule();
-      renderTimerStatus();
-      if (document.getElementById('panel-pending') && document.getElementById('panel-pending').style.display !== 'none') renderPending();
-      if (document.getElementById('targetModal') && document.getElementById('targetModal').classList.contains('open')) openTargetModal();
-      alert(`✅ "${clean}" (${subjKey}) next study day (${nextDate}) par shift kar diya gaya hai!`);
+      if (!clean) return;
+      window._moveItem = {
+        from: dStr,
+        slot: subjKey,
+        slotKey: 'extra',
+        subjKey,
+        topic: clean,
+        mode: 'extra'
+      };
+      document.getElementById('moveTopicLabel').textContent = `[${subjKey}] ${clean}`;
+      document.getElementById('moveDateInput').value = getNextNonRevisionDate(dStr);
+      document.getElementById('moveModal').classList.add('open');
     }
 
     function buildExtraColumnSlotsHtml(dateStr) {
@@ -3222,16 +3240,42 @@
         document.getElementById('moveDateInput').value = suggested;
         return;
       }
-      const { from, slotKey, topic } = window._moveItem;
+      const item = window._moveItem;
+      const { from, slotKey, topic, mode, remainingAfterShift, subjKey } = item;
       const cleanTopic = String(topic).replace(/^\[Day \d+\/\d+\]\s*/i, '').trim();
-      cascadeShiftTopic(to, slotKey, cleanTopic);
-      state.rescheduled.push({ from, to, topic: cleanTopic });
+
+      if (mode === 'extra' || slotKey === 'extra') {
+        if (!state.customExtraOverrides) state.customExtraOverrides = {};
+        if (!state.customExtraOverrides[from]) state.customExtraOverrides[from] = {};
+        state.customExtraOverrides[from][subjKey] = '';
+        cascadeShiftExtraTopic(to, subjKey, cleanTopic);
+        state.rescheduled.push({ from, to, topic: `[${subjKey}] ${cleanTopic}`, slot: subjKey });
+      } else {
+        const overrideMap = slotKey === 'gk' ? state.customGkOverrides : state.customEveOverrides;
+        // Remove shifted topic from 'from' date so Today's Topic & 180-Day Schedule only show remaining topics
+        if (Array.isArray(remainingAfterShift)) {
+          overrideMap[from] = remainingAfterShift.join(' • ');
+          if (remainingAfterShift.length && remainingAfterShift.every(t => isSingleTopicCompleted(t))) {
+            state.completed[`${from}_${slotKey}`] = true;
+          }
+        } else {
+          const pFrom = getDayPlan(from);
+          const fullStr = slotKey === 'gk' ? pFrom.gkTopic : pFrom.eveTopic;
+          const rem = splitTopicsList(fullStr).filter(t => cleanSingleTopicName(t) !== cleanTopic).map(cleanSingleTopicName);
+          overrideMap[from] = rem.join(' • ');
+        }
+        // Cascade shift into selected date 'to' (existing topic on 'to' moves +1 non-revision date)
+        cascadeShiftTopic(to, slotKey, cleanTopic);
+        state.rescheduled.push({ from, to, topic: cleanTopic, slot: item.slot || slotKey });
+      }
+
       save();
       closeModal('moveModal');
       renderToday(document.getElementById('viewDateInput').value);
       renderTimerStatus();
       if (document.getElementById('panel-schedule').style.display !== 'none') renderSchedule();
       if (document.getElementById('panel-pending').style.display !== 'none') renderPending();
+      if (document.getElementById('targetModal') && document.getElementById('targetModal').classList.contains('open')) openTargetModal();
     }
 
     function openResetModal() { document.getElementById('resetModal').classList.add('open'); }
@@ -3823,6 +3867,15 @@
       if (typeof renderToday === 'function') renderToday(vd);
       const bodyEl = document.getElementById('backlogPopupBody');
       if (bodyEl) bodyEl.innerHTML = buildBacklogPopupHtml();
+    }
+
+
+    function openRevisionPopup() {
+      renderRevisionTab();
+      const panelHtml = document.getElementById('panel-revision').innerHTML;
+      const bodyEl = document.getElementById('revisionPopupBody');
+      if (bodyEl) bodyEl.innerHTML = panelHtml;
+      showModalBox('revisionPopupModal');
     }
 
     function openBacklogPopup() {
