@@ -1,11 +1,11 @@
-const CACHE_NAME = 'reet-planner-v42-cloud-sync';
+const CACHE_NAME = 'reet-planner-v43-complete';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 const MOTIVATION_LINES = [
   "Roz ki chhoti mehnat hi aapko 3rd Grade Teacher banayegi!",
-  "Aaj ka target complete karo — sapne khud pure honge.",
-  "Consistency is key! Aaj ka din waste mat hone do.",
-  "Har ek topic aapko selection ke aur kareeb le ja raha hai.",
+  "Aaj ka target complete karo — selection pakka hoga.",
+  "Consistency hi asli jeet hai. Aaj ka din waste mat hone do.",
+  "Har ek topic aapko apni manzil ke aur kareeb le ja raha hai.",
   "Thakan aaye to yaad karo kyun shuru kiya tha. Aaj ka target zaroor pura karo!"
 ];
 
