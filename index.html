@@ -687,7 +687,7 @@
   </div>
 
   
-  <!-- v46 Cloud Sync & Daily Target Notification Modal -->
+  <!-- v47 Cloud Sync & Daily Target Notification Modal -->
   <div class="modal-bg" id="cloudSyncModal" onclick="if(event.target===this)closeModal('cloudSyncModal')">
     <div class="modal">
       <div class="row">
@@ -712,6 +712,20 @@
         </div>
         <button class="sm" onclick="testTodayNotificationNow()">🔔 Test Notification</button>
       </div>
+    </div>
+  </div>
+
+  <!-- v47 Backlog / Skipped Topics Popup Modal -->
+  <div class="modal-bg" id="backlogPopupModal" onclick="if(event.target===this)closeModal('backlogPopupModal')">
+    <div class="modal" style="max-width:720px;">
+      <div class="row">
+        <h3 style="margin:0;">⏳ Backlog & Chhote Hue (Skipped) Topics</h3>
+        <button class="sec sm" onclick="closeModal('backlogPopupModal')">Close</button>
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted);margin:6px 0 10px;">
+        Yahan wo saare topics dikh rahe hain jo past dates par scheduled the lekin abhi tak complete nahi hue, ya jinhe aapne reschedule kiya hai.
+      </p>
+      <div id="backlogPopupBody"></div>
     </div>
   </div>
 
@@ -3636,8 +3650,268 @@
     }
   
     // =====================================================
-    // REET PLANNER v46: CLEAN CLOUD SYNC + DAILY NOTIFICATIONS
+    // REET PLANNER v47: REVISION SCHEDULE + BACKLOG POPUP + CLOUD SYNC + NOTIFICATIONS
     // =====================================================
+    function showModalBox(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('open');
+      el.style.display = 'flex';
+    }
+
+    function hideModalBox(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('open');
+      el.style.display = '';
+    }
+
+    function closeModal(id) {
+      hideModalBox(id);
+    }
+
+    if (typeof openTargetModal === 'function') {
+      const _origOpenTargetModal = openTargetModal;
+      openTargetModal = function () {
+        _origOpenTargetModal();
+        showModalBox('targetModal');
+      };
+    }
+
+    // Compute scheduled revision date for a topic based on completion date & revision count
+    function computeNextRevisionDate(completedDateStr, revCount) {
+      const baseDate = completedDateStr || getTodayLocalStr();
+      // Spaced intervals: 1st rev -> +3 days, 2nd rev -> +7 days, 3rd rev -> +14 days, 4th+ -> +21 days
+      const intervals = [3, 7, 14, 21, 30];
+      const stepDays = intervals[Math.min(Math.max(Number(revCount || 0), 0), intervals.length - 1)];
+      let cand = addDays(baseDate, stepDays);
+      const todayStr = getTodayLocalStr();
+      if (cand < todayStr) {
+        // Move overdue scheduled revision to today or upcoming weekend/study day
+        cand = todayStr;
+      }
+      // Prefer weekend (Sat/Sun) if within 3 days, else keep calculated date
+      for (let i = 0; i < 4; i++) {
+        const check = addDays(cand, i);
+        const dow = new Date(check + 'T00:00:00').getDay();
+        if (dow === 6 || dow === 0) return check;
+      }
+      return cand;
+    }
+
+    function getRevisionDueLabel(revDateStr) {
+      const todayStr = getTodayLocalStr();
+      if (revDateStr === todayStr) return 'Aaj (Today)';
+      if (revDateStr === addDays(todayStr, 1)) return 'Kal (Tomorrow)';
+      if (revDateStr < todayStr) return 'Overdue (' + revDateStr + ')';
+      return revDateStr;
+    }
+
+    // Collect skipped/missed topics from past scheduled days (up to yesterday) + rescheduled items
+    function getSkippedAndBacklogTopics() {
+      const todayStr = getTodayLocalStr();
+      const startStr = state.startDate || todayStr;
+      const items = [];
+      const seen = new Set();
+
+      // 1. Explicit rescheduled items
+      (state.rescheduled || []).forEach((x, idx) => {
+        const key = 'resch|' + (x.from || '') + '|' + (x.topic || '');
+        if (!seen.has(key)) {
+          seen.add(key);
+          items.push({
+            type: 'Rescheduled',
+            topic: cleanSingleTopicName(x.topic || ''),
+            fromDate: x.from || '-',
+            scheduledTo: x.to || '-',
+            slot: x.slot || 'Slot',
+            reschedIdx: idx
+          });
+        }
+      });
+
+      // 2. Past dates from startDate to yesterday where slot was not marked completed
+      if (startStr < todayStr) {
+        let cur = startStr;
+        let safety = 0;
+        while (cur < todayStr && safety < 240) {
+          safety++;
+          const plan = getDayPlan(cur);
+          if (!plan.isWeekend) {
+            const gkKey = cur + '_gk';
+            const eveKey = cur + '_eve';
+            if (!state.completed[gkKey] && plan.gkTopic && !plan.gkTopic.startsWith('Weekly Cyclic Revision')) {
+              const cleanGk = cleanSingleTopicName(plan.gkTopic);
+              const isDoneIndividually = !!(state.completedTopics && state.completedTopics[cleanGk]);
+              const wasMoved = (state.rescheduled || []).some(r => r.from === cur && cleanSingleTopicName(r.topic) === cleanGk);
+              const k = 'missed|' + cur + '|gk|' + cleanGk;
+              if (!isDoneIndividually && !wasMoved && cleanGk && !seen.has(k)) {
+                seen.add(k);
+                items.push({
+                  type: 'Chhota Hua (Missed)',
+                  topic: cleanGk,
+                  fromDate: cur,
+                  scheduledTo: 'Not Moved Yet',
+                  slot: 'Morning/Afternoon GK',
+                  slotKey: 'gk'
+                });
+              }
+            }
+            if (!state.completed[eveKey] && plan.eveTopic && !plan.eveTopic.startsWith('Weekly Cyclic Revision')) {
+              splitTopicsList(plan.eveTopic).forEach(part => {
+                const cleanPart = cleanSingleTopicName(part);
+                const isDoneIndividually = !!(state.completedTopics && state.completedTopics[cleanPart]);
+                const wasMoved = (state.rescheduled || []).some(r => r.from === cur && cleanSingleTopicName(r.topic).includes(cleanPart));
+                const k = 'missed|' + cur + '|eve|' + cleanPart;
+                if (!isDoneIndividually && !wasMoved && cleanPart && !seen.has(k)) {
+                  seen.add(k);
+                  items.push({
+                    type: 'Chhota Hua (Missed)',
+                    topic: cleanPart,
+                    fromDate: cur,
+                    scheduledTo: 'Not Moved Yet',
+                    slot: 'Evening Maths/Science',
+                    slotKey: 'eve'
+                  });
+                }
+              });
+            }
+          }
+          cur = addDays(cur, 1);
+        }
+      }
+      return items;
+    }
+
+    function buildBacklogPopupHtml() {
+      const list = getSkippedAndBacklogTopics();
+      if (!list.length) {
+        return `<div class="card" style="margin:0;"><p style="margin:0;font-size:0.86rem;">🎉 Koi bhi topic backlog ya chhota hua nahi hai! Sab scheduled topics up-to-date hain.</p></div>`;
+      }
+      return list.map(item => {
+        const escTopic = String(item.topic).replace(/'/g, "\'");
+        const badgeCls = item.type === 'Rescheduled' ? 'b-warn' : 'b-danger';
+        return `
+          <div class="slot row" style="margin-bottom:8px;">
+            <div style="flex:1;min-width:0;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="badge ${badgeCls}">${item.type}</span>
+                <strong style="font-size:0.9rem;">${item.topic}</strong>
+              </div>
+              <div style="font-size:0.76rem;color:var(--muted);margin-top:4px;">
+                Original Din: <strong>${item.fromDate}</strong> • Slot: <strong>${item.slot}</strong> • Status: <strong>${item.scheduledTo}</strong>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${item.type === 'Rescheduled'
+                ? `<button class="sec sm" onclick="removeRescheduleItem(${item.reschedIdx})">Remove</button>`
+                : `<button class="sm" onclick="closeModal('backlogPopupModal');openMoveModal('${item.fromDate}','${item.slot}','${escTopic}')">Move →</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function removeRescheduleItem(idx) {
+      if (!Array.isArray(state.rescheduled) || idx < 0 || idx >= state.rescheduled.length) return;
+      state.rescheduled.splice(idx, 1);
+      save();
+      updateStats();
+      if (typeof renderPending === 'function') renderPending();
+      const vd = document.getElementById('viewDateInput') ? document.getElementById('viewDateInput').value : getTodayLocalStr();
+      if (typeof renderToday === 'function') renderToday(vd);
+      const bodyEl = document.getElementById('backlogPopupBody');
+      if (bodyEl) bodyEl.innerHTML = buildBacklogPopupHtml();
+    }
+
+    function openBacklogPopup() {
+      const bodyEl = document.getElementById('backlogPopupBody');
+      if (bodyEl) bodyEl.innerHTML = buildBacklogPopupHtml();
+      showModalBox('backlogPopupModal');
+    }
+
+    // Intercept Backlog clicks on header & tab to open Backlog popup cleanly
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const onClickAttr = btn.getAttribute('onclick') || '';
+      if (onClickAttr.includes("switchTab('pending')") || btn.id === 'tab-pending') {
+        e.preventDefault();
+        e.stopPropagation();
+        openBacklogPopup();
+      }
+    }, true);
+
+    // Upgrade renderRevisionTab so user clearly sees WHICH topic needs revision and ON WHICH DATE (Kis din karna hai)
+    if (typeof renderRevisionTab === 'function') {
+      const _origRenderRevisionTab = renderRevisionTab;
+      renderRevisionTab = function () {
+        _origRenderRevisionTab();
+        const panel = document.getElementById('panel-revision');
+        if (!panel) return;
+        const allCompleted = getAllCompletedTopics(null, true).map(item => {
+          const revDate = computeNextRevisionDate(item.date, item.revCount);
+          return Object.assign({}, item, {
+            nextRevDate: revDate,
+            dueLabel: getRevisionDueLabel(revDate)
+          });
+        });
+
+        const dueTopics = allCompleted
+          .filter(x => x.isSelectedForRev)
+          .sort((a, b) => a.nextRevDate.localeCompare(b.nextRevDate));
+
+        const scheduleCardHtml = `
+          <div class="card" style="margin-bottom:12px;border-left:4px solid var(--primary);">
+            <div class="row" style="margin-bottom:8px;">
+              <div>
+                <h3 style="margin:0;">📅 Kis Din Kaunsa Topic Revision Karna Hai (Upcoming Revision Schedule)</h3>
+                <p style="margin:2px 0 0;font-size:0.78rem;color:var(--muted);">
+                  Spaced repetition ke hisaab se har selected topic ki next revision date yahan set hai. Revision complete hone par <strong>+1 Rev</strong> dabayein.
+                </p>
+              </div>
+              <span class="badge b-primary">${dueTopics.length} Scheduled</span>
+            </div>
+            ${dueTopics.length ? dueTopics.slice(0, 20).map(t => {
+              const escT = String(t.topic).replace(/'/g, "\'");
+              const dateBadge = t.nextRevDate <= getTodayLocalStr() ? 'b-danger' : 'b-success';
+              return `
+                <div class="slot row" style="margin-bottom:6px;">
+                  <div>
+                    <strong>${t.topic}</strong>
+                    <span class="badge b-primary" style="margin-left:6px;">${t.subject}</span>
+                    <div style="font-size:0.75rem;color:var(--muted);margin-top:2px;">
+                      Padha tha: <strong>${t.date}</strong> • Current Revisions: <strong>${t.revCount}</strong>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="badge ${dateBadge}">🗓 ${t.dueLabel}</span>
+                    <button class="sm" onclick="incrementRevisionCount('${escT}');renderRevisionTab();">✓ Done (+1)</button>
+                  </div>
+                </div>
+              `;
+            }).join('') : `<p style="margin:0;font-size:0.82rem;color:var(--muted);">Koi topic select nahi hai ya abhi tak koi topic complete nahi hua.</p>`}
+          </div>
+        `;
+        panel.insertAdjacentHTML('afterbegin', scheduleCardHtml);
+      };
+    }
+
+    // Keep backlog badge accurate with both rescheduled & skipped past topics
+    if (typeof updateStats === 'function') {
+      const _origUpdateStats = updateStats;
+      updateStats = function () {
+        _origUpdateStats();
+        const bEl = document.getElementById('backlogBadge');
+        if (bEl) {
+          const totalBacklog = getSkippedAndBacklogTopics().length;
+          bEl.textContent = totalBacklog;
+        }
+      };
+    }
+
+    // Cloud Sync + Notifications (v47)
     const DEFAULT_GAS_SYNC_URL = '';
     const GAS_URL_KEY = 'reet_planner_gas_url';
     const SYNC_TS_KEY = 'reet_planner_last_sync_ts';
@@ -3672,7 +3946,7 @@
       if (inp) inp.value = getGasSyncUrl();
       const url = getGasSyncUrl();
       updateSyncBadge(url ? 'Configured' : 'URL Needed', url ? 'b-success' : 'b-warn');
-      document.getElementById('cloudSyncModal').classList.add('open');
+      showModalBox('cloudSyncModal');
     }
 
     function saveGasUrl() {
@@ -3714,7 +3988,7 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             updatedAt: nowTs,
-            version: 'v46',
+            version: 'v47',
             state: state
           })
         });
@@ -3835,6 +4109,7 @@
     }
 
     window.addEventListener('load', () => {
+      updateStats();
       pullStateFromCloud();
       setInterval(pullStateFromCloud, 30000);
       setupDailyTargetNotification();

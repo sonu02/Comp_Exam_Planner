@@ -1,4 +1,4 @@
-const CACHE_NAME = 'reet-planner-v46-complete';
+const CACHE_NAME = 'reet-planner-v47-pro';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 const MOTIVATION_LINES = [
