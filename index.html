@@ -687,7 +687,7 @@
   </div>
 
   
-  <!-- v45 Cloud Sync & Daily Target Notification Modal -->
+  <!-- v46 Cloud Sync & Daily Target Notification Modal -->
   <div class="modal-bg" id="cloudSyncModal" onclick="if(event.target===this)closeModal('cloudSyncModal')">
     <div class="modal">
       <div class="row">
@@ -2835,7 +2835,7 @@
           ${state.rescheduled.map((x, idx) => `
             <div class="slot row">
               <div><strong>${x.topic}</strong><br><small style="color:var(--muted);">From ${x.from} → Scheduled on <strong>${x.to}</strong></small></div>
-              <button class="sec sm" onclick="state.rescheduled.splice(${idx},1);save();renderPending();renderToday(document.getElementById('viewDateInput').value);      renderTimerStatus();">Remove</button>
+              <button class="sec sm" onclick="state.rescheduled.splice(${idx},1);save();renderPending();renderToday(document.getElementById('viewDateInput').value);renderTimerStatus();">Remove</button>
             </div>`).join('')}
         </div>`;
     }
@@ -3636,47 +3636,8 @@
     }
   
     // =====================================================
-    // REET PLANNER v45: SYNTAX-FIXED MODALS + CLOUD SYNC + NOTIFICATIONS
+    // REET PLANNER v46: CLEAN CLOUD SYNC + DAILY NOTIFICATIONS
     // =====================================================
-    function showModalBox(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.add('open');
-      el.style.display = 'flex';
-    }
-
-    function hideModalBox(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.remove('open');
-      el.style.display = '';
-    }
-
-    function closeModal(id) {
-      hideModalBox(id);
-    }
-
-    if (typeof openTargetModal === 'function') {
-      const _origOpenTargetModal = openTargetModal;
-      openTargetModal = function () {
-        _origOpenTargetModal();
-        showModalBox('targetModal');
-      };
-    }
-
-    if (typeof switchTab === 'function') {
-      const _origSwitchTab = switchTab;
-      switchTab = function (t) {
-        _origSwitchTab(t);
-        ['today', 'revision', 'schedule', 'pending', 'studylog', 'syllabus'].forEach(k => {
-          const p = document.getElementById('panel-' + k);
-          const b = document.getElementById('tab-' + k);
-          if (p) p.style.display = (k === t) ? 'block' : 'none';
-          if (b) b.classList.toggle('active', k === t);
-        });
-      };
-    }
-
     const DEFAULT_GAS_SYNC_URL = '';
     const GAS_URL_KEY = 'reet_planner_gas_url';
     const SYNC_TS_KEY = 'reet_planner_last_sync_ts';
@@ -3711,7 +3672,7 @@
       if (inp) inp.value = getGasSyncUrl();
       const url = getGasSyncUrl();
       updateSyncBadge(url ? 'Configured' : 'URL Needed', url ? 'b-success' : 'b-warn');
-      showModalBox('cloudSyncModal');
+      document.getElementById('cloudSyncModal').classList.add('open');
     }
 
     function saveGasUrl() {
@@ -3753,7 +3714,7 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             updatedAt: nowTs,
-            version: 'v45',
+            version: 'v46',
             state: state
           })
         });
@@ -3834,7 +3795,8 @@
       const targetText = getTodayTargetSummary();
       const motivation = getDailyMotivation();
       const options = {
-        body: `🎯 Today's Target: ${targetText}\n💡 ${motivation}`,
+        body: `🎯 Today's Target: ${targetText}
+💡 ${motivation}`,
         tag: 'reet-daily-target',
         renotify: true
       };
