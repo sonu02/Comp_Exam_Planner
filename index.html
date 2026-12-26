@@ -687,7 +687,7 @@
   </div>
 
   
-  <!-- v43 Cloud Sync & Daily Target Notification Modal (Added without modifying any existing feature) -->
+  <!-- v44 Cloud Sync & Daily Target Notification Modal -->
   <div class="modal-bg" id="cloudSyncModal">
     <div class="modal">
       <div class="row">
@@ -3637,9 +3637,54 @@
     }
   
     // =====================================================
-    // REET PLANNER v43: NON-DESTRUCTIVE CLOUD SYNC + NOTIFICATIONS
-    // (100% of v41 features preserved untouched)
+    // REET PLANNER v44: RELIABLE MODALS + CLOUD SYNC + NOTIFICATIONS
     // =====================================================
+    function showModalBox(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('open');
+      el.style.display = 'flex';
+    }
+
+    function hideModalBox(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('open');
+      el.style.display = '';
+    }
+
+    // Override closeModal cleanly to always close any modal
+    function closeModal(id) {
+      hideModalBox(id);
+    }
+
+    // Wrap openTargetModal so it always forces display:flex even if CSS/cache interferes
+    if (typeof openTargetModal === 'function') {
+      const _origOpenTargetModal = openTargetModal;
+      openTargetModal = function () {
+        _origOpenTargetModal();
+        showModalBox('targetModal');
+      };
+    }
+
+    // Wrap switchTab so tabs always switch cleanly and scroll to panel on mobile
+    if (typeof switchTab === 'function') {
+      const _origSwitchTab = switchTab;
+      switchTab = function (t) {
+        _origSwitchTab(t);
+        ['today', 'revision', 'schedule', 'pending', 'studylog', 'syllabus'].forEach(k => {
+          const p = document.getElementById('panel-' + k);
+          const b = document.getElementById('tab-' + k);
+          if (p) p.style.display = (k === t) ? 'block' : 'none';
+          if (b) b.classList.toggle('active', k === t);
+        });
+        const activePanel = document.getElementById('panel-' + t);
+        if (activePanel && window.innerWidth <= 768) {
+          activePanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      };
+    }
+
     const DEFAULT_GAS_SYNC_URL = '';
     const GAS_URL_KEY = 'reet_planner_gas_url';
     const SYNC_TS_KEY = 'reet_planner_last_sync_ts';
@@ -3674,7 +3719,7 @@
       if (inp) inp.value = getGasSyncUrl();
       const url = getGasSyncUrl();
       updateSyncBadge(url ? 'Configured' : 'URL Needed', url ? 'b-success' : 'b-warn');
-      document.getElementById('cloudSyncModal').classList.add('open');
+      showModalBox('cloudSyncModal');
     }
 
     function saveGasUrl() {
@@ -3716,7 +3761,7 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             updatedAt: nowTs,
-            version: 'v43',
+            version: 'v44',
             state: state
           })
         });
@@ -3743,7 +3788,6 @@
 
         if (hasKeys && (force ? remoteTs > 0 && remoteTs >= localTs : remoteTs > localTs)) {
           isApplyingRemote = true;
-          // Safe merge: never wipe local keys if remote is missing them
           state = Object.assign({}, state, data.state);
           localStorage.setItem(STORE_KEY, JSON.stringify(state));
           localStorage.setItem(SYNC_TS_KEY, String(remoteTs));
@@ -3762,7 +3806,6 @@
       }
     }
 
-    // Wrap save() without removing any existing behavior
     if (typeof save === 'function') {
       const _origSave = save;
       save = function () {
@@ -3799,7 +3842,8 @@
       const targetText = getTodayTargetSummary();
       const motivation = getDailyMotivation();
       const options = {
-        body: `🎯 Today's Target: ${targetText}\n💡 ${motivation}`,
+        body: `🎯 Today's Target: ${targetText}
+💡 ${motivation}`,
         tag: 'reet-daily-target',
         renotify: true
       };
