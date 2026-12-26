@@ -687,8 +687,8 @@
   </div>
 
   
-  <!-- v44 Cloud Sync & Daily Target Notification Modal -->
-  <div class="modal-bg" id="cloudSyncModal">
+  <!-- v45 Cloud Sync & Daily Target Notification Modal -->
+  <div class="modal-bg" id="cloudSyncModal" onclick="if(event.target===this)closeModal('cloudSyncModal')">
     <div class="modal">
       <div class="row">
         <h3 style="margin:0;">☁️ Cloud Sync & Daily Target Notification</h3>
@@ -2835,8 +2835,7 @@
           ${state.rescheduled.map((x, idx) => `
             <div class="slot row">
               <div><strong>${x.topic}</strong><br><small style="color:var(--muted);">From ${x.from} → Scheduled on <strong>${x.to}</strong></small></div>
-              <button class="sec sm" onclick="state.rescheduled.splice(${idx},1);save();renderPending();renderToday(document.getElementById('viewDateInput').value);
-      renderTimerStatus();">Remove</button>
+              <button class="sec sm" onclick="state.rescheduled.splice(${idx},1);save();renderPending();renderToday(document.getElementById('viewDateInput').value);      renderTimerStatus();">Remove</button>
             </div>`).join('')}
         </div>`;
     }
@@ -3637,7 +3636,7 @@
     }
   
     // =====================================================
-    // REET PLANNER v44: RELIABLE MODALS + CLOUD SYNC + NOTIFICATIONS
+    // REET PLANNER v45: SYNTAX-FIXED MODALS + CLOUD SYNC + NOTIFICATIONS
     // =====================================================
     function showModalBox(id) {
       const el = document.getElementById(id);
@@ -3653,12 +3652,10 @@
       el.style.display = '';
     }
 
-    // Override closeModal cleanly to always close any modal
     function closeModal(id) {
       hideModalBox(id);
     }
 
-    // Wrap openTargetModal so it always forces display:flex even if CSS/cache interferes
     if (typeof openTargetModal === 'function') {
       const _origOpenTargetModal = openTargetModal;
       openTargetModal = function () {
@@ -3667,7 +3664,6 @@
       };
     }
 
-    // Wrap switchTab so tabs always switch cleanly and scroll to panel on mobile
     if (typeof switchTab === 'function') {
       const _origSwitchTab = switchTab;
       switchTab = function (t) {
@@ -3678,10 +3674,6 @@
           if (p) p.style.display = (k === t) ? 'block' : 'none';
           if (b) b.classList.toggle('active', k === t);
         });
-        const activePanel = document.getElementById('panel-' + t);
-        if (activePanel && window.innerWidth <= 768) {
-          activePanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
       };
     }
 
@@ -3761,7 +3753,7 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             updatedAt: nowTs,
-            version: 'v44',
+            version: 'v45',
             state: state
           })
         });
@@ -3842,8 +3834,7 @@
       const targetText = getTodayTargetSummary();
       const motivation = getDailyMotivation();
       const options = {
-        body: `🎯 Today's Target: ${targetText}
-💡 ${motivation}`,
+        body: `🎯 Today's Target: ${targetText}\n💡 ${motivation}`,
         tag: 'reet-daily-target',
         renotify: true
       };
