@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Target राजस्थान 3rd Grade Teacher • v51 Study Planner</title>
+  <title>Target राजस्थान 3rd Grade Teacher • v52 Study Planner</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#4f46e5" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -568,6 +568,7 @@
       <!-- 3 Independent Goal-Based Timers -->
       <div style="display:flex;justify-content:flex-end;margin-bottom:6px;">
           <button class="sm" onclick="addNewTimerSlot()">➕ Add New Timer</button>
+          <button class="sec sm" onclick="openStudyGoalModal()" style="border-color:var(--primary);color:var(--primary);font-weight:700;">🎯 Study Goal Timer</button>
         </div>
         <div class="timer-grid-3" id="threeTimersContainer"></div>
 
@@ -3690,7 +3691,7 @@
         } else if (alarmInterval) {
           document.title = `⏰ TIME UP! - REET Planner`;
         } else {
-          document.title = 'Target राजस्थान 3rd Grade Teacher • v51 Study Planner';
+          document.title = 'Target राजस्थान 3rd Grade Teacher • v52 Study Planner';
         }
       };
 
@@ -4022,6 +4023,303 @@
       } else {
         attachClockButtons();
       }
+    })();
+  </script>
+
+
+  <!-- v52 Add New Timer (12-Hour Clock) Modal -->
+  <div class="modal-bg" id="addNewTimerModal" onclick="if(event.target===this)closeModal('addNewTimerModal')">
+    <div class="modal" style="max-width:420px;">
+      <div class="row" style="margin-bottom:10px;">
+        <h3 style="margin:0;font-size:1rem;">➕ Add New Timer (12H)</h3>
+        <button type="button" class="sec sm" onclick="closeModal('addNewTimerModal')">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div>
+          <label class="stat-label">Timer Heading</label>
+          <input type="text" id="newTimerLabelInput" placeholder="e.g. Psychology / Revision" value="New Study Slot" style="margin-top:4px;" />
+        </div>
+        <div class="grid-2" style="gap:10px;grid-template-columns:1fr 1fr;">
+          <div>
+            <label class="stat-label">Start Time (12H)</label>
+            <div style="display:flex;gap:4px;align-items:center;margin-top:4px;">
+              <input type="hidden" id="newTimerStart24" value="21:00" />
+              <input type="text" id="txt_newTimerStart24" value="9:00 PM" readonly onclick="openClockPickerFor('newTimerStart24','New Timer Start')" style="cursor:pointer;font-weight:700;" />
+              <button type="button" class="sec sm" onclick="openClockPickerFor('newTimerStart24','New Timer Start')" title="Open 12H Clock">🕒</button>
+            </div>
+          </div>
+          <div>
+            <label class="stat-label">End Time (12H)</label>
+            <div style="display:flex;gap:4px;align-items:center;margin-top:4px;">
+              <input type="hidden" id="newTimerEnd24" value="22:00" />
+              <input type="text" id="txt_newTimerEnd24" value="10:00 PM" readonly onclick="openClockPickerFor('newTimerEnd24','New Timer End')" style="cursor:pointer;font-weight:700;" />
+              <button type="button" class="sec sm" onclick="openClockPickerFor('newTimerEnd24','New Timer End')" title="Open 12H Clock">🕒</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="stat-label">Target Hours</label>
+          <input type="number" id="newTimerTargetHrs" step="0.25" min="0.25" max="16" value="1" style="margin-top:4px;width:120px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-weight:700;" />
+        </div>
+        <div class="row" style="justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button type="button" class="sec" onclick="closeModal('addNewTimerModal')">Cancel</button>
+          <button type="button" onclick="confirmAddNewTimer12h()">✓ Add Timer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- v52 Study Goal Timer Dialog Box -->
+  <div class="modal-bg" id="studyGoalModal" onclick="if(event.target===this)closeModal('studyGoalModal')">
+    <div class="modal" style="max-width:440px;">
+      <div class="row" style="margin-bottom:8px;">
+        <h3 style="margin:0;font-size:1rem;">🎯 Study Goal Timer</h3>
+        <button type="button" class="sec sm" onclick="closeModal('studyGoalModal')">✕</button>
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted);margin:0 0 10px;" id="sgm-status">
+        Goal hours/minutes daalkar Start dabayein. Time complete hone par Sound aur Vibration bajega jab tak Stop na karein.
+      </p>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
+        <div style="flex:1;min-width:140px;">
+          <label class="stat-label">Subject / Goal Name</label>
+          <input type="text" id="sgm-subject" placeholder="e.g. Maths / RJ GK" style="margin-top:4px;" />
+        </div>
+        <div style="width:78px;">
+          <label class="stat-label">Hours</label>
+          <input type="number" id="sgm-hours" min="0" max="24" value="2" style="margin-top:4px;width:100%;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-weight:700;" />
+        </div>
+        <div style="width:78px;">
+          <label class="stat-label">Minutes</label>
+          <input type="number" id="sgm-mins" min="0" max="59" value="0" style="margin-top:4px;width:100%;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-weight:700;" />
+        </div>
+      </div>
+
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px;font-size:0.82rem;font-weight:600;">
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="sgm-sound-toggle" checked /> 🔊 Sound Alert
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="sgm-vibrate-toggle" checked /> 📳 Vibration Alert
+        </label>
+      </div>
+
+      <div id="sgm-display" style="font-size:2.4rem;font-weight:800;text-align:center;margin:10px 0 12px;letter-spacing:0.05em;font-variant-numeric:tabular-nums;color:var(--primary);">
+        02:00:00
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+        <button type="button" id="sgm-start-btn" style="background:#16a34a;">▶ Start Goal</button>
+        <button type="button" id="sgm-pause-btn" style="background:#d97706;">⏸ Pause</button>
+        <button type="button" id="sgm-reset-btn" class="sec">↺ Reset</button>
+        <button type="button" id="sgm-stop-alarm-btn" class="danger" style="display:none;font-weight:800;">⏹ Stop Alarm</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    // v52: Override addNewTimerSlot to open 12H clock modal instead of 24H prompt
+    window.addNewTimerSlot = function () {
+      const lbl = document.getElementById('newTimerLabelInput');
+      const st = document.getElementById('newTimerStart24');
+      const stTxt = document.getElementById('txt_newTimerStart24');
+      const en = document.getElementById('newTimerEnd24');
+      const enTxt = document.getElementById('txt_newTimerEnd24');
+      const hrs = document.getElementById('newTimerTargetHrs');
+      if (lbl) lbl.value = 'New Study Slot';
+      if (st) st.value = '21:00';
+      if (stTxt && typeof formatTime12h === 'function') stTxt.value = formatTime12h('21:00');
+      if (en) en.value = '22:00';
+      if (enTxt && typeof formatTime12h === 'function') enTxt.value = formatTime12h('22:00');
+      if (hrs) hrs.value = '1';
+      if (typeof showModalBox === 'function') {
+        showModalBox('addNewTimerModal');
+      } else {
+        const m = document.getElementById('addNewTimerModal');
+        if (m) { m.classList.add('open'); m.style.display = 'flex'; }
+      }
+    };
+
+    window.confirmAddNewTimer12h = function () {
+      const label = (document.getElementById('newTimerLabelInput')?.value || '').trim();
+      const start = document.getElementById('newTimerStart24')?.value || '21:00';
+      const end = document.getElementById('newTimerEnd24')?.value || '22:00';
+      const targetHrs = Math.max(0.25, parseFloat(document.getElementById('newTimerTargetHrs')?.value) || 1);
+      if (!Array.isArray(state.customTimeConfig)) {
+        state.customTimeConfig = JSON.parse(JSON.stringify(DEFAULT_SLOTS_CFG));
+      }
+      state.customTimeConfig.push({
+        label: label || `Timer ${state.customTimeConfig.length + 1}`,
+        start,
+        end,
+        targetHrs
+      });
+      Object.keys(state.threeTimersByDate || {}).forEach(dStr => {
+        if (Array.isArray(state.threeTimersByDate[dStr])) {
+          state.threeTimersByDate[dStr].push({ totalSec: 0, inWindowSec: 0, running: false, lastTickTs: null });
+        }
+      });
+      save();
+      renderTimerStatus();
+      closeModal('addNewTimerModal');
+    };
+
+    // v52: Study Goal Timer Dialog Logic (with Sound & Vibration toggles)
+    (() => {
+      const displayEl = document.getElementById('sgm-display');
+      const statusEl = document.getElementById('sgm-status');
+      const subjEl = document.getElementById('sgm-subject');
+      const hrsEl = document.getElementById('sgm-hours');
+      const minsEl = document.getElementById('sgm-mins');
+      const soundChk = document.getElementById('sgm-sound-toggle');
+      const vibChk = document.getElementById('sgm-vibrate-toggle');
+      const startBtn = document.getElementById('sgm-start-btn');
+      const pauseBtn = document.getElementById('sgm-pause-btn');
+      const resetBtn = document.getElementById('sgm-reset-btn');
+      const stopAlarmBtn = document.getElementById('sgm-stop-alarm-btn');
+      if (!displayEl || !startBtn) return;
+
+      let remainingSec = 2 * 3600;
+      let timerId = null;
+      let alarmId = null;
+      let audioCtx = null;
+
+      function fmtHMS(sec) {
+        const s = Math.max(0, sec);
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = s % 60;
+        return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+      }
+
+      function readGoalSec() {
+        const h = Math.max(0, parseInt(hrsEl.value, 10) || 0);
+        const m = Math.max(0, parseInt(minsEl.value, 10) || 0);
+        return (h * 3600) + (m * 60);
+      }
+
+      function ensureAudio() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function triggerAlarmPulse() {
+        if (soundChk && soundChk.checked) {
+          try {
+            const ctx = ensureAudio();
+            if (ctx) {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(880, ctx.currentTime);
+              gain.gain.setValueAtTime(0.28, ctx.currentTime);
+              gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start();
+              osc.stop(ctx.currentTime + 0.36);
+            }
+          } catch (_) {}
+        }
+        if (vibChk && vibChk.checked && navigator.vibrate) {
+          try { navigator.vibrate([450, 250, 450]); } catch (_) {}
+        }
+      }
+
+      function stopGoalAlarm() {
+        if (alarmId) { clearInterval(alarmId); alarmId = null; }
+        if (navigator.vibrate) { try { navigator.vibrate(0); } catch (_) {} }
+        stopAlarmBtn.style.display = 'none';
+        statusEl.style.color = 'var(--muted)';
+        statusEl.textContent = 'Goal hours/minutes daalkar Start dabayein. Time complete hone par Sound aur Vibration bajega jab tak Stop na karein.';
+      }
+
+      function startGoalAlarm() {
+        stopAlarmBtn.style.display = 'inline-flex';
+        statusEl.style.color = '#ef4444';
+        statusEl.textContent = `⏰ Goal Complete! (${subjEl.value || 'Study Goal'}) — Stop Alarm dabakar band karein.`;
+        triggerAlarmPulse();
+        alarmId = setInterval(triggerAlarmPulse, 900);
+        if (typeof showModalBox === 'function') showModalBox('studyGoalModal');
+      }
+
+      function renderGoal() {
+        displayEl.textContent = fmtHMS(remainingSec);
+      }
+
+      window.openStudyGoalModal = function () {
+        if (!timerId && !alarmId) {
+          const gs = readGoalSec();
+          if (gs > 0) remainingSec = gs;
+          renderGoal();
+        }
+        if (typeof showModalBox === 'function') {
+          showModalBox('studyGoalModal');
+        } else {
+          const m = document.getElementById('studyGoalModal');
+          if (m) { m.classList.add('open'); m.style.display = 'flex'; }
+        }
+      };
+
+      startBtn.addEventListener('click', () => {
+        ensureAudio();
+        stopGoalAlarm();
+        if (timerId) return;
+        const gs = readGoalSec();
+        if (remainingSec <= 0 || (!timerId && remainingSec === 0)) {
+          if (gs <= 0) {
+            alert('Kam se kam 1 minute ya 1 hour set karein.');
+            return;
+          }
+          remainingSec = gs;
+        }
+        statusEl.style.color = 'var(--success)';
+        statusEl.textContent = `Studying Goal: ${subjEl.value || 'Focus'}...`;
+        renderGoal();
+        timerId = setInterval(() => {
+          remainingSec -= 1;
+          if (remainingSec <= 0) {
+            remainingSec = 0;
+            clearInterval(timerId);
+            timerId = null;
+            renderGoal();
+            startGoalAlarm();
+          } else {
+            renderGoal();
+          }
+        }, 1000);
+      });
+
+      pauseBtn.addEventListener('click', () => {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+          statusEl.style.color = '#d97706';
+          statusEl.textContent = 'Paused';
+        }
+      });
+
+      resetBtn.addEventListener('click', () => {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+        stopGoalAlarm();
+        remainingSec = readGoalSec() || 3600;
+        renderGoal();
+      });
+
+      [hrsEl, minsEl].forEach(el => {
+        el.addEventListener('change', () => {
+          if (timerId || alarmId) return;
+          remainingSec = readGoalSec();
+          renderGoal();
+        });
+      });
+
+      stopAlarmBtn.addEventListener('click', stopGoalAlarm);
+      renderGoal();
     })();
   </script>
 
