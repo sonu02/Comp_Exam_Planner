@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Target राजस्थान 3rd Grade Teacher • v48 Study Planner</title>
+  <title>Target राजस्थान 3rd Grade Teacher • v51 Study Planner</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#4f46e5" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -590,6 +590,37 @@
           <div style="margin-top:6px;" id="totalHoursStatusBadge"></div>
           <div style="font-size:0.74rem;color:var(--muted);margin-top:5px;" id="totalHoursDetail">-</div>
         </div>
+      </div>
+    </div>
+
+    
+    <!-- v50 On-Screen Focus Timer with Continuous Alarm -->
+    <div class="card" id="reet-screen-timer">
+      <div class="row" style="margin-bottom:8px;">
+        <div>
+          <h3 style="margin:0;font-size:0.98rem;">🔔 On-Screen Study Timer (Continuous Alarm)</h3>
+          <p style="margin:2px 0 0;font-size:0.76rem;color:var(--muted);" id="rst-status">Ready • Time complete hone par alarm lagatar bajega jab tak Stop na karein</p>
+        </div>
+        <button id="rst-test" type="button" class="sec sm">🔊 Test Sound</button>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+        <input id="rst-subject" type="text" placeholder="Subject / Topic (e.g. Maths / RJ GK)" style="flex:1;min-width:180px;" />
+        <div style="display:flex;align-items:center;gap:6px;">
+          <input id="rst-mins" type="number" min="1" max="600" value="45" style="width:76px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:0.86rem;font-weight:700;" />
+          <span style="font-size:0.8rem;color:var(--muted);font-weight:600;">min</span>
+        </div>
+      </div>
+
+      <div id="rst-display" style="font-size:2.4rem;font-weight:800;text-align:center;margin:8px 0 12px;letter-spacing:0.06em;font-variant-numeric:tabular-nums;color:var(--primary);">
+        45:00
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+        <button id="rst-start" type="button" style="background:#16a34a;">▶ Start</button>
+        <button id="rst-pause" type="button" style="background:#d97706;">⏸ Pause</button>
+        <button id="rst-reset" type="button" class="sec">↺ Reset</button>
+        <button id="rst-stop-alarm" type="button" class="danger" style="display:none;font-weight:800;padding:8px 18px;">⏹ Stop Alarm</button>
       </div>
     </div>
 
@@ -3626,6 +3657,374 @@
         <tbody>${logRows}</tbody>
       </table>`;
   })()}
+
+  <script>
+    (() => {
+      const displayEl = document.getElementById('rst-display');
+      const statusEl = document.getElementById('rst-status');
+      const minsEl = document.getElementById('rst-mins');
+      const subjEl = document.getElementById('rst-subject');
+      const startBtn = document.getElementById('rst-start');
+      const pauseBtn = document.getElementById('rst-pause');
+      const resetBtn = document.getElementById('rst-reset');
+      const testBtn = document.getElementById('rst-test');
+      const stopAlarmBtn = document.getElementById('rst-stop-alarm');
+      if (!displayEl || !startBtn) return;
+
+      let remainingSec = (parseInt(minsEl.value, 10) || 45) * 60;
+      let intervalId = null;
+      let alarmInterval = null;
+      let audioCtx = null;
+
+      const fmt = (sec) => {
+        const s = Math.max(0, sec);
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+      };
+
+      const render = () => {
+        displayEl.textContent = fmt(remainingSec);
+        if (intervalId) {
+          document.title = `${fmt(remainingSec)} - ${subjEl.value || 'REET Timer'}`;
+        } else if (alarmInterval) {
+          document.title = `⏰ TIME UP! - REET Planner`;
+        } else {
+          document.title = 'Target राजस्थान 3rd Grade Teacher • v51 Study Planner';
+        }
+      };
+
+      const ensureAudio = () => {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      };
+
+      const playBeep = () => {
+        try {
+          const ctx = ensureAudio();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          gain.gain.setValueAtTime(0.28, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.36);
+        } catch (_) {}
+      };
+
+      const startContinuousAlarm = () => {
+        stopAlarmBtn.style.display = 'inline-flex';
+        statusEl.textContent = `⏰ Time Up! (${subjEl.value || 'Study'}) — Alarm baj raha hai, band karne ke liye Stop Alarm dabayein.`;
+        statusEl.style.color = '#ef4444';
+        playBeep();
+        alarmInterval = setInterval(playBeep, 750);
+        if (navigator.vibrate) {
+          try { navigator.vibrate([500, 300, 500, 300, 500]); } catch (_) {}
+        }
+        render();
+      };
+
+      const stopAlarm = () => {
+        if (alarmInterval) {
+          clearInterval(alarmInterval);
+          alarmInterval = null;
+        }
+        stopAlarmBtn.style.display = 'none';
+        statusEl.style.color = 'var(--muted)';
+        statusEl.textContent = 'Ready • Time complete hone par alarm lagatar bajega jab tak Stop na karein';
+        render();
+      };
+
+      startBtn.addEventListener('click', () => {
+        ensureAudio();
+        stopAlarm();
+        if (intervalId) return;
+        if (remainingSec <= 0) {
+          remainingSec = Math.max(1, parseInt(minsEl.value, 10) || 45) * 60;
+        }
+        statusEl.style.color = 'var(--success)';
+        statusEl.textContent = `Studying: ${subjEl.value || 'Focus'}...`;
+        render();
+        intervalId = setInterval(() => {
+          remainingSec -= 1;
+          if (remainingSec <= 0) {
+            remainingSec = 0;
+            clearInterval(intervalId);
+            intervalId = null;
+            render();
+            startContinuousAlarm();
+          } else {
+            render();
+          }
+        }, 1000);
+      });
+
+      pauseBtn.addEventListener('click', () => {
+        if (intervalId) {
+          clearInterval(intervalId);
+          intervalId = null;
+          statusEl.style.color = '#d97706';
+          statusEl.textContent = 'Paused';
+          render();
+        }
+      });
+
+      resetBtn.addEventListener('click', () => {
+        if (intervalId) {
+          clearInterval(intervalId);
+          intervalId = null;
+        }
+        stopAlarm();
+        remainingSec = Math.max(1, parseInt(minsEl.value, 10) || 45) * 60;
+        render();
+      });
+
+      minsEl.addEventListener('change', () => {
+        if (intervalId || alarmInterval) return;
+        remainingSec = Math.max(1, parseInt(minsEl.value, 10) || 45) * 60;
+        render();
+      });
+
+      if (testBtn) {
+        testBtn.addEventListener('click', () => {
+          ensureAudio();
+          playBeep();
+        });
+      }
+
+      stopAlarmBtn.addEventListener('click', stopAlarm);
+      render();
+    })();
+  </script>
+
+
+  <!-- v51 12-Hour Analog Clock Picker Modal -->
+  <div class="modal-bg" id="clockPickerModal" onclick="if(event.target===this)closeClockPickerModal()">
+    <div class="modal" style="max-width:360px;text-align:center;">
+      <div class="row" style="margin-bottom:6px;">
+        <h3 style="margin:0;font-size:1rem;" id="clockPickerTitle">🕒 Set Time (12H)</h3>
+        <button type="button" class="sec sm" onclick="closeClockPickerModal()">✕</button>
+      </div>
+      <div style="font-size:1.7rem;font-weight:800;color:var(--primary);margin:6px 0 10px;letter-spacing:0.04em;" id="clockDigitalPreview">12:00 PM</div>
+      <div style="display:flex;justify-content:center;gap:8px;margin-bottom:10px;">
+        <button type="button" class="sm" id="clockModeHourBtn" onclick="setClockPickerMode('hour')">Hour</button>
+        <button type="button" class="sec sm" id="clockModeMinBtn" onclick="setClockPickerMode('minute')">Minute</button>
+        <button type="button" class="sec sm" id="clockAmBtn" onclick="setClockPickerPeriod('AM')">AM</button>
+        <button type="button" class="sec sm" id="clockPmBtn" onclick="setClockPickerPeriod('PM')">PM</button>
+      </div>
+      <div style="display:flex;justify-content:center;margin:6px 0 12px;">
+        <svg id="analogClockSvg" width="230" height="230" viewBox="0 0 230 230" style="background:var(--surface-2);border:2px solid var(--border);border-radius:50%;cursor:pointer;user-select:none;"></svg>
+      </div>
+      <div class="row" style="justify-content:space-between;gap:8px;">
+        <button type="button" class="sec" onclick="closeClockPickerModal()">Cancel</button>
+        <button type="button" onclick="confirmClockPickerTime()">✓ Set Time</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    (() => {
+      const CLOCK_TARGETS = [
+        { hiddenId: 'cfgStart1', label: 'Morning Slot Start' },
+        { hiddenId: 'cfgEnd1', label: 'Morning Slot End' },
+        { hiddenId: 'cfgStart2', label: 'Afternoon Slot Start' },
+        { hiddenId: 'cfgEnd2', label: 'Afternoon Slot End' },
+        { hiddenId: 'cfgStart3', label: 'Evening Slot Start' },
+        { hiddenId: 'cfgEnd3', label: 'Evening Slot End' },
+        { hiddenId: 'cfgSatStart', label: 'Saturday Revision Start' },
+        { hiddenId: 'cfgSatEnd', label: 'Saturday Revision End' },
+        { hiddenId: 'cfgSunStart', label: 'Sunday Marathon Start' },
+        { hiddenId: 'cfgSunEnd', label: 'Sunday Marathon End' },
+        { hiddenId: 'cfgSunLunchStart', label: 'Sunday Lunch Start' },
+        { hiddenId: 'cfgSunLunchEnd', label: 'Sunday Lunch End' }
+      ];
+
+      let activeTarget = null;
+      let clockMode = 'hour'; // 'hour' | 'minute'
+      let selHour12 = 12;
+      let selMinute = 0;
+      let selPeriod = 'AM';
+
+      function parse24To12(val24) {
+        const parts = String(val24 || '12:00').split(':').map(Number);
+        let h24 = isNaN(parts[0]) ? 12 : parts[0];
+        const m = isNaN(parts[1]) ? 0 : parts[1];
+        const period = h24 >= 12 ? 'PM' : 'AM';
+        let h12 = h24 % 12;
+        if (h12 === 0) h12 = 12;
+        return { h12, m, period };
+      }
+
+      function to24Str(h12, m, period) {
+        let h24 = h12 % 12;
+        if (period === 'PM') h24 += 12;
+        return `${String(h24).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      }
+
+      function updateClockUI() {
+        const preview = document.getElementById('clockDigitalPreview');
+        if (preview) {
+          preview.textContent = `${String(selHour12).padStart(2, '0')}:${String(selMinute).padStart(2, '0')} ${selPeriod}`;
+        }
+        const hBtn = document.getElementById('clockModeHourBtn');
+        const mBtn = document.getElementById('clockModeMinBtn');
+        const amBtn = document.getElementById('clockAmBtn');
+        const pmBtn = document.getElementById('clockPmBtn');
+        if (hBtn) hBtn.className = clockMode === 'hour' ? 'sm' : 'sec sm';
+        if (mBtn) mBtn.className = clockMode === 'minute' ? 'sm' : 'sec sm';
+        if (amBtn) amBtn.className = selPeriod === 'AM' ? 'sm' : 'sec sm';
+        if (pmBtn) pmBtn.className = selPeriod === 'PM' ? 'sm' : 'sec sm';
+
+        const svg = document.getElementById('analogClockSvg');
+        if (!svg) return;
+        const cx = 115, cy = 115, rOuter = 90;
+        const angleDeg = clockMode === 'hour' ? (selHour12 % 12) * 30 : selMinute * 6;
+        const angleRad = (angleDeg - 90) * Math.PI / 180;
+        const hx = cx + rOuter * 0.78 * Math.cos(angleRad);
+        const hy = cy + rOuter * 0.78 * Math.sin(angleRad);
+
+        let numsSvg = '';
+        if (clockMode === 'hour') {
+          for (let h = 1; h <= 12; h++) {
+            const rad = (h * 30 - 90) * Math.PI / 180;
+            const x = cx + rOuter * Math.cos(rad);
+            const y = cy + rOuter * Math.sin(rad);
+            const active = h === selHour12;
+            numsSvg += `
+              <circle cx="${x}" cy="${y}" r="16" fill="${active ? 'var(--primary)' : 'transparent'}" />
+              <text x="${x}" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="${active ? '#fff' : 'currentColor'}">${h}</text>`;
+          }
+        } else {
+          for (let m = 0; m < 60; m += 5) {
+            const rad = (m * 6 - 90) * Math.PI / 180;
+            const x = cx + rOuter * Math.cos(rad);
+            const y = cy + rOuter * Math.sin(rad);
+            const active = Math.abs(m - selMinute) < 3;
+            numsSvg += `
+              <circle cx="${x}" cy="${y}" r="15" fill="${active ? 'var(--primary)' : 'transparent'}" />
+              <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${active ? '#fff' : 'currentColor'}">${String(m).padStart(2, '0')}</text>`;
+          }
+        }
+
+        svg.innerHTML = `
+          <line x1="${cx}" y1="${cy}" x2="${hx}" y2="${hy}" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
+          <circle cx="${cx}" cy="${cy}" r="5" fill="var(--primary)" />
+          ${numsSvg}
+        `;
+      }
+
+      function pickFromSvgEvent(e) {
+        const svg = document.getElementById('analogClockSvg');
+        if (!svg) return;
+        const rect = svg.getBoundingClientRect();
+        const x = (e.clientX - rect.left) * (230 / rect.width) - 115;
+        const y = (e.clientY - rect.top) * (230 / rect.height) - 115;
+        let deg = Math.atan2(y, x) * 180 / Math.PI + 90;
+        if (deg < 0) deg += 360;
+        if (clockMode === 'hour') {
+          let h = Math.round(deg / 30) % 12;
+          if (h === 0) h = 12;
+          selHour12 = h;
+          updateClockUI();
+          setTimeout(() => { clockMode = 'minute'; updateClockUI(); }, 180);
+        } else {
+          const m = Math.round(deg / 6) % 60;
+          selMinute = m;
+          updateClockUI();
+        }
+      }
+
+      window.openClockPickerFor = function (hiddenId, label) {
+        const hid = document.getElementById(hiddenId);
+        activeTarget = hiddenId;
+        const parsed = parse24To12(hid ? hid.value : '12:00');
+        selHour12 = parsed.h12;
+        selMinute = parsed.m;
+        selPeriod = parsed.period;
+        clockMode = 'hour';
+        const title = document.getElementById('clockPickerTitle');
+        if (title) title.textContent = `🕒 ${label || 'Set Time'} (12H)`;
+        updateClockUI();
+        const modal = document.getElementById('clockPickerModal');
+        if (modal) {
+          modal.classList.add('open');
+          modal.style.display = 'flex';
+        }
+      };
+
+      window.closeClockPickerModal = function () {
+        const modal = document.getElementById('clockPickerModal');
+        if (modal) {
+          modal.classList.remove('open');
+          modal.style.display = '';
+        }
+        activeTarget = null;
+      };
+
+      window.setClockPickerMode = function (m) {
+        clockMode = m;
+        updateClockUI();
+      };
+
+      window.setClockPickerPeriod = function (p) {
+        selPeriod = p;
+        updateClockUI();
+      };
+
+      window.confirmClockPickerTime = function () {
+        if (!activeTarget) return;
+        const val24 = to24Str(selHour12, selMinute, selPeriod);
+        const hid = document.getElementById(activeTarget);
+        const txt = document.getElementById('txt_' + activeTarget);
+        if (hid) hid.value = val24;
+        if (txt && typeof formatTime12h === 'function') {
+          txt.value = formatTime12h(val24);
+        }
+        closeClockPickerModal();
+      };
+
+      function attachClockButtons() {
+        CLOCK_TARGETS.forEach(t => {
+          const txt = document.getElementById('txt_' + t.hiddenId);
+          if (!txt || txt.dataset.clockAttached) return;
+          txt.dataset.clockAttached = '1';
+          txt.readOnly = true;
+          txt.style.cursor = 'pointer';
+          txt.title = 'Click to open 12H Clock';
+          txt.addEventListener('click', () => window.openClockPickerFor(t.hiddenId, t.label));
+          const clkBtn = document.createElement('button');
+          clkBtn.type = 'button';
+          clkBtn.className = 'sec sm';
+          clkBtn.textContent = '🕒';
+          clkBtn.title = 'Open 12H Clock';
+          clkBtn.style.padding = '4px 7px';
+          clkBtn.style.fontSize = '0.74rem';
+          clkBtn.addEventListener('click', () => window.openClockPickerFor(t.hiddenId, t.label));
+          txt.parentNode.insertBefore(clkBtn, txt.nextSibling);
+        });
+      }
+
+      const svg = document.getElementById('analogClockSvg');
+      if (svg) {
+        svg.addEventListener('click', pickFromSvgEvent);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', attachClockButtons);
+      } else {
+        attachClockButtons();
+      }
+    })();
+  </script>
+
 </body>
 </html>`;
 

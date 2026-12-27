@@ -1,4 +1,4 @@
-const CACHE_NAME = 'reet-planner-v49-pwa';
+const CACHE_NAME = 'reet-planner-v51-pwa';
 const ASSETS = [
   './',
   './index.html',
