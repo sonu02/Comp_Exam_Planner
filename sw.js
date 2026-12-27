@@ -1,5 +1,11 @@
-const CACHE_NAME = 'reet-planner-v48-pro';
-const ASSETS = ['./', './index.html', './manifest.json'];
+const CACHE_NAME = 'reet-planner-v49-pwa';
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
+];
 
 const MOTIVATION_LINES = [
   "Roz ki chhoti mehnat hi aapko 3rd Grade Teacher banayegi!",
@@ -10,7 +16,9 @@ const MOTIVATION_LINES = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
+  e.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
+  );
   self.skipWaiting();
 });
 
@@ -24,6 +32,7 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
   if (e.request.url.includes('script.google.com') || e.request.url.includes('script.googleusercontent.com')) {
     return;
   }
