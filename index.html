@@ -566,9 +566,9 @@
       </div>
 
       <!-- 3 Independent Goal-Based Timers -->
-      <div style="display:flex;justify-content:flex-end;margin-bottom:6px;">
-          <button class="sm" onclick="addNewTimerSlot()">➕ Add New Timer</button>
-          <button class="sec sm" onclick="openStudyGoalModal()" style="border-color:var(--primary);color:var(--primary);font-weight:700;">🎯 Study Goal Timer</button>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;width:100%;margin:12px 0 14px;align-items:stretch;">
+          <button type="button" class="sm" onclick="addNewTimerSlot()" style="flex:1 1 130px;min-width:0;min-height:42px;justify-content:center;align-items:center;padding:10px 10px;font-size:0.82rem;font-weight:700;border-radius:10px;white-space:nowrap;box-sizing:border-box;">➕ Add New Timer</button>
+          <button type="button" class="sec sm" onclick="openStudyGoalModal()" style="flex:1 1 130px;min-width:0;min-height:42px;justify-content:center;align-items:center;padding:10px 10px;font-size:0.82rem;font-weight:700;border-radius:10px;border:1.5px solid var(--primary);color:var(--primary);white-space:nowrap;box-sizing:border-box;">🎯 Study Goal Timer</button>
         </div>
         <div class="timer-grid-3" id="threeTimersContainer"></div>
 
@@ -608,7 +608,9 @@
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
         <input id="rst-subject" type="text" placeholder="Subject / Topic (e.g. Maths / RJ GK)" style="flex:1;min-width:180px;" />
         <div style="display:flex;align-items:center;gap:6px;">
-          <input id="rst-mins" type="number" min="1" max="600" value="45" style="width:76px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:0.86rem;font-weight:700;" />
+          <input id="rst-hrs" type="number" min="0" max="24" value="0" style="width:68px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:0.86rem;font-weight:700;" title="Hours" />
+          <span style="font-size:0.8rem;color:var(--muted);font-weight:600;">hr</span>
+          <input id="rst-mins" type="number" min="0" max="600" value="45" style="width:74px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:0.86rem;font-weight:700;" title="Minutes" />
           <span style="font-size:0.8rem;color:var(--muted);font-weight:600;">min</span>
         </div>
       </div>
@@ -4212,6 +4214,7 @@
     (() => {
       const displayEl = document.getElementById('rst-display');
       const statusEl = document.getElementById('rst-status');
+      const hrsEl = document.getElementById('rst-hrs');
       const minsEl = document.getElementById('rst-mins');
       const subjEl = document.getElementById('rst-subject');
       const startBtn = document.getElementById('rst-start');
@@ -4219,17 +4222,25 @@
       const resetBtn = document.getElementById('rst-reset');
       const testBtn = document.getElementById('rst-test');
       const stopAlarmBtn = document.getElementById('rst-stop-alarm');
-      if (!displayEl || !startBtn) return;
+      if (!displayEl || !startBtn || !minsEl) return;
 
-      let remainingSec = (parseInt(minsEl.value, 10) || 45) * 60;
+      const getConfiguredSec = () => {
+        const h = Math.max(0, parseInt(hrsEl ? hrsEl.value : 0, 10) || 0);
+        const m = Math.max(0, parseInt(minsEl.value, 10) || 0);
+        return (h * 3600) + (m * 60);
+      };
+
+      let remainingSec = getConfiguredSec() || 45 * 60;
       let intervalId = null;
       let alarmInterval = null;
       let audioCtx = null;
 
       const fmt = (sec) => {
         const s = Math.max(0, sec);
-        const m = Math.floor(s / 60);
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
         const r = s % 60;
+        if (h > 0) return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
         return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
       };
 
@@ -4297,7 +4308,11 @@
         stopAlarm();
         if (intervalId) return;
         if (remainingSec <= 0) {
-          remainingSec = Math.max(1, parseInt(minsEl.value, 10) || 45) * 60;
+          remainingSec = getConfiguredSec();
+          if (remainingSec <= 0) {
+            alert('Kam se kam 1 minute ya 1 hour set karein.');
+            return;
+          }
         }
         statusEl.style.color = 'var(--success)';
         statusEl.textContent = `Studying: ${subjEl.value || 'Focus'}...`;
@@ -4332,14 +4347,20 @@
           intervalId = null;
         }
         stopAlarm();
-        remainingSec = Math.max(1, parseInt(minsEl.value, 10) || 45) * 60;
+        remainingSec = getConfiguredSec() || 45 * 60;
         render();
       });
 
-      minsEl.addEventListener('change', () => {
-        if (intervalId || alarmInterval) return;
-        remainingSec = Math.max(1, parseInt(minsEl.value, 10) || 45) * 60;
-        render();
+      [hrsEl, minsEl].forEach(el => {
+        if (!el) return;
+        el.addEventListener('change', () => {
+          if (intervalId || alarmInterval) return;
+          const nextSec = getConfiguredSec();
+          if (nextSec > 0) {
+            remainingSec = nextSec;
+            render();
+          }
+        });
       });
 
       if (testBtn) {
