@@ -4164,9 +4164,10 @@
         await Notification.requestPermission().catch(() => {});
       }
       if (Notification.permission !== 'granted') {
-        if (force) alert('Browser settings me Notification permission ALLOW karein.');
+        if (force) alert('Phone Settings → Apps → REET Planner/Chrome → Notifications ALLOW karein.');
         return;
       }
+
       const todayStr = getTodayLocalStr();
       const targetText = getTodayTargetSummary();
       const motivation = getDailyMotivation();
@@ -4175,31 +4176,37 @@
 
       if (!force && localStorage.getItem(lastDigestKey) === digest) return;
 
-      const payload = {
-        title: `🎯 Today's Target (${todayStr})`,
+      const title = `🎯 Today's Target (${todayStr})`;
+      const options = {
         body: `${targetText}\n💡 ${motivation}`,
-        dateStr: todayStr
+        icon: './icon-192.png',
+        badge: './icon-192.png',
+        tag: 'reet-daily-target',
+        renotify: true,
+        requireInteraction: true,
+        vibrate: [250, 120, 250],
+        data: { url: './index.html', dateStr: todayStr }
       };
 
-      if ('serviceWorker' in navigator) {
-        const reg = await navigator.serviceWorker.ready;
-        if (reg.active) {
-          reg.active.postMessage({ type: 'SHOW_TODAY_TARGET_DRAWER', payload });
+      try {
+        if ('serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg) {
+            await reg.update().catch(() => {});
+            await reg.showNotification(title, options);
+          } else {
+            const readyReg = await navigator.serviceWorker.ready;
+            await readyReg.showNotification(title, options);
+          }
         } else {
-          await reg.showNotification(payload.title, {
-            body: payload.body,
-            icon: './icon-192.png',
-            badge: './icon-192.png',
-            tag: 'reet-daily-target',
-            renotify: true,
-            requireInteraction: true
-          });
+          new Notification(title, options);
         }
-      } else {
-        new Notification(payload.title, { body: payload.body, tag: 'reet-daily-target' });
+        localStorage.setItem(lastDigestKey, digest);
+        localStorage.setItem('reet_notif_sent_' + todayStr, '1');
+      } catch (err) {
+        try { new Notification(title, options); } catch (e) {}
+        if (force) alert('Notification error: ' + err.message);
       }
-      localStorage.setItem(lastDigestKey, digest);
-      localStorage.setItem('reet_notif_sent_' + todayStr, '1');
     }
 
     function testTodayNotificationNow() {
