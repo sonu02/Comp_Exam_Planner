@@ -631,6 +631,7 @@
       <button id="tab-today" class="active" onclick="switchTab('today')"><span id="todayTabCalLogo"></span><span>Today</span></button>
       <button id="tab-revision" onclick="switchTab('revision')">🔁 Revision Topics</button>
       <button id="tab-schedule" onclick="switchTab('schedule')">🗓 180-Day Schedule</button>
+      <button id="tab-cycle" onclick="switchTab('cycle')">🔄 15-Day Cycle Plan</button>
       <button id="tab-pending" onclick="switchTab('pending')">⏳ Pending Backlog</button>
       <button id="tab-studylog" onclick="switchTab('studylog')">📊 Study Log</button>
       <button id="tab-syllabus" onclick="switchTab('syllabus')">📚 Complete Syllabus</button>
@@ -642,6 +643,7 @@
     <div id="panel-pending" style="display:none;"></div>
     <div id="panel-studylog" style="display:none;"></div>
     <div id="panel-syllabus" style="display:none;"></div>
+    <div id="panel-cycle" style="display:none;"></div>
   </div>
 
   <!-- Today's Target Reminder Popup -->
@@ -1767,21 +1769,53 @@
 
     // Strict subject classification so Maths and Science never mix up
     function detectSubjectGroup(slot, topic) {
-      const clean = topic.replace(/\s*\[(High|Medium|Low) Weightage\]$/i, '').trim();
+      const clean = String(topic || '').replace(/\s*\[(High|Medium|Low) Weightage\]$/i, '').trim();
+      const cleanNorm = cleanSingleTopicName(clean);
+      // 1. Check custom extra overrides (Exam Umpire, GGD, etc.) first
+      if (state.customExtraOverrides && typeof state.customExtraOverrides === 'object') {
+        for (const dStr of Object.keys(state.customExtraOverrides)) {
+          const dayMap = state.customExtraOverrides[dStr];
+          if (!dayMap || typeof dayMap !== 'object') continue;
+          for (const ek of Object.keys(dayMap)) {
+            const val = String(dayMap[ek] || '').trim();
+            if (!val) continue;
+            if (cleanSingleTopicName(val) === cleanNorm || val.split(/\s*[,•]\s*/).some(p => cleanSingleTopicName(p) === cleanNorm)) {
+              return ek;
+            }
+          }
+        }
+      }
+      // 2. Check extra subject syllabus items
       if (Array.isArray(state.extraScheduleColumns)) {
         for (const ek of state.extraScheduleColumns) {
           const elist = getSyllabusItemsForSubject(ek);
-          if (elist.some(it => cleanSingleTopicName(it) === clean)) return ek;
+          if (elist.some(it => cleanSingleTopicName(it) === cleanNorm)) return ek;
         }
       }
-      if (MATHS_TOPIC_SET.has(clean)) return 'Maths';
-      if (SCIENCE_TOPIC_SET.has(clean)) return 'Science';
+      // 3. Check exact Maths & Science sets
+      if (MATHS_TOPIC_SET.has(clean) || MATHS_TOPIC_SET.has(cleanNorm)) return 'Maths';
+      if (SCIENCE_TOPIC_SET.has(clean) || SCIENCE_TOPIC_SET.has(cleanNorm)) return 'Science';
+      // 4. Check GK / Core categories explicitly so GK topics are NEVER misclassified as Maths
+      if (typeof GK_CATEGORIES !== 'undefined' && Array.isArray(GK_CATEGORIES)) {
+        for (const g of GK_CATEGORIES) {
+          if (g.items.some(it => cleanSingleTopicName(it) === cleanNorm)) {
+            if (g.cat.includes('Geography')) return 'Geography';
+            if (g.cat.includes('History')) return 'History & Culture';
+            if (g.cat.includes('Rajasthani')) return 'Rajasthani Language';
+            if (g.cat.includes('General GK')) return 'General GK';
+            return 'GK/Core';
+          }
+        }
+      }
       if (slot === 'gk') return 'GK/Core';
-      const low = clean.toLowerCase();
-      if (low.startsWith('biology:') || low.startsWith('physics:') || low.startsWith('chemistry:') || clean.includes('जीव') || clean.includes('भौतिक') || clean.includes('रसायन')) {
+      const low = cleanNorm.toLowerCase();
+      if (low.startsWith('biology:') || low.startsWith('physics:') || low.startsWith('chemistry:') || cleanNorm.includes('जीव') || cleanNorm.includes('भौतिक') || cleanNorm.includes('रसायन')) {
         return 'Science';
       }
-      return 'Maths';
+      if (slot === 'eve' || low.includes('percentage') || low.includes('profit') || low.includes('interest') || low.includes('mensuration') || low.includes('triangle') || low.includes('polynomial') || low.includes('quadratic') || low.includes('statistics') || low.includes('probability')) {
+        return 'Maths';
+      }
+      return 'GK/Core';
     }
 
     function getAllCompletedTopics(upToDateStr, inclusive = true) {
@@ -2954,7 +2988,7 @@
     }
 
     function switchTab(t) {
-      ['today', 'revision', 'schedule', 'pending', 'studylog', 'syllabus'].forEach(k => {
+      ['today', 'revision', 'schedule', 'cycle', 'pending', 'studylog', 'syllabus'].forEach(k => {
         document.getElementById('panel-'+k).style.display = (k === t) ? 'block' : 'none';
         document.getElementById('tab-'+k).classList.toggle('active', k === t);
       });
@@ -2963,6 +2997,7 @@
       if (t === 'pending') renderPending();
       if (t === 'studylog') renderStudyLogTab();
       if (t === 'syllabus') renderSyllabus();
+      if (t === 'cycle') renderCyclePlanTab();
     }
 
     function buildCalendarLogoHtml(dateStr) {
@@ -3691,12 +3726,12 @@
           state = Object.assign(state, JSON.parse(reader.result));
           save();
           applyMinStartDate();
-    if (state.startDate && state.startDate < getMinStartDateStr()) {
-      state.startDate = getMinStartDateStr();
-    }
-    document.getElementById('startDateInput').value = state.startDate;
+          if (state.startDate && state.startDate < getMinStartDateStr()) {
+            state.startDate = getMinStartDateStr();
+          }
+          document.getElementById('startDateInput').value = state.startDate;
           renderToday(document.getElementById('viewDateInput').value);
-      renderTimerStatus();
+          renderTimerStatus();
           alert('Backup restored!');
         } catch { alert('Invalid JSON file.'); }
       };
@@ -3734,7 +3769,7 @@
         }
       });
     }
-  
+
     // =====================================================
     // REET PLANNER v47: REVISION SCHEDULE + BACKLOG POPUP + CLOUD SYNC + NOTIFICATIONS
     // =====================================================
@@ -3764,19 +3799,13 @@
       };
     }
 
-    // Compute scheduled revision date for a topic based on completion date & revision count
     function computeNextRevisionDate(completedDateStr, revCount) {
       const baseDate = completedDateStr || getTodayLocalStr();
-      // Spaced intervals: 1st rev -> +3 days, 2nd rev -> +7 days, 3rd rev -> +14 days, 4th+ -> +21 days
       const intervals = [3, 7, 14, 21, 30];
       const stepDays = intervals[Math.min(Math.max(Number(revCount || 0), 0), intervals.length - 1)];
       let cand = addDays(baseDate, stepDays);
       const todayStr = getTodayLocalStr();
-      if (cand < todayStr) {
-        // Move overdue scheduled revision to today or upcoming weekend/study day
-        cand = todayStr;
-      }
-      // Prefer weekend (Sat/Sun) if within 3 days, else keep calculated date
+      if (cand < todayStr) cand = todayStr;
       for (let i = 0; i < 4; i++) {
         const check = addDays(cand, i);
         const dow = new Date(check + 'T00:00:00').getDay();
@@ -3793,14 +3822,12 @@
       return revDateStr;
     }
 
-    // Collect skipped/missed topics from past scheduled days (up to yesterday) + rescheduled items
     function getSkippedAndBacklogTopics() {
       const todayStr = getTodayLocalStr();
       const startStr = state.startDate || todayStr;
       const items = [];
       const seen = new Set();
 
-      // 1. Explicit rescheduled items
       (state.rescheduled || []).forEach((x, idx) => {
         const key = 'resch|' + (x.from || '') + '|' + (x.topic || '');
         if (!seen.has(key)) {
@@ -3816,7 +3843,6 @@
         }
       });
 
-      // 2. Past dates from startDate to yesterday where slot was not marked completed
       if (startStr < todayStr) {
         let cur = startStr;
         let safety = 0;
@@ -3875,7 +3901,7 @@
         return `<div class="card" style="margin:0;"><p style="margin:0;font-size:0.86rem;">🎉 Koi bhi topic backlog ya chhota hua nahi hai! Sab scheduled topics up-to-date hain.</p></div>`;
       }
       return list.map(item => {
-        const escTopic = String(item.topic).replace(/'/g, "\'");
+        const escTopic = String(item.topic).replace(/'/g, "\\'");
         const badgeCls = item.type === 'Rescheduled' ? 'b-warn' : 'b-danger';
         return `
           <div class="slot row" style="margin-bottom:8px;">
@@ -3911,7 +3937,6 @@
       if (bodyEl) bodyEl.innerHTML = buildBacklogPopupHtml();
     }
 
-
     function openRevisionPopup() {
       renderRevisionTab();
       const panelHtml = document.getElementById('panel-revision').innerHTML;
@@ -3926,7 +3951,6 @@
       showModalBox('backlogPopupModal');
     }
 
-    // Intercept Backlog clicks on header & tab to open Backlog popup cleanly
     document.addEventListener('click', function (e) {
       const btn = e.target.closest('button');
       if (!btn) return;
@@ -3938,7 +3962,6 @@
       }
     }, true);
 
-    // Upgrade renderRevisionTab so user clearly sees WHICH topic needs revision and ON WHICH DATE (Kis din karna hai)
     if (typeof renderRevisionTab === 'function') {
       const _origRenderRevisionTab = renderRevisionTab;
       renderRevisionTab = function () {
@@ -3969,7 +3992,7 @@
               <span class="badge b-primary">${dueTopics.length} Scheduled</span>
             </div>
             ${dueTopics.length ? dueTopics.slice(0, 20).map(t => {
-              const escT = String(t.topic).replace(/'/g, "\'");
+              const escT = String(t.topic).replace(/'/g, "\\'");
               const dateBadge = t.nextRevDate <= getTodayLocalStr() ? 'b-danger' : 'b-success';
               return `
                 <div class="slot row" style="margin-bottom:6px;">
@@ -3982,7 +4005,7 @@
                   </div>
                   <div style="display:flex;align-items:center;gap:8px;">
                     <span class="badge ${dateBadge}">🗓 ${t.dueLabel}</span>
-                    <button class="sm" onclick="incrementRevisionCount('${escT}');renderRevisionTab();">✓ Done (+1)</button>
+                    <button class="sm" onclick="quickBumpRevisionCount('${escT}', 1);renderRevisionTab();">✓ Done (+1)</button>
                   </div>
                 </div>
               `;
@@ -3993,7 +4016,6 @@
       };
     }
 
-    // Keep backlog badge accurate with both rescheduled & skipped past topics
     if (typeof updateStats === 'function') {
       const _origUpdateStats = updateStats;
       updateStats = function () {
@@ -4006,7 +4028,6 @@
       };
     }
 
-    // Cloud Sync + Notifications (v47)
     const DEFAULT_GAS_SYNC_URL = '';
     const GAS_URL_KEY = 'reet_planner_gas_url';
     const SYNC_TS_KEY = 'reet_planner_last_sync_ts';
@@ -4031,9 +4052,7 @@
         b.className = 'badge ' + (cls || 'b-primary');
       }
       const btn = document.getElementById('cloudSyncBtn');
-      if (btn) {
-        btn.title = 'Cloud Sync: ' + text;
-      }
+      if (btn) btn.title = 'Cloud Sync: ' + text;
     }
 
     function openCloudSyncModal() {
@@ -4081,11 +4100,7 @@
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            updatedAt: nowTs,
-            version: 'v47',
-            state: state
-          })
+          body: JSON.stringify({ updatedAt: nowTs, version: 'v47', state: state })
         });
         updateSyncBadge('Synced ✓', 'b-success');
       } catch (e) {
@@ -4107,7 +4122,6 @@
         const hasKeys = Object.keys(data.state).length > 0;
         const localTs = Number(localStorage.getItem(SYNC_TS_KEY) || 0);
         const remoteTs = Number(data.updatedAt || 0);
-
         if (hasKeys && (force ? remoteTs > 0 && remoteTs >= localTs : remoteTs > localTs)) {
           isApplyingRemote = true;
           state = Object.assign({}, state, data.state);
@@ -4167,13 +4181,11 @@
         if (force) alert('Phone Settings → Apps → REET Planner/Chrome → Notifications ALLOW karein.');
         return;
       }
-
       const todayStr = getTodayLocalStr();
       const targetText = getTodayTargetSummary();
       const motivation = getDailyMotivation();
       const digest = `${todayStr}::${targetText}`;
       const lastDigestKey = 'reet_notif_digest';
-
       if (!force && localStorage.getItem(lastDigestKey) === digest) return;
 
       const title = `🎯 Today's Target (${todayStr})`;
@@ -4187,7 +4199,6 @@
         vibrate: [250, 120, 250],
         data: { url: './index.html', dateStr: todayStr }
       };
-
       try {
         if ('serviceWorker' in navigator) {
           const reg = await navigator.serviceWorker.getRegistration();
@@ -4243,8 +4254,9 @@
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) pullStateFromCloud();
     });
-
   </script>
+
+  <!-- v50 On-Screen Focus Timer Script -->
   <script>
     (() => {
       const displayEl = document.getElementById('rst-display');
@@ -4281,13 +4293,9 @@
 
       const render = () => {
         displayEl.textContent = fmt(remainingSec);
-        if (intervalId) {
-          document.title = `${fmt(remainingSec)} - ${subjEl.value || 'REET Timer'}`;
-        } else if (alarmInterval) {
-          document.title = `⏰ TIME UP! - REET Planner`;
-        } else {
-          document.title = 'Target राजस्थान 3rd Grade Teacher • v53 Study Planner';
-        }
+        if (intervalId) document.title = `${fmt(remainingSec)} - ${subjEl.value || 'REET Timer'}`;
+        else if (alarmInterval) document.title = `⏰ TIME UP! - REET Planner`;
+        else document.title = 'Target राजस्थान 3rd Grade Teacher • v60 Study Planner';
       };
 
       const ensureAudio = () => {
@@ -4328,10 +4336,7 @@
       };
 
       const stopAlarm = () => {
-        if (alarmInterval) {
-          clearInterval(alarmInterval);
-          alarmInterval = null;
-        }
+        if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
         stopAlarmBtn.style.display = 'none';
         statusEl.style.color = 'var(--muted)';
         statusEl.textContent = 'Ready • Time complete hone par alarm lagatar bajega jab tak Stop na karein';
@@ -4344,10 +4349,7 @@
         if (intervalId) return;
         if (remainingSec <= 0) {
           remainingSec = getConfiguredSec();
-          if (remainingSec <= 0) {
-            alert('Kam se kam 1 minute ya 1 hour set karein.');
-            return;
-          }
+          if (remainingSec <= 0) { alert('Kam se kam 1 minute ya 1 hour set karein.'); return; }
         }
         statusEl.style.color = 'var(--success)';
         statusEl.textContent = `Studying: ${subjEl.value || 'Focus'}...`;
@@ -4377,10 +4379,7 @@
       });
 
       resetBtn.addEventListener('click', () => {
-        if (intervalId) {
-          clearInterval(intervalId);
-          intervalId = null;
-        }
+        if (intervalId) { clearInterval(intervalId); intervalId = null; }
         stopAlarm();
         remainingSec = getConfiguredSec() || 45 * 60;
         render();
@@ -4391,25 +4390,15 @@
         el.addEventListener('change', () => {
           if (intervalId || alarmInterval) return;
           const nextSec = getConfiguredSec();
-          if (nextSec > 0) {
-            remainingSec = nextSec;
-            render();
-          }
+          if (nextSec > 0) { remainingSec = nextSec; render(); }
         });
       });
 
-      if (testBtn) {
-        testBtn.addEventListener('click', () => {
-          ensureAudio();
-          playBeep();
-        });
-      }
-
+      if (testBtn) testBtn.addEventListener('click', () => { ensureAudio(); playBeep(); });
       stopAlarmBtn.addEventListener('click', stopAlarm);
       render();
     })();
   </script>
-
 
   <!-- v51 12-Hour Analog Clock Picker Modal -->
   <div class="modal-bg" id="clockPickerModal" onclick="if(event.target===this)closeClockPickerModal()">
@@ -4435,7 +4424,6 @@
     </div>
   </div>
 
-
   <script>
     (() => {
       const CLOCK_TARGETS = [
@@ -4454,7 +4442,7 @@
       ];
 
       let activeTarget = null;
-      let clockMode = 'hour'; // 'hour' | 'minute'
+      let clockMode = 'hour';
       let selHour12 = 12;
       let selMinute = 0;
       let selPeriod = 'AM';
@@ -4477,9 +4465,7 @@
 
       function updateClockUI() {
         const preview = document.getElementById('clockDigitalPreview');
-        if (preview) {
-          preview.textContent = `${String(selHour12).padStart(2, '0')}:${String(selMinute).padStart(2, '0')} ${selPeriod}`;
-        }
+        if (preview) preview.textContent = `${String(selHour12).padStart(2, '0')}:${String(selMinute).padStart(2, '0')} ${selPeriod}`;
         const hBtn = document.getElementById('clockModeHourBtn');
         const mBtn = document.getElementById('clockModeMinBtn');
         const amBtn = document.getElementById('clockAmBtn');
@@ -4504,9 +4490,7 @@
             const x = cx + rOuter * Math.cos(rad);
             const y = cy + rOuter * Math.sin(rad);
             const active = h === selHour12;
-            numsSvg += `
-              <circle cx="${x}" cy="${y}" r="16" fill="${active ? 'var(--primary)' : 'transparent'}" />
-              <text x="${x}" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="${active ? '#fff' : 'currentColor'}">${h}</text>`;
+            numsSvg += `<circle cx="${x}" cy="${y}" r="16" fill="${active ? 'var(--primary)' : 'transparent'}" /><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="${active ? '#fff' : 'currentColor'}">${h}</text>`;
           }
         } else {
           for (let m = 0; m < 60; m += 5) {
@@ -4514,17 +4498,10 @@
             const x = cx + rOuter * Math.cos(rad);
             const y = cy + rOuter * Math.sin(rad);
             const active = Math.abs(m - selMinute) < 3;
-            numsSvg += `
-              <circle cx="${x}" cy="${y}" r="15" fill="${active ? 'var(--primary)' : 'transparent'}" />
-              <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${active ? '#fff' : 'currentColor'}">${String(m).padStart(2, '0')}</text>`;
+            numsSvg += `<circle cx="${x}" cy="${y}" r="15" fill="${active ? 'var(--primary)' : 'transparent'}" /><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${active ? '#fff' : 'currentColor'}">${String(m).padStart(2, '0')}</text>`;
           }
         }
-
-        svg.innerHTML = `
-          <line x1="${cx}" y1="${cy}" x2="${hx}" y2="${hy}" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
-          <circle cx="${cx}" cy="${cy}" r="5" fill="var(--primary)" />
-          ${numsSvg}
-        `;
+        svg.innerHTML = `<line x1="${cx}" y1="${cy}" x2="${hx}" y2="${hy}" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" /><circle cx="${cx}" cy="${cy}" r="5" fill="var(--primary)" />${numsSvg}`;
       }
 
       function pickFromSvgEvent(e) {
@@ -4542,8 +4519,7 @@
           updateClockUI();
           setTimeout(() => { clockMode = 'minute'; updateClockUI(); }, 180);
         } else {
-          const m = Math.round(deg / 6) % 60;
-          selMinute = m;
+          selMinute = Math.round(deg / 6) % 60;
           updateClockUI();
         }
       }
@@ -4560,40 +4536,24 @@
         if (title) title.textContent = `🕒 ${label || 'Set Time'} (12H)`;
         updateClockUI();
         const modal = document.getElementById('clockPickerModal');
-        if (modal) {
-          modal.classList.add('open');
-          modal.style.display = 'flex';
-        }
+        if (modal) { modal.classList.add('open'); modal.style.display = 'flex'; }
       };
 
       window.closeClockPickerModal = function () {
         const modal = document.getElementById('clockPickerModal');
-        if (modal) {
-          modal.classList.remove('open');
-          modal.style.display = '';
-        }
+        if (modal) { modal.classList.remove('open'); modal.style.display = ''; }
         activeTarget = null;
       };
 
-      window.setClockPickerMode = function (m) {
-        clockMode = m;
-        updateClockUI();
-      };
-
-      window.setClockPickerPeriod = function (p) {
-        selPeriod = p;
-        updateClockUI();
-      };
-
+      window.setClockPickerMode = function (m) { clockMode = m; updateClockUI(); };
+      window.setClockPickerPeriod = function (p) { selPeriod = p; updateClockUI(); };
       window.confirmClockPickerTime = function () {
         if (!activeTarget) return;
         const val24 = to24Str(selHour12, selMinute, selPeriod);
         const hid = document.getElementById(activeTarget);
         const txt = document.getElementById('txt_' + activeTarget);
         if (hid) hid.value = val24;
-        if (txt && typeof formatTime12h === 'function') {
-          txt.value = formatTime12h(val24);
-        }
+        if (txt && typeof formatTime12h === 'function') txt.value = formatTime12h(val24);
         closeClockPickerModal();
       };
 
@@ -4619,18 +4579,11 @@
       }
 
       const svg = document.getElementById('analogClockSvg');
-      if (svg) {
-        svg.addEventListener('click', pickFromSvgEvent);
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', attachClockButtons);
-      } else {
-        attachClockButtons();
-      }
+      if (svg) svg.addEventListener('click', pickFromSvgEvent);
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attachClockButtons);
+      else attachClockButtons();
     })();
   </script>
-
 
   <!-- v52 Add New Timer (12-Hour Clock) Modal -->
   <div class="modal-bg" id="addNewTimerModal" onclick="if(event.target===this)closeModal('addNewTimerModal')">
@@ -4684,7 +4637,6 @@
       <p style="font-size:0.78rem;color:var(--muted);margin:0 0 10px;" id="sgm-status">
         Goal hours/minutes daalkar Start dabayein. Time complete hone par Sound aur Vibration bajega jab tak Stop na karein.
       </p>
-
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
         <div style="flex:1;min-width:140px;">
           <label class="stat-label">Subject / Goal Name</label>
@@ -4699,7 +4651,6 @@
           <input type="number" id="sgm-mins" min="0" max="59" value="0" style="margin-top:4px;width:100%;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-weight:700;" />
         </div>
       </div>
-
       <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px;font-size:0.82rem;font-weight:600;">
         <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
           <input type="checkbox" id="sgm-sound-toggle" checked /> 🔊 Sound Alert
@@ -4708,11 +4659,9 @@
           <input type="checkbox" id="sgm-vibrate-toggle" checked /> 📳 Vibration Alert
         </label>
       </div>
-
       <div id="sgm-display" style="font-size:2.4rem;font-weight:800;text-align:center;margin:10px 0 12px;letter-spacing:0.05em;font-variant-numeric:tabular-nums;color:var(--primary);">
         02:00:00
       </div>
-
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
         <button type="button" id="sgm-start-btn" style="background:#16a34a;">▶ Start Goal</button>
         <button type="button" id="sgm-pause-btn" style="background:#d97706;">⏸ Pause</button>
@@ -4722,9 +4671,7 @@
     </div>
   </div>
 
-
   <script>
-    // v52: Override addNewTimerSlot to open 12H clock modal instead of 24H prompt
     window.addNewTimerSlot = function () {
       const lbl = document.getElementById('newTimerLabelInput');
       const st = document.getElementById('newTimerStart24');
@@ -4738,12 +4685,8 @@
       if (en) en.value = '22:00';
       if (enTxt && typeof formatTime12h === 'function') enTxt.value = formatTime12h('22:00');
       if (hrs) hrs.value = '1';
-      if (typeof showModalBox === 'function') {
-        showModalBox('addNewTimerModal');
-      } else {
-        const m = document.getElementById('addNewTimerModal');
-        if (m) { m.classList.add('open'); m.style.display = 'flex'; }
-      }
+      if (typeof showModalBox === 'function') showModalBox('addNewTimerModal');
+      else { const m = document.getElementById('addNewTimerModal'); if (m) { m.classList.add('open'); m.style.display = 'flex'; } }
     };
 
     window.confirmAddNewTimer12h = function () {
@@ -4751,15 +4694,8 @@
       const start = document.getElementById('newTimerStart24')?.value || '21:00';
       const end = document.getElementById('newTimerEnd24')?.value || '22:00';
       const targetHrs = Math.max(0.25, parseFloat(document.getElementById('newTimerTargetHrs')?.value) || 1);
-      if (!Array.isArray(state.customTimeConfig)) {
-        state.customTimeConfig = JSON.parse(JSON.stringify(DEFAULT_SLOTS_CFG));
-      }
-      state.customTimeConfig.push({
-        label: label || `Timer ${state.customTimeConfig.length + 1}`,
-        start,
-        end,
-        targetHrs
-      });
+      if (!Array.isArray(state.customTimeConfig)) state.customTimeConfig = JSON.parse(JSON.stringify(DEFAULT_SLOTS_CFG));
+      state.customTimeConfig.push({ label: label || `Timer ${state.customTimeConfig.length + 1}`, start, end, targetHrs });
       Object.keys(state.threeTimersByDate || {}).forEach(dStr => {
         if (Array.isArray(state.threeTimersByDate[dStr])) {
           state.threeTimersByDate[dStr].push({ totalSec: 0, inWindowSec: 0, running: false, lastTickTs: null });
@@ -4770,7 +4706,6 @@
       closeModal('addNewTimerModal');
     };
 
-    // v52: Study Goal Timer Dialog Logic (with Sound & Vibration toggles)
     (() => {
       const displayEl = document.getElementById('sgm-display');
       const statusEl = document.getElementById('sgm-status');
@@ -4797,13 +4732,9 @@
         const r = s % 60;
         return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
       }
-
       function readGoalSec() {
-        const h = Math.max(0, parseInt(hrsEl.value, 10) || 0);
-        const m = Math.max(0, parseInt(minsEl.value, 10) || 0);
-        return (h * 3600) + (m * 60);
+        return (Math.max(0, parseInt(hrsEl.value, 10) || 0) * 3600) + (Math.max(0, parseInt(minsEl.value, 10) || 0) * 60);
       }
-
       function ensureAudio() {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return null;
@@ -4811,7 +4742,6 @@
         if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
         return audioCtx;
       }
-
       function triggerAlarmPulse() {
         if (soundChk && soundChk.checked) {
           try {
@@ -4834,7 +4764,6 @@
           try { navigator.vibrate([450, 250, 450]); } catch (_) {}
         }
       }
-
       function stopGoalAlarm() {
         if (alarmId) { clearInterval(alarmId); alarmId = null; }
         if (navigator.vibrate) { try { navigator.vibrate(0); } catch (_) {} }
@@ -4842,7 +4771,6 @@
         statusEl.style.color = 'var(--muted)';
         statusEl.textContent = 'Goal hours/minutes daalkar Start dabayein. Time complete hone par Sound aur Vibration bajega jab tak Stop na karein.';
       }
-
       function startGoalAlarm() {
         stopAlarmBtn.style.display = 'inline-flex';
         statusEl.style.color = '#ef4444';
@@ -4851,83 +4779,823 @@
         alarmId = setInterval(triggerAlarmPulse, 900);
         if (typeof showModalBox === 'function') showModalBox('studyGoalModal');
       }
-
-      function renderGoal() {
-        displayEl.textContent = fmtHMS(remainingSec);
-      }
+      function renderGoal() { displayEl.textContent = fmtHMS(remainingSec); }
 
       window.openStudyGoalModal = function () {
-        if (!timerId && !alarmId) {
-          const gs = readGoalSec();
-          if (gs > 0) remainingSec = gs;
-          renderGoal();
-        }
-        if (typeof showModalBox === 'function') {
-          showModalBox('studyGoalModal');
-        } else {
-          const m = document.getElementById('studyGoalModal');
-          if (m) { m.classList.add('open'); m.style.display = 'flex'; }
-        }
+        if (!timerId && !alarmId) { const gs = readGoalSec(); if (gs > 0) remainingSec = gs; renderGoal(); }
+        if (typeof showModalBox === 'function') showModalBox('studyGoalModal');
+        else { const m = document.getElementById('studyGoalModal'); if (m) { m.classList.add('open'); m.style.display = 'flex'; } }
       };
-
       startBtn.addEventListener('click', () => {
-        ensureAudio();
-        stopGoalAlarm();
+        ensureAudio(); stopGoalAlarm();
         if (timerId) return;
         const gs = readGoalSec();
-        if (remainingSec <= 0 || (!timerId && remainingSec === 0)) {
-          if (gs <= 0) {
-            alert('Kam se kam 1 minute ya 1 hour set karein.');
-            return;
-          }
-          remainingSec = gs;
-        }
+        if (remainingSec <= 0) { if (gs <= 0) { alert('Kam se kam 1 minute ya 1 hour set karein.'); return; } remainingSec = gs; }
         statusEl.style.color = 'var(--success)';
         statusEl.textContent = `Studying Goal: ${subjEl.value || 'Focus'}...`;
         renderGoal();
         timerId = setInterval(() => {
           remainingSec -= 1;
-          if (remainingSec <= 0) {
-            remainingSec = 0;
-            clearInterval(timerId);
-            timerId = null;
-            renderGoal();
-            startGoalAlarm();
-          } else {
-            renderGoal();
-          }
+          if (remainingSec <= 0) { remainingSec = 0; clearInterval(timerId); timerId = null; renderGoal(); startGoalAlarm(); }
+          else renderGoal();
         }, 1000);
       });
-
-      pauseBtn.addEventListener('click', () => {
-        if (timerId) {
-          clearInterval(timerId);
-          timerId = null;
-          statusEl.style.color = '#d97706';
-          statusEl.textContent = 'Paused';
-        }
-      });
-
-      resetBtn.addEventListener('click', () => {
-        if (timerId) { clearInterval(timerId); timerId = null; }
-        stopGoalAlarm();
-        remainingSec = readGoalSec() || 3600;
-        renderGoal();
-      });
-
-      [hrsEl, minsEl].forEach(el => {
-        el.addEventListener('change', () => {
-          if (timerId || alarmId) return;
-          remainingSec = readGoalSec();
-          renderGoal();
-        });
-      });
-
+      pauseBtn.addEventListener('click', () => { if (timerId) { clearInterval(timerId); timerId = null; statusEl.style.color = '#d97706'; statusEl.textContent = 'Paused'; } });
+      resetBtn.addEventListener('click', () => { if (timerId) { clearInterval(timerId); timerId = null; } stopGoalAlarm(); remainingSec = readGoalSec() || 3600; renderGoal(); });
+      [hrsEl, minsEl].forEach(el => { el.addEventListener('change', () => { if (timerId || alarmId) return; remainingSec = readGoalSec(); renderGoal(); }); });
       stopAlarmBtn.addEventListener('click', stopGoalAlarm);
       renderGoal();
     })();
   </script>
 
+  <!-- v65: 15-Day Cycle Plan (7-Day Study -> Revision, Custom GK/SM Revision Days, Auto-Rotate Completed Topics to Next Cycle) -->
+  <style>
+    .cycle-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .cycle-check-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .cycle-check-pill input { accent-color: var(--primary); cursor: pointer; }
+    .cycle-eta-box {
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+      border: 1.5px solid #6366f1; border-radius: 12px; padding: 12px 14px; margin-top: 10px;
+    }
+    body.dark .cycle-eta-box {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); border-color: #818cf8;
+    }
+    .cycle-block-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; background: var(--surface-2);
+    }
+    .cycle-block-card.rev-block {
+      border-color: #10b98188; background: var(--success-soft);
+    }
+    .cycle-day-tag {
+      display: inline-block; font-size: 0.68rem; font-weight: 700;
+      padding: 1px 6px; border-radius: 5px; margin-left: 4px;
+      background: var(--primary-soft); color: var(--primary);
+    }
+    .cycle-cell-actions {
+      display: flex; gap: 4px; flex-wrap: wrap; margin-top: 5px;
+    }
+    .cycle-cell-actions button {
+      padding: 2px 6px !important; font-size: 0.68rem !important; border-radius: 6px !important;
+    }
+    .cycle-empty-cell {
+      font-size: 0.74rem; color: var(--muted); font-style: italic;
+    }
+  </style>
+
+  <!-- v65 Subject & Topic Picker Modal for Cycle Plan -->
+  <div class="modal-bg" id="cycleTopicModal" onclick="if(event.target===this)closeModal('cycleTopicModal')">
+    <div class="modal" style="max-width:520px;">
+      <div class="row" style="margin-bottom:8px;">
+        <h3 style="margin:0;font-size:1rem;" id="cycleModalTitle">➕ Select Subject & Topic</h3>
+        <button type="button" class="sec sm" onclick="closeModal('cycleTopicModal')">✕</button>
+      </div>
+      <div style="margin-bottom:8px;font-size:0.78rem;color:var(--muted);">
+        Date: <strong id="cycleModalDate"></strong> • Column: <strong id="cycleModalCol"></strong>
+      </div>
+      <label class="stat-label">1. Select Subject</label>
+      <select id="cycleModalSubjectSelect" style="margin:4px 0 10px;" onchange="onCycleModalSubjectChange()"></select>
+
+      <label class="stat-label">2. Pick Existing Topic (Optional)</label>
+      <select id="cycleModalTopicSelect" style="margin:4px 0 10px;" onchange="onCycleModalTopicPick()">
+        <option value="">-- Select topic or type custom below --</option>
+      </select>
+
+      <label class="stat-label">3. Edit / Write Topic Name</label>
+      <input type="text" id="cycleModalTopicInput" placeholder="Topic name..." style="margin:4px 0 12px;" />
+
+      <div class="row" style="justify-content:space-between;gap:8px;">
+        <button type="button" class="danger sm" id="cycleModalDeleteBtn" onclick="confirmCycleModalDelete()">🗑 Delete Topic</button>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="sec sm" onclick="closeModal('cycleTopicModal')">Cancel</button>
+          <button type="button" class="sm" onclick="confirmCycleModalSave()">💾 Save Topic</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const CYCLE_GK_OPTIONS = [
+        { key: 'Geography', label: 'Geography (भूगोल)' },
+        { key: 'History & Culture', label: 'History / Art & Culture (इतिहास एवं संस्कृति)' },
+        { key: 'Rajasthani Language', label: 'Rajasthani Language (राजस्थानी भाषा)' },
+        { key: 'General GK', label: 'General GK / Polity (सामान्य ज्ञान व राजनीति)' },
+        { key: 'Month 4 Core', label: 'Edu Scenario / RTE / Psychology / Pedagogy / IT' }
+      ];
+      const CYCLE_SCI_MATH_OPTIONS = [
+        { key: 'Maths', label: 'Mathematics (गणित)' },
+        { key: 'Science', label: 'Science (Bio → Phy → Chem)' }
+      ];
+
+      function isPedagogyOrPsychTopic(subject, topic) {
+        const s = String(subject || '').toLowerCase();
+        const t = String(topic || '').toLowerCase();
+        return (
+          s.includes('शिक्षण') || s.includes('मनोविज्ञान') || s.includes('psych') || s.includes('pedagogy') ||
+          t.includes('शिक्षण विधि') || t.includes('शिक्षण विधियाँ') || t.includes('शैक्षिक मनोविज्ञान') ||
+          t.includes('बाल विकास') || t.includes('वंशानुक्रम') || t.includes('व्यक्तित्व') ||
+          t.includes('बुद्धि') || t.includes('अधिगम') || t.includes('अभिप्रेरणा') || t.includes('समायोजन')
+        );
+      }
+
+      function isSmRevisionGroup(subject, topic) {
+        const s = String(subject || '').toLowerCase();
+        const t = String(topic || '').toLowerCase();
+        if (s.includes('exam umpire') || s.includes('ggd') || s.includes('gk') || s.includes('geography') || s.includes('history') || s.includes('polity') || s.includes('eco') || s.includes('rajasthani') || s.includes('सामान्य ज्ञान') || s.includes('भूगोल') || s.includes('इतिहास') || s.includes('राजस्थानी')) {
+          return false;
+        }
+        if (s === 'maths' || s === 'science') return true;
+        if (isPedagogyOrPsychTopic(subject, topic)) return true;
+        if (typeof MATHS_TOPIC_SET !== 'undefined' && MATHS_TOPIC_SET.has(cleanSingleTopicName(topic))) return true;
+        if (typeof SCIENCE_TOPIC_SET !== 'undefined' && SCIENCE_TOPIC_SET.has(cleanSingleTopicName(topic))) return true;
+        if (t.includes('biology:') || t.includes('physics:') || t.includes('chemistry:') || t.includes('percentage:') || t.includes('profit & loss:') || t.includes('mensuration') || t.includes('triangles:')) return true;
+        return false;
+      }
+
+      function ensureCycleConfig() {
+        if (!state.cyclePlanConfig || typeof state.cyclePlanConfig !== 'object') {
+          state.cyclePlanConfig = {
+            studyDaysBeforeRev: 7,
+            cycleWindowDays: 15,
+            startDate: state.startDate || getTodayLocalStr(),
+            daysPerTopic: 3,
+            gkSelected: ['Geography', 'History & Culture', 'General GK'],
+            smSelected: ['Maths', 'Science'],
+            includeCompleted: false,
+            enablePeriodicRev: true,
+            gkRevDays: 2,
+            smRevDays: 2,
+            revDoneTopics: {},
+            dayOverrides: {}
+          };
+        }
+        if (!state.cyclePlanConfig.studyDaysBeforeRev || state.cyclePlanConfig.studyDaysBeforeRev < 1) {
+          state.cyclePlanConfig.studyDaysBeforeRev = 7;
+        }
+        if (!state.cyclePlanConfig.cycleWindowDays || state.cyclePlanConfig.cycleWindowDays < 7) {
+          state.cyclePlanConfig.cycleWindowDays = 15;
+        }
+        if (!state.cyclePlanConfig.daysPerTopic || state.cyclePlanConfig.daysPerTopic < 1) {
+          state.cyclePlanConfig.daysPerTopic = 3;
+        }
+        if (typeof state.cyclePlanConfig.enablePeriodicRev !== 'boolean') {
+          state.cyclePlanConfig.enablePeriodicRev = true;
+        }
+        if (!state.cyclePlanConfig.gkRevDays || state.cyclePlanConfig.gkRevDays < 1) {
+          state.cyclePlanConfig.gkRevDays = 2;
+        }
+        if (!state.cyclePlanConfig.smRevDays || state.cyclePlanConfig.smRevDays < 1) {
+          state.cyclePlanConfig.smRevDays = 2;
+        }
+        if (!state.cyclePlanConfig.revDoneTopics || typeof state.cyclePlanConfig.revDoneTopics !== 'object') {
+          state.cyclePlanConfig.revDoneTopics = {};
+        }
+        if (!state.cyclePlanConfig.dayOverrides || typeof state.cyclePlanConfig.dayOverrides !== 'object') {
+          state.cyclePlanConfig.dayOverrides = {};
+        }
+        return state.cyclePlanConfig;
+      }
+
+      function getExtraSubjectsList() {
+        return Array.isArray(state.extraScheduleColumns) ? state.extraScheduleColumns : [];
+      }
+
+      function getSelectedCustomSubjects() {
+        const cfg = ensureCycleConfig();
+        const extraSet = new Set(getExtraSubjectsList());
+        return (cfg.gkSelected || []).filter(k => extraSet.has(k));
+      }
+
+      function getAllAvailableSubjectKeys() {
+        const base = [
+          'Geography', 'History & Culture', 'Rajasthani Language', 'General GK',
+          'Month 4 Core', 'Maths', 'Science',
+          'शिक्षण विधियाँ', 'Psychology'
+        ];
+        const extras = getExtraSubjectsList();
+        const seen = new Set();
+        const out = [];
+        [...base, ...extras].forEach(k => {
+          if (k && !seen.has(k)) { seen.add(k); out.push(k); }
+        });
+        return out;
+      }
+
+      function getTopicsForCycleKey(key) {
+        if (key === 'Maths') return MATHS_FLAT.map(x => ({ subject: 'Maths', topic: x.t, weight: x.w || '', group: 'sm' }));
+        if (key === 'Science') return SCIENCE_FLAT.map(x => ({ subject: 'Science', topic: x.t, weight: x.w || '', group: 'sm' }));
+        if (key === 'शिक्षण विधियाँ') {
+          const core = (GK_CATEGORIES[4] && GK_CATEGORIES[4].items) || [];
+          return core.filter(t => t.includes('शिक्षण विधियाँ')).map(t => ({ subject: 'शिक्षण विधियाँ', topic: t, weight: '', group: 'sm' }));
+        }
+        if (key === 'Psychology' || key === 'शैक्षिक मनोविज्ञान') {
+          const core = (GK_CATEGORIES[4] && GK_CATEGORIES[4].items) || [];
+          return core.filter(t => isPedagogyOrPsychTopic('Psychology', t)).map(t => ({ subject: key, topic: t, weight: '', group: 'sm' }));
+        }
+        const g = GK_CATEGORIES.find(c => c.cat.includes(key));
+        if (g) {
+          return g.items.map(t => ({
+            subject: key === 'Month 4 Core' ? 'Core/Pedagogy' : key,
+            topic: t,
+            weight: '',
+            group: isPedagogyOrPsychTopic(key, t) ? 'sm' : 'gk'
+          }));
+        }
+        if (getExtraSubjectsList().includes(key)) {
+          const items = getSyllabusItemsForSubject(key);
+          if (items && items.length) {
+            return items.map(t => ({ subject: key, topic: t, weight: '', group: isPedagogyOrPsychTopic(key, t) ? 'sm' : 'gk' }));
+          }
+          const customSet = new Set();
+          if (state.customExtraOverrides) {
+            Object.keys(state.customExtraOverrides).forEach(d => {
+              const val = state.customExtraOverrides[d] && state.customExtraOverrides[d][key];
+              if (val && String(val).trim()) customSet.add(String(val).trim());
+            });
+          }
+          return Array.from(customSet).map(t => ({ subject: key, topic: t, weight: '', group: isPedagogyOrPsychTopic(key, t) ? 'sm' : 'gk' }));
+        }
+        return [];
+      }
+
+      function getDayCellOverride(dateStr, colKey) {
+        const cfg = ensureCycleConfig();
+        if (cfg.dayOverrides && cfg.dayOverrides[dateStr] && Object.prototype.hasOwnProperty.call(cfg.dayOverrides[dateStr], colKey)) {
+          return cfg.dayOverrides[dateStr][colKey];
+        }
+        return undefined;
+      }
+
+      window._cycleModalCtx = null;
+
+      window.openCycleTopicModal = function (dateStr, colKey, currentSubject, currentTopic) {
+        window._cycleModalCtx = { dateStr, colKey };
+        const colLabel = colKey === 'gk' ? 'GK / Core' : (colKey === 'sm' ? 'Maths / Science' : colKey);
+        document.getElementById('cycleModalDate').textContent = dateStr;
+        document.getElementById('cycleModalCol').textContent = colLabel;
+        document.getElementById('cycleModalTitle').textContent = currentTopic ? '✏️ Edit / Delete Topic' : '➕ Select Subject & Add Topic';
+
+        const subjSel = document.getElementById('cycleModalSubjectSelect');
+        const allSubjs = getAllAvailableSubjectKeys();
+        subjSel.innerHTML = allSubjs.map(k => `<option value="${escapeAttr(k)}">${k}</option>`).join('');
+
+        if (currentSubject && allSubjs.includes(currentSubject)) subjSel.value = currentSubject;
+        else if (colKey !== 'gk' && colKey !== 'sm' && allSubjs.includes(colKey)) subjSel.value = colKey;
+        else if (colKey === 'gk') subjSel.value = 'Geography';
+        else subjSel.value = 'Maths';
+
+        window.onCycleModalSubjectChange();
+        document.getElementById('cycleModalTopicInput').value = currentTopic || '';
+        document.getElementById('cycleModalDeleteBtn').style.display = currentTopic ? 'inline-flex' : 'none';
+        showModalBox('cycleTopicModal');
+      };
+
+      window.onCycleModalSubjectChange = function () {
+        const subj = document.getElementById('cycleModalSubjectSelect').value;
+        const topicSel = document.getElementById('cycleModalTopicSelect');
+        const items = getTopicsForCycleKey(subj);
+        topicSel.innerHTML = `<option value="">-- Select topic from ${subj} --</option>` +
+          items.map(it => `<option value="${escapeAttr(it.topic)}">${it.topic}</option>`).join('');
+      };
+
+      window.onCycleModalTopicPick = function () {
+        const val = document.getElementById('cycleModalTopicSelect').value;
+        if (val) document.getElementById('cycleModalTopicInput').value = val;
+      };
+
+      window.confirmCycleModalSave = function () {
+        const ctx = window._cycleModalCtx;
+        if (!ctx) return;
+        const subj = document.getElementById('cycleModalSubjectSelect').value;
+        const topic = (document.getElementById('cycleModalTopicInput').value || '').trim();
+        if (!topic) { alert('Kripya topic select karein ya naam likhein.'); return; }
+        const cfg = ensureCycleConfig();
+        if (!cfg.dayOverrides[ctx.dateStr]) cfg.dayOverrides[ctx.dateStr] = {};
+        cfg.dayOverrides[ctx.dateStr][ctx.colKey] = { subject: subj, topic };
+        save();
+        closeModal('cycleTopicModal');
+        renderCyclePlanTab(false);
+      };
+
+      window.confirmCycleModalDelete = function () {
+        const ctx = window._cycleModalCtx;
+        if (!ctx) return;
+        if (!confirm(`${ctx.dateStr} ka topic delete karein?`)) return;
+        const cfg = ensureCycleConfig();
+        if (!cfg.dayOverrides[ctx.dateStr]) cfg.dayOverrides[ctx.dateStr] = {};
+        cfg.dayOverrides[ctx.dateStr][ctx.colKey] = '';
+        save();
+        closeModal('cycleTopicModal');
+        renderCyclePlanTab(false);
+      };
+
+      window.deleteCycleDayTopic = function (dateStr, colKey) {
+        if (!confirm(`${dateStr} ka topic is din se hatana (delete) hai?`)) return;
+        const cfg = ensureCycleConfig();
+        if (!cfg.dayOverrides[dateStr]) cfg.dayOverrides[dateStr] = {};
+        cfg.dayOverrides[dateStr][colKey] = '';
+        save();
+        renderCyclePlanTab(false);
+      };
+
+      window.resetCycleDayTopic = function (dateStr, colKey) {
+        const cfg = ensureCycleConfig();
+        if (cfg.dayOverrides && cfg.dayOverrides[dateStr]) {
+          delete cfg.dayOverrides[dateStr][colKey];
+          if (!Object.keys(cfg.dayOverrides[dateStr]).length) delete cfg.dayOverrides[dateStr];
+          save();
+          renderCyclePlanTab(false);
+        }
+      };
+
+      // Mark a topic as revised in current revision cycle -> automatically moves to next revision cycle queue
+      window.toggleCycleRevDone = function (cleanTopic, revCycleNum) {
+        const cfg = ensureCycleConfig();
+        const key = `${cleanTopic}__rc${revCycleNum}`;
+        if (cfg.revDoneTopics[key]) {
+          delete cfg.revDoneTopics[key];
+          state.revisionCounts[cleanTopic] = Math.max(0, (state.revisionCounts[cleanTopic] || 1) - 1);
+        } else {
+          cfg.revDoneTopics[key] = revCycleNum;
+          state.revisionCounts[cleanTopic] = (state.revisionCounts[cleanTopic] || 0) + 1;
+        }
+        save();
+        renderCyclePlanTab(false);
+      };
+
+      function buildCycleSchedule() {
+        const cfg = ensureCycleConfig();
+        const studyDaysBeforeRev = Math.max(1, parseInt(cfg.studyDaysBeforeRev, 10) || 7);
+        const cycleWindowDays = Math.max(studyDaysBeforeRev, parseInt(cfg.cycleWindowDays, 10) || 15);
+        const daysPerTopic = Math.max(1, parseInt(cfg.daysPerTopic, 10) || 3);
+        const startDate = cfg.startDate || state.startDate || getTodayLocalStr();
+        const includeCompleted = !!cfg.includeCompleted;
+        const enablePeriodicRev = !!cfg.enablePeriodicRev;
+        const gkRevDays = Math.max(1, parseInt(cfg.gkRevDays, 10) || 2);
+        const smRevDays = Math.max(1, parseInt(cfg.smRevDays, 10) || 2);
+
+        const allCompletedRaw = getAllCompletedTopics(null, true);
+        const completedSet = new Set(allCompletedRaw.map(c => cleanSingleTopicName(c.topic)));
+
+        const oldCompletedGk = [];
+        const oldCompletedSm = [];
+        allCompletedRaw.forEach(c => {
+          const item = { subject: c.subject || 'GK/Core', topic: c.topic, weight: '', isOldCompleted: true, doneDate: c.date };
+          if (isSmRevisionGroup(c.subject, c.topic)) oldCompletedSm.push(item);
+          else oldCompletedGk.push(item);
+        });
+
+        const selectedCustomCols = getSelectedCustomSubjects();
+        const extraSet = new Set(selectedCustomCols);
+
+        const gkQueue = [];
+        (cfg.gkSelected || []).forEach(k => {
+          if (extraSet.has(k)) return;
+          getTopicsForCycleKey(k).forEach(it => {
+            if (includeCompleted || !completedSet.has(cleanSingleTopicName(it.topic))) gkQueue.push(it);
+          });
+        });
+
+        const smQueue = [];
+        (cfg.smSelected || []).forEach(k => {
+          getTopicsForCycleKey(k).forEach(it => {
+            if (includeCompleted || !completedSet.has(cleanSingleTopicName(it.topic))) smQueue.push(it);
+          });
+        });
+
+        const customQueues = {};
+        selectedCustomCols.forEach(k => {
+          const q = [];
+          getTopicsForCycleKey(k).forEach(it => {
+            if (includeCompleted || !completedSet.has(cleanSingleTopicName(it.topic))) q.push(it);
+          });
+          customQueues[k] = q;
+        });
+
+        const days = [], blocks = [];
+        const seenGkInPool = new Set(oldCompletedGk.map(x => cleanSingleTopicName(x.topic)));
+        const seenSmInPool = new Set(oldCompletedSm.map(x => cleanSingleTopicName(x.topic)));
+        // Active revision queues (completed topics waiting for revision)
+        const revPoolGk = [...oldCompletedGk];
+        const revPoolSm = [...oldCompletedSm];
+        // Topics revised in current revision cycle -> queued for NEXT revision cycle
+        const nextCycleRevGk = [];
+        const nextCycleRevSm = [];
+
+        let gkIdx = 0, gkDayProgress = 0;
+        let smIdx = 0, smDayProgress = 0;
+        let dayOffset = 0, studyBlockNum = 0, totalRevDays = 0, totalRevBlocks = 0;
+        let revCycleCounter = 0;
+        const maxDays = 1400;
+
+        function addToRevPool(it) {
+          const clean = cleanSingleTopicName(it.topic);
+          if (isSmRevisionGroup(it.subject, it.topic)) {
+            if (!seenSmInPool.has(clean)) { seenSmInPool.add(clean); revPoolSm.push(it); }
+          } else {
+            if (!seenGkInPool.has(clean)) { seenGkInPool.add(clean); revPoolGk.push(it); }
+          }
+        }
+
+        function pushRevisionBlock(isFinalRev) {
+          if (!enablePeriodicRev || dayOffset >= maxDays) return;
+          revCycleCounter++;
+          const rcNum = revCycleCounter;
+          totalRevBlocks++;
+          const blockStart = addDays(startDate, dayOffset);
+          const blockNumLabel = `R${totalRevBlocks}`;
+          let addedDays = 0, revTopicCount = 0;
+
+          // Part A: GK / Exam Umpire / GGD / Custom Revision Days (gkRevDays)
+          const gkChunk = Math.max(1, Math.ceil((revPoolGk.length || 1) / gkRevDays));
+          for (let gd = 0; gd < gkRevDays && dayOffset < maxDays; gd++) {
+            const dStr = addDays(startDate, dayOffset);
+            const slice = revPoolGk.slice(gd * gkChunk, (gd + 1) * gkChunk);
+            const activeSlice = slice.length ? slice : revPoolGk.slice(0, 6);
+            const pendingInSlice = activeSlice.filter(t => !cfg.revDoneTopics[`${cleanSingleTopicName(t.topic)}__rc${rcNum}`]);
+            const showList = pendingInSlice.length ? pendingInSlice : activeSlice;
+
+            // Move any completed-in-revision topics to nextCycleRevGk
+            activeSlice.forEach(t => {
+              const cName = cleanSingleTopicName(t.topic);
+              if (cfg.revDoneTopics[`${cName}__rc${rcNum}`] && !nextCycleRevGk.some(x => cleanSingleTopicName(x.topic) === cName)) {
+                nextCycleRevGk.push(Object.assign({}, t, { queuedForNextCycle: true }));
+              }
+            });
+
+            revTopicCount += showList.length;
+            days.push({
+              dayNum: dayOffset + 1, date: dStr, blockNum: blockNumLabel,
+              blockType: `Revision Day ${gd + 1}/${gkRevDays}: GK / Custom Subjects`,
+              isRevision: true, revSide: 'gk', revCycleNum: rcNum,
+              topics: showList.length ? showList : [{ subject: 'GK Revision', topic: 'Is cycle me koi completed GK / Custom topic nahi hai.', weight: '' }]
+            });
+            dayOffset++; totalRevDays++; addedDays++;
+          }
+
+          // Part B: Maths / Science / Pedagogy / Teaching Methods Revision Days (smRevDays)
+          const smChunk = Math.max(1, Math.ceil((revPoolSm.length || 1) / smRevDays));
+          for (let sd = 0; sd < smRevDays && dayOffset < maxDays; sd++) {
+            const dStr = addDays(startDate, dayOffset);
+            const slice = revPoolSm.slice(sd * smChunk, (sd + 1) * smChunk);
+            const activeSlice = slice.length ? slice : revPoolSm.slice(0, 6);
+            const pendingInSlice = activeSlice.filter(t => !cfg.revDoneTopics[`${cleanSingleTopicName(t.topic)}__rc${rcNum}`]);
+            const showList = pendingInSlice.length ? pendingInSlice : activeSlice;
+
+            activeSlice.forEach(t => {
+              const cName = cleanSingleTopicName(t.topic);
+              if (cfg.revDoneTopics[`${cName}__rc${rcNum}`] && !nextCycleRevSm.some(x => cleanSingleTopicName(x.topic) === cName)) {
+                nextCycleRevSm.push(Object.assign({}, t, { queuedForNextCycle: true }));
+              }
+            });
+
+            revTopicCount += showList.length;
+            days.push({
+              dayNum: dayOffset + 1, date: dStr, blockNum: blockNumLabel,
+              blockType: `Revision Day ${sd + 1}/${smRevDays}: Maths / Science / Pedagogy`,
+              isRevision: true, revSide: 'sm', revCycleNum: rcNum,
+              topics: showList.length ? showList : [{ subject: 'Maths/Sci Revision', topic: 'Is cycle me koi completed Maths / Science / Pedagogy topic nahi hai.', weight: '' }]
+            });
+            dayOffset++; totalRevDays++; addedDays++;
+          }
+
+          // Rotate revised topics into the next revision cycle queue
+          if (nextCycleRevGk.length) {
+            nextCycleRevGk.forEach(t => {
+              const cName = cleanSingleTopicName(t.topic);
+              if (!revPoolGk.some(x => cleanSingleTopicName(x.topic) === cName)) revPoolGk.push(t);
+            });
+            nextCycleRevGk.length = 0;
+          }
+          if (nextCycleRevSm.length) {
+            nextCycleRevSm.forEach(t => {
+              const cName = cleanSingleTopicName(t.topic);
+              if (!revPoolSm.some(x => cleanSingleTopicName(x.topic) === cName)) revPoolSm.push(t);
+            });
+            nextCycleRevSm.length = 0;
+          }
+
+          blocks.push({
+            blockNum: blockNumLabel,
+            blockType: isFinalRev ? `Final Revision (${gkRevDays + smRevDays}d)` : `7-Day Cycle Revision (${gkRevDays}d GK + ${smRevDays}d Maths/Sci)`,
+            isRevision: true, startDate: blockStart, endDate: addDays(startDate, dayOffset - 1),
+            dayCount: addedDays, topicCount: revTopicCount
+          });
+        }
+
+        // Every 7 days of study -> Revision Block (inside 15-day window: 7d GK + 7d/8d Sci/Maths with revision every 7 days)
+        let studyDaysSinceRev = 0;
+        while ((gkIdx < gkQueue.length || smIdx < smQueue.length) && dayOffset < maxDays) {
+          studyBlockNum++;
+          let useGk = (studyBlockNum % 2 === 1);
+          if (useGk && gkIdx >= gkQueue.length) useGk = false;
+          if (!useGk && smIdx >= smQueue.length) useGk = true;
+
+          const blockType = useGk ? 'GK / Core Cycle' : 'Science / Maths Cycle';
+          const blockStart = addDays(startDate, dayOffset);
+          let blockDaysAdded = 0;
+          const uniqueTopicsInBlock = new Set();
+
+          for (let d = 0; d < cycleWindowDays && dayOffset < maxDays; d++) {
+            const curQueue = useGk ? gkQueue : smQueue;
+            let curIdx = useGk ? gkIdx : smIdx;
+            let curProg = useGk ? gkDayProgress : smDayProgress;
+            if (curIdx >= curQueue.length) break;
+
+            const topicObj = curQueue[curIdx];
+            curProg++;
+            const dStr = addDays(startDate, dayOffset);
+
+            const customDayTopics = {};
+            selectedCustomCols.forEach(ck => {
+              const q = customQueues[ck] || [];
+              if (q.length) {
+                const cTopicObj = q[Math.floor(dayOffset / daysPerTopic) % q.length];
+                customDayTopics[ck] = cTopicObj;
+                if (completedSet.has(cleanSingleTopicName(cTopicObj.topic))) addToRevPool(cTopicObj);
+              }
+            });
+
+            days.push({
+              dayNum: dayOffset + 1, date: dStr, blockNum: `C${studyBlockNum}`,
+              blockType, isRevision: false, side: useGk ? 'gk' : 'sm',
+              topicDay: curProg, topicTotalDays: daysPerTopic,
+              topics: [topicObj],
+              customDayTopics
+            });
+
+            uniqueTopicsInBlock.add(cleanSingleTopicName(topicObj.topic));
+            if (completedSet.has(cleanSingleTopicName(topicObj.topic))) addToRevPool(topicObj);
+
+            if (curProg >= daysPerTopic) { curIdx++; curProg = 0; }
+            if (useGk) { gkIdx = curIdx; gkDayProgress = curProg; }
+            else { smIdx = curIdx; smDayProgress = curProg; }
+
+            dayOffset++; blockDaysAdded++; studyDaysSinceRev++;
+
+            // Trigger revision after every N study days (default 7 days)
+            if (enablePeriodicRev && studyDaysSinceRev >= studyDaysBeforeRev && (gkIdx < gkQueue.length || smIdx < smQueue.length)) {
+              studyDaysSinceRev = 0;
+              pushRevisionBlock(false);
+            }
+          }
+
+          if (blockDaysAdded > 0) {
+            blocks.push({
+              blockNum: `C${studyBlockNum}`, blockType, isRevision: false,
+              startDate: blockStart, endDate: addDays(startDate, dayOffset - 1),
+              dayCount: blockDaysAdded, topicCount: uniqueTopicsInBlock.size
+            });
+          }
+        }
+
+        if (enablePeriodicRev && (revPoolGk.length > 0 || revPoolSm.length > 0)) {
+          pushRevisionBlock(true);
+        }
+
+        const totalTopics = gkQueue.length + smQueue.length + selectedCustomCols.reduce((s, ck) => s + (customQueues[ck] || []).length, 0);
+        const totalDays = days.length;
+        return {
+          startDate, endDate: totalDays ? days[totalDays - 1].date : startDate,
+          totalDays, studyDays: totalDays - totalRevDays, totalRevDays, totalRevBlocks,
+          studyBlockCount: studyBlockNum, totalTopics, gkRemaining: gkQueue.length, smRemaining: smQueue.length,
+          selectedCustomCols, oldCompletedCount: allCompletedRaw.length,
+          studyDaysBeforeRev, cycleWindowDays, daysPerTopic, enablePeriodicRev, gkRevDays, smRevDays, blocks, days
+        };
+      }
+
+      function buildEtaHtml(sched) {
+        if (!sched.totalTopics && !sched.oldCompletedCount) {
+          return `<strong>🎉 Koi pending topic nahi bacha!</strong>`;
+        }
+        return `
+          <div class="row" style="gap:10px;">
+            <div>
+              <div style="font-size:0.78rem;font-weight:700;color:var(--primary);">📅 Estimated Syllabus Completion Date (Every ${sched.studyDaysBeforeRev}d Study → Revision: ${sched.gkRevDays}d GK + ${sched.smRevDays}d Maths/Sci)</div>
+              <div style="font-size:1.35rem;font-weight:900;margin-top:2px;">${sched.endDate}</div>
+              <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">
+                Start: <strong>${sched.startDate}</strong> • Total: <strong>${sched.totalDays} Days</strong> (~${(sched.totalDays / 30).toFixed(1)} months) • Study: <strong>${sched.studyDays}d</strong> + Revision: <strong>${sched.totalRevDays}d</strong> (${sched.totalRevBlocks} Rev Blocks)
+              </div>
+            </div>
+            <div style="text-align:right;font-size:0.8rem;">
+              <div><strong>GK / Core:</strong> ${sched.gkRemaining} topics</div>
+              <div><strong>Maths / Science:</strong> ${sched.smRemaining} topics</div>
+              <div><strong>Custom Columns:</strong> ${sched.selectedCustomCols.length}</div>
+              <div><strong>Old Completed in Rev:</strong> ${sched.oldCompletedCount} topics</div>
+            </div>
+          </div>`;
+      }
+
+      function renderEditableCell(d, colKey, defaultTopicObj, defaultSlotKey) {
+        const ov = getDayCellOverride(d.date, colKey);
+        const isDeleted = (ov === '');
+        const isEditedObj = (ov && typeof ov === 'object' && ov.topic);
+        const isEditedStr = (typeof ov === 'string' && ov !== '');
+        const isEdited = isEditedObj || isEditedStr;
+
+        const topicText = isEditedObj ? ov.topic : (isEditedStr ? ov : (defaultTopicObj ? defaultTopicObj.topic : ''));
+        const subjLabel = isEditedObj ? ov.subject : (defaultTopicObj ? defaultTopicObj.subject : (colKey === 'gk' ? 'GK/Core' : (colKey === 'sm' ? 'Maths/Sci' : colKey)));
+        const dayTagHtml = (!isEdited && !isDeleted && d.topicDay && colKey === d.side)
+          ? `<span class="cycle-day-tag">Day ${d.topicDay}/${d.topicTotalDays}</span>` : '';
+        const weightHtml = (!isEdited && defaultTopicObj && defaultTopicObj.weight) ? weightageBadge(defaultTopicObj.weight) : '';
+
+        if (!topicText && !isDeleted) {
+          return `<div class="cycle-empty-cell">—</div>
+            <div class="cycle-cell-actions">
+              <button type="button" class="sec sm" onclick="openCycleTopicModal('${d.date}', '${escapeAttr(colKey)}', '', '')">➕ Add Subject & Topic</button>
+            </div>`;
+        }
+        if (isDeleted) {
+          return `<div class="cycle-empty-cell">Deleted for this day</div>
+            <div class="cycle-cell-actions">
+              <button type="button" class="sec sm" onclick="openCycleTopicModal('${d.date}', '${escapeAttr(colKey)}', '', '')">➕ Add Topic</button>
+              <button type="button" class="sec sm" onclick="resetCycleDayTopic('${d.date}', '${escapeAttr(colKey)}')">↺ Restore</button>
+            </div>`;
+        }
+        const clean = cleanSingleTopicName(topicText);
+        const done = isSingleTopicCompleted(clean);
+        const slotKeyForDone = isSmRevisionGroup(subjLabel, topicText) ? 'eve' : 'gk';
+        return `
+          <label style="display:flex;align-items:flex-start;gap:6px;cursor:pointer;margin-bottom:2px;">
+            <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleSingleTopicDone('${d.date}', '${slotKeyForDone}', '${escapeAttr(clean)}'); renderCyclePlanTab(false);" style="margin-top:3px;" />
+            <span style="${done ? 'text-decoration:line-through;opacity:0.75;' : ''}">
+              ${done ? '✅ ' : ''}<strong>[${subjLabel}]</strong> ${topicText} ${dayTagHtml} ${weightHtml}
+              ${isEdited ? '<span class="badge b-success" style="margin-left:4px;">Custom</span>' : ''}
+            </span>
+          </label>
+          <div class="cycle-cell-actions">
+            <button type="button" class="sec sm" onclick="openCycleTopicModal('${d.date}', '${escapeAttr(colKey)}', '${escapeAttr(subjLabel)}', '${escapeAttr(topicText)}')">✏️ Edit</button>
+            <button type="button" class="sec sm" style="color:var(--danger);" onclick="deleteCycleDayTopic('${d.date}', '${escapeAttr(colKey)}')">🗑 Delete</button>
+            ${isEdited ? `<button type="button" class="sec sm" onclick="resetCycleDayTopic('${d.date}', '${escapeAttr(colKey)}')">↺</button>` : ''}
+          </div>`;
+      }
+
+      window.resetCyclePlanEdits = function () {
+        if (!confirm('15-Day Cycle Plan ke saare edited/deleted topics aur custom changes reset karein? (Aapka main app data, timers, aur 180-Day Schedule bilkul safe rahega.)')) return;
+        const cfg = ensureCycleConfig();
+        cfg.dayOverrides = {};
+        cfg.revDoneTopics = {};
+        save();
+        renderCyclePlanTab(false);
+        if (typeof showToast === 'function') showToast('15-Day Cycle Plan ke saare edits reset ho gaye.');
+      };
+
+      window.saveCyclePlanSettings = function () {
+        const cfg = ensureCycleConfig();
+        const sdEvery = document.getElementById('cycleStudyDaysBeforeRev');
+        const sdEl = document.getElementById('cycleStartDate');
+        const dpEl = document.getElementById('cycleDaysPerTopic');
+        const incEl = document.getElementById('cycleIncludeCompleted');
+        const prChk = document.getElementById('cycleEnablePeriodicRev');
+        const gkRevEl = document.getElementById('cycleGkRevDays');
+        const smRevEl = document.getElementById('cycleSmRevDays');
+        if (sdEvery) cfg.studyDaysBeforeRev = Math.max(1, parseInt(sdEvery.value, 10) || 7);
+        if (sdEl && sdEl.value) cfg.startDate = sdEl.value;
+        if (dpEl) cfg.daysPerTopic = Math.max(1, parseInt(dpEl.value, 10) || 3);
+        if (incEl) cfg.includeCompleted = !!incEl.checked;
+        if (prChk) cfg.enablePeriodicRev = !!prChk.checked;
+        if (gkRevEl) cfg.gkRevDays = Math.max(1, parseInt(gkRevEl.value, 10) || 2);
+        if (smRevEl) cfg.smRevDays = Math.max(1, parseInt(smRevEl.value, 10) || 2);
+        cfg.gkSelected = Array.from(document.querySelectorAll('.cycle-gk-chk:checked')).map(el => el.value);
+        cfg.smSelected = Array.from(document.querySelectorAll('.cycle-sm-chk:checked')).map(el => el.value);
+        save();
+        renderCyclePlanTab(false);
+      };
+
+      window.calculateCycleEtaClick = function () {
+        window.saveCyclePlanSettings();
+        const sched = buildCycleSchedule();
+        const etaEl = document.getElementById('cycleEtaResultBox');
+        if (!etaEl) return;
+        etaEl.style.display = 'block';
+        etaEl.innerHTML = buildEtaHtml(sched);
+      };
+
+      window.renderCyclePlanTab = function (autoShowEta = false) {
+        const panel = document.getElementById('panel-cycle');
+        if (!panel) return;
+        const cfg = ensureCycleConfig();
+        const sched = buildCycleSchedule();
+
+        const extraOpts = getExtraSubjectsList().map(k => ({ key: k, label: `Custom: ${k}` }));
+        const allGkOptions = [...CYCLE_GK_OPTIONS, ...extraOpts];
+
+        const gkChecksHtml = allGkOptions.map(o => `<label class="cycle-check-pill"><input type="checkbox" class="cycle-gk-chk" value="${escapeAttr(o.key)}" ${cfg.gkSelected.includes(o.key) ? 'checked' : ''} onchange="saveCyclePlanSettings()" /><span>${o.label}</span></label>`).join('');
+        const smChecksHtml = CYCLE_SCI_MATH_OPTIONS.map(o => `<label class="cycle-check-pill"><input type="checkbox" class="cycle-sm-chk" value="${escapeAttr(o.key)}" ${cfg.smSelected.includes(o.key) ? 'checked' : ''} onchange="saveCyclePlanSettings()" /><span>${o.label}</span></label>`).join('');
+
+        const blocksHtml = sched.blocks.map(b => `
+          <div class="cycle-block-card ${b.isRevision ? 'rev-block' : ''}">
+            <div class="row">
+              <div>
+                <strong style="font-size:0.9rem;">${b.isRevision ? '🔁 ' : ''}${b.blockNum}: ${b.blockType}</strong>
+                <span class="badge ${b.isRevision ? 'b-success' : (b.blockType.includes('GK') ? 'b-warn' : 'b-primary')}" style="margin-left:6px;">${b.dayCount} Days</span>
+              </div>
+              <span style="font-size:0.8rem;font-weight:700;">${b.startDate} → ${b.endDate}</span>
+            </div>
+            <div style="font-size:0.76rem;color:var(--muted);margin-top:4px;">${b.isRevision ? 'Revision Topics Count' : 'Unique Topics Covered'}: <strong>${b.topicCount}</strong></div>
+          </div>`).join('');
+
+        const customCols = sched.selectedCustomCols || [];
+        const customThHtml = customCols.map(ck => `<th>➕ ${ck}</th>`).join('');
+        const totalCols = 4 + customCols.length;
+
+        const tableRowsHtml = sched.days.map(d => {
+          const isRev = !!d.isRevision;
+          if (isRev) {
+            const rcNum = d.revCycleNum || 1;
+            const topicsHtml = d.topics.map(t => {
+              if (t.subject === 'Revision') return `<div style="font-style:italic;color:var(--muted);">🔁 ${t.topic}</div>`;
+              const clean = cleanSingleTopicName(t.topic);
+              const revDone = !!cfg.revDoneTopics[`${clean}__rc${rcNum}`];
+              const oldTag = t.isOldCompleted ? `<span class="badge b-warn" style="margin-left:4px;">Completed</span>` : '';
+              return `<label style="display:flex;align-items:flex-start;gap:6px;cursor:pointer;margin-bottom:4px;"><input type="checkbox" ${revDone ? 'checked' : ''} onchange="toggleCycleRevDone('${escapeAttr(clean)}', ${rcNum})" style="margin-top:3px;" /><span style="${revDone ? 'text-decoration:line-through;opacity:0.7;' : ''}">🔁 <strong>[${t.subject}]</strong> ${t.topic}${oldTag} ${revDone ? '<span class="badge b-success">→ Next Rev Cycle</span>' : ''}</span></label>`;
+            }).join('');
+            const badgeTxt = `${d.blockNum} • ${d.revSide === 'gk' ? 'Rev: GK + Custom' : 'Rev: Maths/Sci + Pedagogy/Psych'}`;
+            return `<tr style="background:var(--success-soft);"><td><strong>D${d.dayNum}</strong><br><small style="color:var(--muted);">${d.date}</small></td><td><span class="badge b-success">${badgeTxt}</span></td><td colspan="${2 + customCols.length}">${topicsHtml}</td></tr>`;
+          }
+
+          const isGk = d.side === 'gk';
+          const gkTopicObj = isGk ? d.topics[0] : null;
+          const smTopicObj = !isGk ? d.topics[0] : null;
+          const gkCellHtml = renderEditableCell(d, 'gk', gkTopicObj, 'gk');
+          const smCellHtml = renderEditableCell(d, 'sm', smTopicObj, 'eve');
+          const customCellsHtml = customCols.map(ck => {
+            const cObj = d.customDayTopics ? d.customDayTopics[ck] : null;
+            return `<td>${renderEditableCell(d, ck, cObj, 'gk')}</td>`;
+          }).join('');
+
+          return `
+            <tr>
+              <td><strong>D${d.dayNum}</strong><br><small style="color:var(--muted);">${d.date}</small></td>
+              <td><span class="badge ${isGk ? 'b-warn' : 'b-primary'}">${d.blockNum} • ${isGk ? 'GK Cycle' : 'Sci/Maths Cycle'}</span></td>
+              <td>${gkCellHtml}</td>
+              <td>${smCellHtml}</td>
+              ${customCellsHtml}
+            </tr>`;
+        }).join('');
+
+        panel.innerHTML = `
+          <div class="card">
+            <div class="row" style="margin-bottom:8px;">
+              <div>
+                <h3 style="margin:0;">🔄 15-Day Cycle (Every 7-Day Study → Split Revision)</h3>
+                <p style="margin:2px 0 0;font-size:0.78rem;color:var(--muted);">
+                  Har <strong>${cfg.studyDaysBeforeRev} din</strong> study ke baad revision aayega. Revision me <strong>GK / Custom</strong> ke liye <strong>${cfg.gkRevDays} din</strong> aur <strong>Maths / Science / Pedagogy / Psychology</strong> ke liye <strong>${cfg.smRevDays} din</strong> select kar sakte hain. Revision tick karte hi topic agle revision cycle me rotate ho jata hai.
+                </p>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><button class="sm" onclick="calculateCycleEtaClick()">📅 Syllabus Kab Complete Hoga?</button><button type="button" class="sec sm" onclick="resetCyclePlanEdits()" title="Saare topic edits/deletes reset karein">↺ Reset</button></div>
+            </div>
+            <div class="grid-3" style="margin-top:10px;">
+              <div><label class="stat-label">Study Days Before Revision (default 7)</label><input type="number" id="cycleStudyDaysBeforeRev" min="1" max="30" value="${cfg.studyDaysBeforeRev}" onchange="saveCyclePlanSettings()" style="margin-top:4px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;width:100%;font-weight:700;" /></div>
+              <div><label class="stat-label">Cycle Start Date</label><input type="date" id="cycleStartDate" value="${cfg.startDate}" onchange="saveCyclePlanSettings()" style="margin-top:4px;" /></div>
+              <div><label class="stat-label">Min Days per Topic (default 3)</label><input type="number" id="cycleDaysPerTopic" min="1" max="10" value="${cfg.daysPerTopic}" onchange="saveCyclePlanSettings()" style="margin-top:4px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;width:100%;font-weight:700;" /></div>
+            </div>
+            <div style="margin-top:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);">
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.84rem;font-weight:700;cursor:pointer;margin-bottom:6px;"><input type="checkbox" id="cycleEnablePeriodicRev" ${cfg.enablePeriodicRev ? 'checked' : ''} onchange="saveCyclePlanSettings()" /> 🔁 Every 7-Day Study → Revision Block (Auto-Rotate to Next Cycle)</label>
+              <div class="grid-2" style="gap:10px;">
+                <div><label class="stat-label">GK / Custom Revision Days (kitne din me revise ho)</label><input type="number" id="cycleGkRevDays" min="1" max="15" value="${cfg.gkRevDays}" onchange="saveCyclePlanSettings()" style="margin-top:4px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 9px;width:100%;font-weight:700;" /></div>
+                <div><label class="stat-label">Maths / Science / Pedagogy / Psych Revision Days</label><input type="number" id="cycleSmRevDays" min="1" max="15" value="${cfg.smRevDays}" onchange="saveCyclePlanSettings()" style="margin-top:4px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 9px;width:100%;font-weight:700;" /></div>
+              </div>
+            </div>
+            <div style="margin-top:12px;"><div class="stat-label">1. Select GK / Core / Custom Subjects</div><div class="cycle-chip-row">${gkChecksHtml}</div></div>
+            <div style="margin-top:12px;"><div class="stat-label">2. Select Science / Maths Subjects</div><div class="cycle-chip-row">${smChecksHtml}</div></div>
+            <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;font-weight:600;cursor:pointer;"><input type="checkbox" id="cycleIncludeCompleted" ${cfg.includeCompleted ? 'checked' : ''} onchange="saveCyclePlanSettings()" /> Include already completed topics in new study queue</label>
+              <button class="sm" onclick="calculateCycleEtaClick()">🧮 Check Completion Date</button>
+            </div>
+            <div id="cycleEtaResultBox" class="cycle-eta-box" style="display:${autoShowEta ? 'block' : 'none'};">${autoShowEta ? buildEtaHtml(sched) : ''}</div>
+          </div>
+          <div class="card">
+            <div onclick="var el=document.getElementById('cycleBlocksSummaryBody'); var ar=document.getElementById('cycleBlocksArrow'); if(el){ var open=el.style.display!=='none'; el.style.display=open?'none':'block'; if(ar) ar.textContent=open?'▼':'▲'; window._cycleBlocksOpen=!open; }" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none;gap:8px;">
+              <h4 style="margin:0;">📊 Cycle & Revision Blocks Summary (${sched.studyBlockCount} Study + ${sched.totalRevBlocks} Revision Blocks)</h4>
+              <span id="cycleBlocksArrow" class="badge b-primary" style="font-size:0.78rem;">${window._cycleBlocksOpen ? '▲' : '▼'}</span>
+            </div>
+            <div id="cycleBlocksSummaryBody" style="display:${window._cycleBlocksOpen ? 'block' : 'none'};margin-top:10px;">
+              ${blocksHtml || '<p style="font-size:0.82rem;color:var(--muted);margin:0;">Upar kam se kam ek subject select karein.</p>'}
+            </div>
+          </div>
+          <div class="card" style="overflow-x:auto;padding:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:90px;">Day / Date</th>
+                  <th style="width:140px;">Cycle Block</th>
+                  <th>🏛 GK / Core</th>
+                  <th>📐 Maths / 🔬 Science</th>
+                  ${customThHtml}
+                </tr>
+              </thead>
+              <tbody>${tableRowsHtml || `<tr><td colspan="${totalCols}" style="text-align:center;color:var(--muted);padding:16px;">No pending topics for selected subjects.</td></tr>`}</tbody>
+            </table>
+          </div>
+        `;
+      };
+    })();
+  </script>
 
 </body>
 </html>
