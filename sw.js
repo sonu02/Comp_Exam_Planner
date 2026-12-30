@@ -1,4 +1,4 @@
-const CACHE_NAME = 'reet-planner-v55-pwa';
+const CACHE_NAME = 'reet-planner-v56-pwa';
 const ASSETS = [
   './',
   './index.html',
@@ -41,14 +41,41 @@ self.addEventListener('fetch', (e) => {
   );
 });
 
+self.addEventListener('message', (e) => {
+  if (e.data && e.data.type === 'SHOW_TODAY_TARGET_DRAWER') {
+    const payload = e.data.payload || {};
+    e.waitUntil(
+      self.registration.showNotification(payload.title || "Today's Target • REET Planner", {
+        body: payload.body || 'Aaj ke topics complete karein.',
+        icon: './icon-192.png',
+        badge: './icon-192.png',
+        tag: 'reet-daily-target',
+        renotify: true,
+        requireInteraction: true,
+        vibrate: [250, 120, 250],
+        data: { url: './index.html', dateStr: payload.dateStr || '' },
+        actions: [
+          { action: 'open-app', title: 'Open Target' },
+          { action: 'dismiss', title: 'Baad Mein' }
+        ]
+      })
+    );
+  }
+});
+
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
+  if (e.action === 'dismiss') return;
+  const targetUrl = (e.notification.data && e.notification.data.url) || './index.html';
   e.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
       for (const client of clientList) {
-        if ('focus' in client) return client.focus();
+        if ('focus' in client) {
+          client.postMessage({ type: 'OPEN_TODAY_TARGET' });
+          return client.focus();
+        }
       }
-      if (clients.openWindow) return clients.openWindow('./index.html');
+      if (clients.openWindow) return clients.openWindow(targetUrl);
     })
   );
 });
@@ -57,10 +84,13 @@ self.addEventListener('periodicsync', (e) => {
   if (e.tag === 'daily-target-reminder') {
     const line = MOTIVATION_LINES[new Date().getDate() % MOTIVATION_LINES.length];
     e.waitUntil(
-      self.registration.showNotification('Aaj ka REET Target Ready Hai!', {
+      self.registration.showNotification("Today's Target • REET Planner", {
         body: `App open karke aaj ke topics check karein.\n💡 ${line}`,
+        icon: './icon-192.png',
+        badge: './icon-192.png',
         tag: 'reet-daily-target',
-        renotify: true
+        renotify: true,
+        requireInteraction: true
       })
     );
   }

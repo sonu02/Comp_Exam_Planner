@@ -3728,6 +3728,11 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
+      navigator.serviceWorker.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'OPEN_TODAY_TARGET' && typeof openTargetModal === 'function') {
+          openTargetModal();
+        }
+      });
     }
   
     // =====================================================
@@ -4133,10 +4138,19 @@
 
     function getTodayTargetSummary() {
       try {
-        const p = getDayPlan(getTodayLocalStr());
-        const gk = cleanSingleTopicName(p.gkTopic || '').slice(0, 60);
-        const eve = cleanSingleTopicName(p.eveTopic || '').slice(0, 60);
-        if (gk || eve) return `GK: ${gk} | Eve: ${eve}`;
+        const todayStr = getTodayLocalStr();
+        const p = getDayPlan(todayStr);
+        const parts = [];
+        const gk = cleanSingleTopicName(p.gkTopic || '').trim();
+        if (gk) parts.push(`GK: ${gk}`);
+        const eve = cleanSingleTopicName(p.eveTopic || '').trim();
+        if (eve && !eve.includes('Weekend Cyclic Revision')) parts.push(`Eve: ${eve}`);
+        const extraCols = Array.isArray(state.extraScheduleColumns) ? state.extraScheduleColumns : [];
+        extraCols.forEach((k) => {
+          const et = cleanSingleTopicName(getExtraTopicForDate(todayStr, k) || '').trim();
+          if (et) parts.push(`${k}: ${et}`);
+        });
+        if (parts.length) return parts.join(' | ').slice(0, 220);
       } catch (e) {}
       return 'Aaj ke scheduled GK, Maths & Science topics complete karein';
     }
@@ -4153,25 +4167,39 @@
         if (force) alert('Browser settings me Notification permission ALLOW karein.');
         return;
       }
-      const todayKey = 'reet_notif_sent_' + getTodayLocalStr();
-      if (!force && localStorage.getItem(todayKey) === '1') return;
-
+      const todayStr = getTodayLocalStr();
       const targetText = getTodayTargetSummary();
       const motivation = getDailyMotivation();
-      const options = {
-        body: `🎯 Today's Target: ${targetText}
-💡 ${motivation}`,
-        tag: 'reet-daily-target',
-        renotify: true
+      const digest = `${todayStr}::${targetText}`;
+      const lastDigestKey = 'reet_notif_digest';
+
+      if (!force && localStorage.getItem(lastDigestKey) === digest) return;
+
+      const payload = {
+        title: `🎯 Today's Target (${todayStr})`,
+        body: `${targetText}\n💡 ${motivation}`,
+        dateStr: todayStr
       };
 
       if ('serviceWorker' in navigator) {
         const reg = await navigator.serviceWorker.ready;
-        reg.showNotification('REET Planner — Aaj ka Target', options);
+        if (reg.active) {
+          reg.active.postMessage({ type: 'SHOW_TODAY_TARGET_DRAWER', payload });
+        } else {
+          await reg.showNotification(payload.title, {
+            body: payload.body,
+            icon: './icon-192.png',
+            badge: './icon-192.png',
+            tag: 'reet-daily-target',
+            renotify: true,
+            requireInteraction: true
+          });
+        }
       } else {
-        new Notification('REET Planner — Aaj ka Target', options);
+        new Notification(payload.title, { body: payload.body, tag: 'reet-daily-target' });
       }
-      localStorage.setItem(todayKey, '1');
+      localStorage.setItem(lastDigestKey, digest);
+      localStorage.setItem('reet_notif_sent_' + todayStr, '1');
     }
 
     function testTodayNotificationNow() {
