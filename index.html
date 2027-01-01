@@ -4916,6 +4916,23 @@
         return false;
       }
 
+      function getCycleMinDateStr() {
+        return getTodayLocalStr();
+      }
+
+      function applyCycleMinStartDate() {
+        const minStr = getCycleMinDateStr();
+        const inp = document.getElementById('cycleStartDate');
+        if (inp) {
+          inp.min = minStr;
+          inp.setAttribute('min', minStr);
+          if (inp.value && inp.value < minStr) {
+            inp.value = minStr;
+          }
+        }
+      }
+      window.applyCycleMinStartDate = applyCycleMinStartDate;
+
       function ensureCycleConfig() {
         if (!state.cyclePlanConfig || typeof state.cyclePlanConfig !== 'object') {
           state.cyclePlanConfig = {
@@ -4956,6 +4973,10 @@
         }
         if (!state.cyclePlanConfig.dayOverrides || typeof state.cyclePlanConfig.dayOverrides !== 'object') {
           state.cyclePlanConfig.dayOverrides = {};
+        }
+        const _todayCycle = getCycleMinDateStr();
+        if (!state.cyclePlanConfig.startDate || state.cyclePlanConfig.startDate < _todayCycle) {
+          state.cyclePlanConfig.startDate = _todayCycle;
         }
         return state.cyclePlanConfig;
       }
@@ -5132,7 +5153,8 @@
         const studyDaysBeforeRev = Math.max(1, parseInt(cfg.studyDaysBeforeRev, 10) || 7);
         const cycleWindowDays = Math.max(studyDaysBeforeRev, parseInt(cfg.cycleWindowDays, 10) || 15);
         const daysPerTopic = Math.max(1, parseInt(cfg.daysPerTopic, 10) || 3);
-        const startDate = cfg.startDate || state.startDate || getTodayLocalStr();
+        const _minCycleStart = getCycleMinDateStr();
+        const startDate = (cfg.startDate && cfg.startDate >= _minCycleStart) ? cfg.startDate : _minCycleStart;
         const includeCompleted = !!cfg.includeCompleted;
         const enablePeriodicRev = !!cfg.enablePeriodicRev;
         const gkRevDays = Math.max(1, parseInt(cfg.gkRevDays, 10) || 2);
@@ -5454,7 +5476,15 @@
         const gkRevEl = document.getElementById('cycleGkRevDays');
         const smRevEl = document.getElementById('cycleSmRevDays');
         if (sdEvery) cfg.studyDaysBeforeRev = Math.max(1, parseInt(sdEvery.value, 10) || 7);
-        if (sdEl && sdEl.value) cfg.startDate = sdEl.value;
+        if (sdEl) {
+          const _minCycleStart = getCycleMinDateStr();
+          sdEl.min = _minCycleStart;
+          sdEl.setAttribute('min', _minCycleStart);
+          if (!sdEl.value || sdEl.value < _minCycleStart) {
+            sdEl.value = _minCycleStart;
+          }
+          cfg.startDate = sdEl.value;
+        }
         if (dpEl) cfg.daysPerTopic = Math.max(1, parseInt(dpEl.value, 10) || 3);
         if (incEl) cfg.includeCompleted = !!incEl.checked;
         if (prChk) cfg.enablePeriodicRev = !!prChk.checked;
@@ -5551,7 +5581,7 @@
             </div>
             <div class="grid-3" style="margin-top:10px;">
               <div><label class="stat-label">Study Days Before Revision (default 7)</label><input type="number" id="cycleStudyDaysBeforeRev" min="1" max="30" value="${cfg.studyDaysBeforeRev}" onchange="saveCyclePlanSettings()" style="margin-top:4px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;width:100%;font-weight:700;" /></div>
-              <div><label class="stat-label">Cycle Start Date</label><input type="date" id="cycleStartDate" value="${cfg.startDate}" onchange="saveCyclePlanSettings()" style="margin-top:4px;" /></div>
+              <div><label class="stat-label">Cycle Start Date</label><input type="date" id="cycleStartDate" min="${getCycleMinDateStr()}" value="${cfg.startDate}" onclick="applyCycleMinStartDate()" onfocus="applyCycleMinStartDate()" onpointerdown="applyCycleMinStartDate()" onchange="saveCyclePlanSettings()" style="margin-top:4px;" /></div>
               <div><label class="stat-label">Min Days per Topic (default 3)</label><input type="number" id="cycleDaysPerTopic" min="1" max="10" value="${cfg.daysPerTopic}" onchange="saveCyclePlanSettings()" style="margin-top:4px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;width:100%;font-weight:700;" /></div>
             </div>
             <div style="margin-top:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);">
@@ -5593,6 +5623,7 @@
             </table>
           </div>
         `;
+        applyCycleMinStartDate();
       };
     })();
   </script>
